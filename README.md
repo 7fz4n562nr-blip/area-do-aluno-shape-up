@@ -9,8 +9,8 @@ para que o "Adicionar à Tela de Início" funcione nativo: nome "Área do Aluno"
 
 - `index.html` — página única: login por código, treino do mês, evolução e área do professor
 - `manifest.webmanifest` — PWA (nome, ícone, standalone, cores pretas)
-- `icons/icon-180.png` — apple-touch-icon (PNG de verdade: o iOS não aceita
-  SVG como ícone de tela inicial; este arquivo é enviado à parte, ver passo 3)
+- `icons/image.png` — apple-touch-icon (PNG de verdade, 1024×1024: o iOS não aceita
+  SVG como ícone de tela inicial; enviado pela interface web, ver passo 3)
 - `icons/icon-192.svg`, `icons/icon-512.svg` — ícones do manifest (SVG com o
   PNG embutido em base64, para o push aceitar como texto)
 - `img/logo.svg` — logo Shape Up (emblema, SVG com o PNG embutido)
@@ -24,9 +24,10 @@ para que o "Adicionar à Tela de Início" funcione nativo: nome "Área do Aluno"
 2. Subir todo o conteúdo desta pasta para a raiz do repositório.
    (O conector do Muse só envia arquivos de texto, por isso as imagens
    estão como SVG com o PNG embutido — o push aceita normalmente.)
-3. Enviar o arquivo `icons/icon-180.png` (PNG de verdade) pela interface
+3. Enviar o ícone (PNG de verdade, 1024×1024) pela interface
    web do GitHub: no repositório, Add file → Upload files → escolher o
-   `icon-180.png` dentro da pasta `icons/`. Sem ele, o iPhone não usa a
+   arquivo dentro da pasta `icons/`. Ele fica como `icons/image.png`, que é
+   o caminho apontado no `index.html`. Sem ele, o iPhone não usa a
    logo como ícone da tela inicial.
 4. Em Settings → Pages → Build and deployment → Source: **Deploy from a branch**,
    Branch: **main**, pasta **/ (root)**. Salvar.
