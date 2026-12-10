@@ -44,6 +44,7 @@ abaixo de `/<repo>/`.
 - Humberto Luiz — `420421` — treino de Novembro 2026
 - Priscilla Ribeiro — `230406` — treino de Agosto 2026
 - Pedro Barros — `780409` — treino de Agosto/Setembro 2026
+- João Lucas Melo — `963082` — treino de Novembro 2026
 - Rubens (professor) — `420420` — abre a área do professor
 
 ## Comportamento
