@@ -44,19 +44,28 @@ button.small{width:auto;padding:8px 14px;font-size:13px;margin-top:0}
 .topbar .who{display:flex;align-items:center;font-weight:700;font-size:17px}
 .month{color:var(--red);font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase}
 .plan{color:var(--mut);font-size:13.5px;margin-top:4px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
-.tab{flex:0 0 auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.05em;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;padding:2px 0 12px}
+.tab{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 6px;font-weight:700;cursor:pointer;text-align:center}
+.tab .dnum{display:block;font-size:14px;letter-spacing:.06em}
+.tab .dgrp{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.03em;margin-top:2px;line-height:1.3}
 .tab.on{background:var(--red);border-color:var(--red)}
-.ex{border-top:1px solid var(--line);padding:14px 0}
+.tab.on .dgrp{color:rgba(255,255,255,.85)}
+.day-h{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 12px}
+.day-h span{color:var(--red)}
+.ex{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0}
 .ex:first-child{border-top:0}
+.ex .tx{flex:1;min-width:0}
 .ex .nm{font-weight:700;font-size:15.5px}
 .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:2px 7px;margin:6px 6px 0 0;text-transform:uppercase}
 .ex .dt{color:var(--mut);font-size:13px;margin-top:6px}
-.ex img{display:block;width:100%;max-width:420px;margin:10px auto 2px;border-radius:12px;border:1px solid var(--line);background:#000}
+.ex img{flex:0 0 84px;width:84px;height:auto;border-radius:10px;border:1px solid var(--line);background:#000}
+.more{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-top:8px;text-decoration:none}
 h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 10px}
 h2 span{color:var(--red)}
-.legend{font-size:12.5px;color:var(--mut);line-height:1.9}
-.legend b{color:#ddd}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;color:var(--mut);line-height:1.55}
+.lg-card b{display:block;color:var(--red);font-size:12px;letter-spacing:.06em;margin-bottom:3px}
+.lg-foot{font-size:12px;color:var(--mut);line-height:1.6;margin-top:10px}
 .evo{display:grid;grid-template-columns:1fr;gap:12px}
 .av{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
 .av .dt2{font-weight:800;font-size:14px}
@@ -114,6 +123,7 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-he
     <p class="plan" id="stu-cardio"></p>
     <h2>Treino do <span>mês</span></h2>
     <div class="tabs" id="day-tabs"></div>
+    <h3 class="day-h" id="day-title"></h3>
     <div class="card" id="ex-list"></div>
     <p class="note" id="stu-note"></p>
     <h2>Legenda dos <span>métodos</span></h2>
@@ -495,9 +505,18 @@ function renderStudent(code, coach){
   $("#stu-cardio").textContent = s.cardio;
   $("#stu-note").textContent = s.note || "";
   $("#stu-note").style.display = s.note ? "" : "none";
-  $("#legend").innerHTML = s.legend;
+  var lgParts = (s.legend || "").split("<br>");
+  var lgCards = lgParts[0].split(" &nbsp;|&nbsp; ").map(function(seg){
+    return '<div class="lg-card">' + seg.trim() + '</div>';
+  }).join("");
+  var lgFoot = lgParts.slice(1).join(" ").trim();
+  $("#legend").innerHTML = lgCards + (lgFoot ? '<p class="lg-foot">' + esc(lgFoot) + '</p>' : '');
+  var codes = s.days.map(function(d){ return d.t.split(" — ")[0]; });
+  var dup = codes.some(function(c,i){ return codes.indexOf(c) !== i; });
   var tabs = s.days.map(function(d,i){
-    return '<button type="button" class="tab' + (i===0 ? " on" : "") + '" data-day="' + i + '">' + esc(d.t.split(" — ")[0]) + '</button>';
+    var grp = (d.t.split(" — ")[1] || "").trim();
+    var top = dup ? ("DIA " + (i+1)) : codes[i];
+    return '<button type="button" class="tab' + (i===0 ? " on" : "") + '" data-day="' + i + '"><span class="dnum">' + esc(top) + '</span><span class="dgrp">' + esc(grp) + '</span></button>';
   }).join("");
   $("#day-tabs").innerHTML = tabs;
   var ev = s.evo.map(function(a){
@@ -526,10 +545,14 @@ function renderDay(i){
   var btns = document.querySelectorAll("#day-tabs .tab");
   btns.forEach(function(b, j){ b.classList.toggle("on", j === i); });
   var day = s.days[i];
+  $("#day-title").textContent = day.t;
   $("#ex-list").innerHTML = day.ex.map(function(e, k){
-    var h = '<div class="ex"><div class="nm">' + (k+1) + '. ' + esc(e.n) + '</div>' +
+    var q = encodeURIComponent(e.n.split("||")[0].trim() + " execução");
+    var h = '<div class="ex"><div class="tx"><div class="nm">' + (k+1) + '. ' + esc(e.n) + '</div>' +
       '<span class="badge">' + esc(e.m) + '</span>' +
       (e.d ? '<div class="dt">' + esc(e.d) + '</div>' : '') +
+      '<a class="more" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">Ver execução no YouTube ↗</a>' +
+      '</div>' +
       (e.img ? '<img src="img/' + e.img + '" alt="' + esc(e.n) + '" loading="lazy">' : '') +
       '</div>';
     return h;
