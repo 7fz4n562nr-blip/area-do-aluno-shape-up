@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Área do Aluno — Shape Up</title>
+<meta name="description" content="Treino do mês e evolução — Shape Up">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Área do Aluno">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icons/icon-192.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icons/icon-512.svg">
+<style>
+:root{--red:#e30613;--red-dk:#8f040d;--bg:#000;--card:#121212;--card2:#1a1a1a;--line:#262626;--txt:#f2f2f2;--mut:#9a9a9a;--green:#2fbf71;--amber:#ff5a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.hidden{display:none!important}
+.logo{display:block;width:120px;height:120px;margin:8px auto 12px;border-radius:50%}
+.logo-sm{width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-right:10px}
+h1{font-size:22px;text-align:center;letter-spacing:.14em;text-transform:uppercase}
+h1 span{color:var(--red)}
+.sub{text-align:center;color:var(--mut);font-size:13px;margin:6px 0 22px;letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;text-align:center}
+input[type=tel]{width:100%;background:#000;border:1px solid #333;color:#fff;font-size:28px;letter-spacing:.5em;text-align:center;padding:12px 8px;border-radius:10px;outline:none}
+input[type=tel]:focus{border-color:var(--red)}
+input:disabled{opacity:.45}
+button{width:100%;background:var(--red);color:#fff;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:700;letter-spacing:.06em;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid #444;color:var(--txt)}
+button.small{width:auto;padding:8px 14px;font-size:13px;margin-top:0}
+.err{color:var(--amber);font-size:14px;text-align:center;margin-top:12px;min-height:20px}
+.warn{color:#ffb020;font-size:14px;text-align:center;margin-top:12px}
+.lock{color:#ffb020;font-size:15px;text-align:center;margin-top:6px;font-weight:700}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.5}
+.hint b{color:#ddd}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.topbar .who{display:flex;align-items:center;font-weight:700;font-size:17px}
+.month{color:var(--red);font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase}
+.plan{color:var(--mut);font-size:13.5px;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.05em;cursor:pointer}
+.tab.on{background:var(--red);border-color:var(--red)}
+.ex{border-top:1px solid var(--line);padding:14px 0}
+.ex:first-child{border-top:0}
+.ex .nm{font-weight:700;font-size:15.5px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:2px 7px;margin:6px 6px 0 0;text-transform:uppercase}
+.ex .dt{color:var(--mut);font-size:13px;margin-top:6px}
+.ex img{display:block;width:100%;max-width:420px;margin:10px auto 2px;border-radius:12px;border:1px solid var(--line);background:#000}
+h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 10px}
+h2 span{color:var(--red)}
+.legend{font-size:12.5px;color:var(--mut);line-height:1.9}
+.legend b{color:#ddd}
+.evo{display:grid;grid-template-columns:1fr;gap:12px}
+.av{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.av .dt2{font-weight:800;font-size:14px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 9px;margin-left:6px;text-transform:uppercase}
+.pill.ok{background:rgba(47,191,113,.15);color:var(--green)}
+.pill.bad{background:rgba(255,90,90,.15);color:var(--amber)}
+.pill.ini{background:rgba(255,255,255,.08);color:var(--mut)}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center}
+.nums .lb{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.nums .vl{font-size:19px;font-weight:800;margin-top:2px}
+.nums .dl{font-size:12px;margin-top:1px}
+.up{color:var(--green)} .down{color:var(--amber)} .flat{color:var(--mut)}
+.foot{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.6}
+.hist{border-top:1px solid var(--line);padding:11px 0}
+.hist:first-child{border-top:0}
+.hist .hm{font-weight:800;font-size:14px}
+.hist .hd{color:var(--red);font-weight:700;font-size:13px}
+.hist .ho{color:var(--mut);font-size:12.5px;margin-top:2px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6}
+.stu{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);margin-bottom:12px}
+.stu .nm2{font-weight:800;font-size:16px}
+.stu .cd{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.25em;color:var(--red);margin:6px 0 2px}
+.stu .mt{color:var(--mut);font-size:13px;margin-bottom:10px}
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="view-login">
+    <img class="logo" src="img/logo.svg" alt="Shape Up">
+    <h1>Área do Aluno <span>— Shape Up</span></h1>
+    <p class="sub">TREINO DO MÊS &bull; EVOLUÇÃO &bull; HISTÓRICO</p>
+    <div class="card">
+      <label for="code">Seu código de acesso</label>
+      <input id="code" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      <button id="btn-enter" type="button">Entrar</button>
+      <div class="err" id="err"></div>
+      <div class="warn hidden" id="warn">Opa, confere o código com calma — são 6 dígitos</div>
+      <div class="lock hidden" id="lock"></div>
+    </div>
+    <p class="hint">Dica: toque em Compartilhar e em Adicionar à Tela de Início para criar o ícone da área no seu celular.</p>
+    <footer>RUBENS GUIMARÃES — CREF 046736-G/MG<br>rubensgt@gmail.com &bull; 31 98404-3979</footer>
+  </section>
+
+  <!-- STUDENT -->
+  <section id="view-student" class="hidden">
+    <div class="topbar">
+      <div class="who"><img class="logo-sm" src="img/logo.svg" alt="Shape Up"><span id="stu-name"></span></div>
+      <button class="ghost small" id="btn-exit" type="button">Sair</button>
+    </div>
+    <div class="month" id="stu-month"></div>
+    <p class="plan" id="stu-plan"></p>
+    <p class="plan" id="stu-cardio"></p>
+    <h2>Treino do <span>mês</span></h2>
+    <div class="tabs" id="day-tabs"></div>
+    <div class="card" id="ex-list"></div>
+    <p class="note" id="stu-note"></p>
+    <h2>Legenda dos <span>métodos</span></h2>
+    <div class="card legend" id="legend"></div>
+    <h2>Sua <span>evolução</span></h2>
+    <div class="evo" id="evo"></div>
+    <p class="foot" id="evo-foot"></p>
+    <h2>Treinos <span>anteriores</span></h2>
+    <div class="card" id="history"></div>
+    <p class="note">Os meses antigos mostram a divisão do mês. A lista completa de exercícios de cada mês está na ficha do Canva.</p>
+    <footer>RUBENS GUIMARÃES — CREF 046736-G/MG<br>rubensgt@gmail.com &bull; 31 98404-3979</footer>
+  </section>
+
+  <!-- COACH -->
+  <section id="view-coach" class="hidden">
+    <div class="topbar">
+      <div class="who"><img class="logo-sm" src="img/logo.svg" alt="Shape Up"><span>Área do professor</span></div>
+      <button class="ghost small" id="btn-exit2" type="button">Sair</button>
+    </div>
+    <p class="plan" style="margin-bottom:14px">Alunos ativos, códigos e treino atual. Toque em “Ver treino” para abrir a ficha do aluno.</p>
+    <div id="coach-list"></div>
+    <div class="card"><p class="note"><b style="color:#ddd">Aluno novo?</b> Envia o nome + o treino do Canva que a página é atualizada com um código novo. O link é sempre o mesmo.</p></div>
+    <footer>RUBENS GUIMARÃES — CREF 046736-G/MG</footer>
+  </section>
+
+</div>
+<script>
+"use strict";
+var COACH_CODE = "420420";
+var STUDENTS = {
+"420421": {
+  name: "Humberto Luiz", month: "Novembro 2026",
+  plan: "Planejamento 3 a 6 semanas: ganho de força, hipertrofia.",
+  cardio: "Aeróbico semanal médio: 100 a 200 min (nenhuma sessão acima de 60 min).",
+  note: "Alongamentos básicos! Realizar diariamente ao acordar ou antes de qualquer atividade física.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 15-12-10-8 &nbsp;|&nbsp; <b>PIRÂMIDE INVERSA:</b> 8-10-12-15 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x8/12 &nbsp;|&nbsp; <b>SÉRIE MÁXIMA:</b> 2x MÁX (6~10) &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PRÉ-EXAUSTÃO:</b> 2x6+14.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "PULL — Costas + Trapézio", ex: [
+      { n: "Manguito rotação externa || Barra fixa", m: "Aquecimento", d: "2x15~20", img: "fig-rotacao-externa.svg" },
+      { n: "Pulldown — extensão de ombros unilateral || com barra", m: "Aquecimento", d: "2x15~20", img: "fig-pulldown-extensao.svg" },
+      { n: "Pulley pronado || supinado", m: "Feeder set", d: "4x8/12 — progressão de carga e controle total do movimento", img: "fig-pulley-pronado.svg" },
+      { n: "Remada curvada pronada máquina + elevação/retração escapular com barra reta e braços altos", m: "Super série", d: "3x15+15 — controlar a cadência", img: "fig-remada-curvada-pronada.svg" },
+      { n: "Remada máquina supinada || remada curvada neutra unilateral com halter", m: "Feeder set", d: "2 a 3 séries cada", img: "fig-remada-maquina-supinada.svg" },
+      { n: "Remada baixa neutra", m: "Drop set", d: "2 a 3 séries de drop 15+15", img: "fig-remada-baixa.svg" },
+      { n: "Lombar no banco romano || abdominal oblíquo alternado", m: "Adaptado", d: "2x15~20 cada", img: "fig-lombar-romano.svg" }
+    ]},
+    { t: "PUSH — Peito + Abd", ex: [
+      { n: "Manguito rotação externa na polia média || crossover polia média", m: "Aquecimento / Feeder set", d: "3x cada" },
+      { n: "Supino máquina articulado", m: "Aquecimento / Feeder set", d: "Adaptação do movimento e controle de carga" },
+      { n: "Supino 30° no banco com halteres", m: "Feeder set", d: "Controle máximo do movimento", img: "fig-supino-30.svg" },
+      { n: "Crucifixo máquina articulado ou 30° com halteres", m: "Feeder set", d: "Controle de movimento e cadência" },
+      { n: "Supino reto barra livre", m: "Feeder set", d: "Apoio no banco no intervalo (pelo menos 8 reps)" },
+      { n: "Banco voador", m: "Drop set", d: "3x10+10 — pico de contração nas primeiras reps de cada série" },
+      { n: "Abdominal supra com braços esticados no banco declinado ou colchonete + abdominal supra curto", m: "Super série", d: "3x15+15" }
+    ]},
+    { t: "LEGS — Pernas geral", ex: [
+      { n: "Mesa flexora", m: "Aquecimento", d: "2 a 3 séries com pico de contração e alongamentos no intervalo" },
+      { n: "Stiff com barra reta || banco adutor", m: "Aquecimento", d: "2 séries em cada (super slow no stiff, pico de contração no adutor)" },
+      { n: "Agachamento articulado máquina", m: "Pirâmide", d: "15-12-10-8 — progredir carga, cuidado com a postura lombar", img: "fig-agachamento-articulado.svg" },
+      { n: "Leg press 45° + panturrilha no leg", m: "Super série / Feeder set", d: "4x10+10" },
+      { n: "Banco extensor", m: "Drop set", d: "3 séries drop 10+10 + 1 série unilateral alternado 5 em 5 (total 30 reps)" },
+      { n: "Elevação pélvica máquina", m: "Adaptado", d: "2 a 3 séries de 20 reps" },
+      { n: "Abdominal infra no colchonete + abdominal supra tocando pés", m: "Super série", d: "3x15+15" }
+    ]},
+    { t: "BRAÇOS", ex: [
+      { n: "Rosca neutra com halteres + tríceps kickback com halteres", m: "Aquecimento", d: "2x15~20" },
+      { n: "Rosca pronada com barra W + rosca direta com barra W", m: "Super série / Feeder set", d: "4x10+10" },
+      { n: "Tríceps polia alta com barra [V]", m: "Pirâmide", d: "15-12-10-8 — drop na última série 8+8+8", img: "fig-triceps-polia-v.svg" },
+      { n: "Rosca T unilateral na polia altura do ombro", m: "Pico de contração", d: "3x10" },
+      { n: "Tríceps corda polia alta", m: "Pico de contração", d: "3x10 — de preferência com banco 45° de costas para a polia" },
+      { n: "Rosca máquina sentado || tríceps na máquina sentado", m: "Drop adaptado", d: "2x10+10 cada" },
+      { n: "Abdominal supra completo + tríceps testa com anilha 20 kg", m: "Rest n' pause", d: "1x50 cada" }
+    ]},
+    { t: "OMBROS", ex: [
+      { n: "Manguito rotação externa + interna na polia média || abdução de ombros na polia baixa", m: "Aquecimento", d: "2 séries de 12 reps cada" },
+      { n: "Desenvolvimento de ombros na máquina aberto || neutro", m: "Feeder set", d: "2 séries cada" },
+      { n: "Desenvolvimento de ombros com halteres", m: "Pirâmide", d: "15-12-10-8 — começar leve e terminar pesado", img: "fig-desenvolvimento-halteres.svg" },
+      { n: "Abdução de ombros com halteres", m: "Drop set", d: "3x10+10 — controle de carga (sugestão 18 kg / 10 kg)" },
+      { n: "Crucifixo inverso com halteres + elevação frontal com barra", m: "Super série / Feeder set", d: "4x10+10" },
+      { n: "Facepull com corda na polia alta || flexão de ombros com corda na polia baixa", m: "Feeder set", d: "2 séries de 12 a 15 reps cada" },
+      { n: "Abdominal canivete no banco ou colchonete + abdominal canoa isométrica 30 a 60 segundos", m: "Adaptado", d: "2x" }
+    ]}
+  ],
+  evo: [
+    { d: "11/01/2022", peso: "84 kg", gord: "9,3%", magra: "76 kg", badge: "ini" },
+    { d: "11/07 (ano não informado no texto)", peso: "93 kg", gord: "9,22%", magra: "82,6 kg", badge: "ok", dp: "+9 kg", dg: "−0,08 p.p.", dgGood: true, dm: "+6,6 kg", dmGood: true },
+    { d: "10/10/2025", peso: "95 kg", gord: "13,22%", magra: "82,4 kg", badge: "bad", dp: "+2 kg", dg: "+4,0 p.p.", dgGood: false, dm: "−0,2 kg", dmGood: false }
+  ],
+  evoFoot: "Avaliações pelo protocolo Pollock 7 dobras, quando informado. A avaliação de 11/07 não traz o ano escrito no design (bloco de junho de 2024).",
+  history: [
+    { m: "Janeiro 2022", d: "PPL (PUSH - PULL - LEGS)", o: "6 semanas; dias off: quinta e/ou domingo." },
+    { m: "Fevereiro 2022", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Março 2022", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Abril 2022", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Maio 2022 (26/05)", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Junho 2022 (27/06)", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Julho 2022 (21/07)", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Agosto 2022", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Setembro 2022", d: "A-B-C-D", o: "4 semanas." },
+    { m: "Outubro 2022", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Janeiro 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Fevereiro 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Março 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Maio 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Junho 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Julho 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Setembro/Outubro 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Dezembro 2023", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Janeiro 2024", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Março 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 120 a 200 min." },
+    { m: "Abril 2024", d: "A-B-C-D-E", o: "3 a 6 semanas." },
+    { m: "Maio 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 150 a 300 min." },
+    { m: "Junho 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 150 a 300 min." },
+    { m: "Julho 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 120 a 200 min." },
+    { m: "Agosto 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 120 a 200 min." },
+    { m: "Outubro 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Novembro 2024", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Janeiro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Fevereiro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Abril 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Agosto 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Setembro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Outubro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Novembro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Dezembro 2025", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Janeiro 2026", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Março 2026", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Abril 2026", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Maio 2026", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." },
+    { m: "Julho 2026", d: "A-B-C-D-E", o: "3 a 6 semanas; aeróbico semanal médio 100 a 200 min." }
+  ]
+},
+"230406": {
+  name: "Priscilla Ribeiro", month: "Agosto 2026",
+  plan: "Planejamento 4 a 8 semanas: ganho de força, hipertrofia, maturidade muscular.",
+  cardio: "Cardio: day off PSE 8/10; pós-treino PSE 7/10. Aeróbico semanal médio: 120 a 160 min.",
+  note: "Realizar alongamentos ao acordar ou antes do treino (média 2x20\" cada).",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PIRÂMIDE INVERSA:</b> 8-10-12-15 &nbsp;|&nbsp; <b>PRÉ-EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER:</b> 4x10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "MMII — Quadríceps", ex: [
+      { n: "Abdominal infra no colchonete + agachamento super slow + isométrico 12\" segurando anilha 10 kg", m: "Aquecimento", d: "2x15~20" },
+      { n: "Banco adutor", m: "Aquecimento", d: "2~3 séries de 20 reps com isometria de 5\" a cada 10" },
+      { n: "Agachamento guiado no smith ou no livre", m: "Pirâmide", d: "1x15-1x12-1x10-1x8 — progredir carga, comece com 10 kg cada lado", img: "fig-smith-squat.svg" },
+      { n: "Banco extensor", m: "Drop set adaptado", d: "3x10+10 — pode diminuir até 50% da carga se a primeira for pesada", img: "fig-banco-extensor.svg" },
+      { n: "Leg press horizontal + panturrilha no leg", m: "Super série adaptada", d: "2x20+20", img: "fig-leg-press-horizontal.svg" },
+      { n: "Afundo alternado || abdominal canivete no colchonete (tabata)", m: "Série adaptada", d: "2x20 no afundo; 4x20\" com 10\" de descanso no abdominal" }
+    ]},
+    { t: "MMSS — Costas + Bíceps + Trapézio + Abdômen", ex: [
+      { n: "Manguito rotação externa || remada unilateral na polia média", m: "Aquecimento", d: "2x15~20" },
+      { n: "Pulley pronado aberto", m: "Adaptado", d: "3x15 — as 5 primeiras reps só retração das escápulas", img: "fig-pulley-pronado.svg" },
+      { n: "Remada curvada pronada com barra reta || remada curvada unilateral com halteres", m: "Feeder set", d: "2 séries cada", img: "fig-remada-curvada-pronada.svg" },
+      { n: "Remada curvada bilateral com halteres || elevação escapular com barra reta acima da cabeça", m: "Super série adaptada", d: "2x12+12" },
+      { n: "Rosca direta com barra livre W || rosca pronada com barra livre W", m: "Feeder set", d: "2x10 de cada" },
+      { n: "Rosca neutra com halteres || pulldown com barra na polia alta", m: "Feeder set", d: "2 séries de 12 cada" },
+      { n: "2x prancha isométrica 30\" + abdominal pedalada / bicicleta 1 min", m: "Adaptado", d: "" }
+    ]},
+    { t: "MMII — Posterior de coxa + Glúteos", ex: [
+      { n: "Stiff com barra reta", m: "Aquecimento", d: "3 séries de 12 reps, a primeira com carga mais leve", img: "fig-stiff.svg" },
+      { n: "Elevação pélvica máquina / ou barra", m: "Pirâmide", d: "1x15-1x12-1x10-1x8 — progressão de carga sempre que possível", img: "fig-elevacao-pelvica.svg" },
+      { n: "Banco flexor sentado", m: "Adaptado", d: "3x12 a 15 reps com pico de contração no fim de cada série" },
+      { n: "Banco abdutor", m: "Drop set", d: "2 séries drop 10+10; se possível +2 séries de 10 reps cada perna no glúteo máquina" },
+      { n: "Agachamento sumô com halter no step", m: "Pirâmide adaptada", d: "1x15 - 1x10 (aumentar carga)" },
+      { n: "Banco sóleo || extensão de tronco no banco lombar", m: "Adaptado", d: "2x15 cada" }
+    ]},
+    { t: "MMSS — Peito + Ombro + Tríceps", ex: [
+      { n: "Abdominal supra segurando anilha + desenvolvimento neutro com anilha", m: "Aquecimento", d: "2x15~20" },
+      { n: "Supino no banco 30° com halteres", m: "Feeder set", d: "Progressão de carga quando possível", img: "fig-supino-30.svg" },
+      { n: "Banco voador || supino máquina", m: "Adaptado", d: "3x12 cada" },
+      { n: "Elevação lateral de ombros com halteres || tríceps polia alta com barra", m: "Adaptado", d: "3x12 cada" },
+      { n: "Elevação frontal com corda na polia baixa || tríceps testa com anilha", m: "Feeder set", d: "2x10 cada" },
+      { n: "Abdominal completo no colchonete + abdominal supra com as pernas esticadas tocando pés", m: "Super série", d: "3x10+10" }
+    ]}
+  ],
+  evo: [
+    { d: "15/05/2024", peso: "65 kg", gord: "25%", magra: "48,7 kg", badge: "ini" },
+    { d: "21/07/2026", peso: "71 kg", gord: "23%", magra: "54,6 kg", badge: "ok", dp: "+6 kg", dg: "−2 p.p.", dgGood: true, dm: "+5,9 kg", dmGood: true }
+  ],
+  evoFoot: "Avaliações pelo protocolo Pollock 7 dobras. Meta de gordura corporal: 20%.",
+  history: [
+    { m: "Março 2024", d: "A-B e A-B-C (dois planejamentos)", o: "A-B: 2 a 6 semanas, força e emagrecimento. A-B-C: 4 a 8 semanas, força e hipertrofia, aeróbico semanal médio 100 min." },
+    { m: "Junho 2024", d: "A-B-C-D", o: "4 a 8 semanas." },
+    { m: "Agosto 2024", d: "A-B-C-D", o: "4 a 8 semanas." },
+    { m: "Dezembro 2024", d: "A-B-C-D", o: "4 a 8 semanas." },
+    { m: "Março/Abril 2025", d: "A-B-C-D", o: "4 a 8 semanas." },
+    { m: "Setembro 2025", d: "A-B-C-D", o: "4 a 8 semanas." },
+    { m: "Janeiro 2026", d: "4 dias: MMII Quadríceps; MMSS Costas + Bíceps + Trapézio + Abdômen; MMII Posterior de Coxa + Glúteos; MMSS Peito + Ombro + Tríceps", o: "4 a 8 semanas; aeróbico semanal médio 120 a 160 min." }
+  ]
+},
+"780409": {
+  name: "Pedro Barros", month: "Agosto / Setembro 2026",
+  plan: "3 fichas de musculação, mínimo de 3 treinos na semana. Trabalhe na sua individualidade biológica — evite lesões.",
+  cardio: "Alongamentos diariamente. Meta semanal de cardio: 200 min.",
+  note: "",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 (3\" de contração isométrica em cada repetição) &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x8~10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER SET:</b> 4x10+10 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>PRÉ-EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "Ficha 1 — Costas + Bíceps + Trapézio + Lombar", ex: [
+      { n: "Manguito rotação externa || remada unilateral com giro polia média", m: "Aquecimento", d: "2x20" },
+      { n: "Pulley pronado aberto || pulley supinado com barra", m: "Feeder set", d: "2 séries de 10 reps cada", img: "fig-pulley-pronado.svg" },
+      { n: "Remada máquina neutra ou supinada", m: "Pirâmide", d: "1x15-1x12-1x10-1x8 — drop na última série se for preciso", img: "fig-remada-maquina-neutra.svg" },
+      { n: "Remada curvada unilateral com halter || rosca neutra com halteres", m: "Feeder set", d: "2 séries de 10 reps cada" },
+      { n: "Rosca pronada com barra W + rosca direta na polia com barra W", m: "Super série / Feeder set", d: "4x10+10" },
+      { n: "Pulldown com barra polia alta || elevação de ombros com barra superior", m: "Feeder set", d: "2 séries de 10 reps cada" },
+      { n: "Extensão de tronco no banco romano + abdominal oblíquo alternado", m: "Super série ou separado", d: "3x15" }
+    ]},
+    { t: "Ficha 2 — Peito + Ombros + Tríceps + Abdômen", ex: [
+      { n: "Manguito rotação externa || crossover polia alta", m: "Aquecimento", d: "2x20" },
+      { n: "Supino com halteres no banco 30°", m: "Feeder set", d: "Progredir carga sempre que possível", img: "fig-supino-30.svg" },
+      { n: "Crucifixo com halteres no banco 30° + desenvolvimento neutro com anilha", m: "Super série adaptada", d: "2x10+10", img: "fig-crucifixo-30.svg" },
+      { n: "Tríceps francês com corda polia alta || abdução de ombros (elevação lateral)", m: "Feeder set", d: "2 a 3 séries cada" },
+      { n: "Supino máquina || banco voador", m: "Feeder set", d: "2 séries cada" },
+      { n: "Tríceps polia alta com barra curvada", m: "Pirâmide adaptada", d: "2x15 e 1x10+10 drop" },
+      { n: "Abdominal supra curto com anilha e braços esticados + tríceps testa com anilha", m: "Super série", d: "3x15+15" }
+    ]},
+    { t: "Ficha 3 — Pernas + Abdômen", ex: [
+      { n: "Abdominal infra no colchonete ou na paralela com as costas apoiadas", m: "Aquecimento", d: "2x20" },
+      { n: "Banco adutor || afundo alternado", m: "Aquecimento", d: "2 séries de 20 reps em cada" },
+      { n: "Mesa flexora || cadeira flexora", m: "Feeder set", d: "2 séries em cada (se não tiver, pode escolher só um)" },
+      { n: "Agachamento guiado", m: "Pirâmide", d: "1x15-1x12-1x10-1x8 — alongamento de panturrilha e cócoras antes de começar", img: "fig-smith-squat.svg" },
+      { n: "Leg press + panturrilha no leg press", m: "Super série / Feeder set", d: "4x10+10", img: "fig-leg-press-horizontal.svg" },
+      { n: "Stiff com barra reta + abdominal no colchonete", m: "Super série / Feeder set", d: "4x10+10", img: "fig-stiff.svg" },
+      { n: "Banco extensor", m: "Drop set", d: "2 a 3x10+10", img: "fig-banco-extensor.svg" }
+    ]}
+  ],
+  evo: [
+    { d: "07/02/2023", peso: "90,2 kg", gord: "19,2%", magra: "72 kg", badge: "ini" },
+    { d: "17/05/2024", peso: "88 kg", gord: "15,94%", magra: "74,0 kg", badge: "ok", dp: "−2,2 kg", dg: "−3,26 p.p.", dgGood: true, dm: "+2,0 kg", dmGood: true },
+    { d: "12/03/2026", peso: "88,6 kg", gord: "18,5% *", magra: "não informada", badge: "bad", dp: "+0,6 kg", dg: "+2,56 p.p.", dgGood: false, dm: null }
+  ],
+  evoFoot: "Avaliações pelo protocolo Pollock 7 dobras. * Em 12/03/2026 constam dois valores de gordura no design: 18,5% no cabeçalho e ≈18,3% no cálculo Pollock — não foram unificados. Massa magra de 2026 não informada no texto.",
+  history: [
+    { m: "Fevereiro 2023", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Abdômen; Pernas", o: "Aeróbico mínimo 150 min/semana. (A 2ª ficha não traz Tríceps neste mês.)" },
+    { m: "Abril 2023", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 150 min/semana." },
+    { m: "Maio/Junho 2023", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 150 min/semana." },
+    { m: "Agosto 2023", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 150 min/semana." },
+    { m: "Outubro 2023", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 200 min/semana." },
+    { m: "Fevereiro 2024", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 200 min/semana." },
+    { m: "Março 2024", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas", o: "Aeróbico mínimo 200 min/semana." },
+    { m: "Maio 2024", d: "3 fichas: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas + Abdômen", o: "Aeróbico mínimo 200 min/semana." },
+    { m: "Setembro 2024", d: "3 grupos legíveis: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas + Abdômen", o: "As orientações falam em 4 fichas e 4 treinos mínimos na semana, mas só 3 grupos aparecem no texto — a 4ª ficha não está legível. Meta semanal de 200 min de cardio." },
+    { m: "Novembro 2024", d: "3 grupos legíveis: Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Tríceps + Abdômen; Pernas + Abdômen", o: "As orientações falam em 4 fichas e 4 treinos mínimos na semana, mas só 3 grupos aparecem no texto — a 4ª ficha não está legível. Meta semanal de 200 min de cardio." },
+    { m: "Março 2026", d: "3 fichas (conforme orientações)", o: "Treino não legível no texto. Foco do mesociclo: fortalecimento de lombar e manutenção de mobilidade; melhorar padrão de movimento de cintura escapular e ombros; ganho de força sinalizando hipertrofia; diminuir % de gordura gradativamente." }
+  ]
+}
+};
+
+/* ---------- helpers ---------- */
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function show(id){
+  ["view-login","view-student","view-coach"].forEach(function(v){ $( "#"+v ).classList.toggle("hidden", v!==id); });
+  try { window.scrollTo(0,0); } catch(e){}
+}
+
+/* ---------- login / lockout ---------- */
+var attempts = 0;
+var lockTimer = null;
+var LOCK_SECONDS = 15;
+var MAX_ATTEMPTS = 3;
+
+function setLockedUI(locked, secs){
+  $("#code").disabled = locked;
+  $("#btn-enter").disabled = locked;
+  $("#warn").classList.toggle("hidden", !locked);
+  $("#lock").classList.toggle("hidden", !locked);
+  if (locked) { $("#lock").textContent = "Tenta de novo em " + secs + "s"; $("#err").textContent = ""; }
+}
+function startLockout(){
+  var until = Date.now() + LOCK_SECONDS*1000;
+  try { localStorage.setItem("su_lock_until", String(until)); } catch(e){}
+  runLockCountdown(until);
+}
+function runLockCountdown(until){
+  if (lockTimer) clearInterval(lockTimer);
+  var tick = function(){
+    var left = Math.ceil((until - Date.now())/1000);
+    if (left <= 0){
+      clearInterval(lockTimer); lockTimer = null; attempts = 0;
+      try { localStorage.removeItem("su_lock_until"); } catch(e){}
+      setLockedUI(false, 0);
+      $("#code").value = ""; $("#code").focus();
+      return;
+    }
+    setLockedUI(true, left);
+  };
+  tick();
+  lockTimer = setInterval(tick, 250);
+}
+function tryLogin(){
+  var code = $("#code").value.replace(/\D/g,"").slice(0,6);
+  if (code.length !== 6){ $("#err").textContent = "Código não confere, confere os 6 dígitos e tenta de novo"; return; }
+  if (code === COACH_CODE){
+    attempts = 0;
+    try { localStorage.setItem("su_code", code); } catch(e){}
+    renderCoach(); return;
+  }
+  if (STUDENTS[code]){
+    attempts = 0;
+    try { localStorage.setItem("su_code", code); } catch(e){}
+    renderStudent(code, false); return;
+  }
+  attempts++;
+  if (attempts >= MAX_ATTEMPTS){ startLockout(); }
+  else { $("#err").textContent = "Código não confere, confere os 6 dígitos e tenta de novo"; }
+}
+
+/* ---------- student view ---------- */
+var currentCode = null, currentDay = 0, fromCoach = false;
+function badgeHtml(b){
+  if (b === "ok") return '<span class="pill ok">Progrediu</span>';
+  if (b === "bad") return '<span class="pill bad">Regrediu — atenção</span>';
+  return '<span class="pill ini">Avaliação inicial</span>';
+}
+function deltaHtml(v, good){
+  if (v === null || v === undefined) return '<div class="dl flat">—</div>';
+  var cls = good === true ? "up" : (good === false ? "down" : "flat");
+  var arrow = good === true ? "▲ " : (good === false ? "▼ " : "");
+  return '<div class="dl ' + cls + '">' + arrow + esc(v) + '</div>';
+}
+function renderStudent(code, coach){
+  currentCode = code; fromCoach = !!coach;
+  var s = STUDENTS[code];
+  $("#stu-name").textContent = s.name;
+  $("#stu-month").textContent = "Treino do mês — " + s.month;
+  $("#stu-plan").textContent = s.plan;
+  $("#stu-cardio").textContent = s.cardio;
+  $("#stu-note").textContent = s.note || "";
+  $("#stu-note").style.display = s.note ? "" : "none";
+  $("#legend").innerHTML = s.legend;
+  var tabs = s.days.map(function(d,i){
+    return '<button type="button" class="tab' + (i===0 ? " on" : "") + '" data-day="' + i + '">' + esc(d.t.split(" — ")[0]) + '</button>';
+  }).join("");
+  $("#day-tabs").innerHTML = tabs;
+  var ev = s.evo.map(function(a){
+    return '<div class="av"><div><span class="dt2">' + esc(a.d) + '</span>' + badgeHtml(a.badge) + '</div>' +
+      '<div class="nums">' +
+      '<div><div class="lb">Peso</div><div class="vl">' + esc(a.peso) + '</div>' + deltaHtml(a.dp, null) + '</div>' +
+      '<div><div class="lb">Gordura</div><div class="vl">' + esc(a.gord) + '</div>' + deltaHtml(a.dg, a.dgGood) + '</div>' +
+      '<div><div class="lb">Massa magra</div><div class="vl">' + esc(a.magra) + '</div>' + deltaHtml(a.dm, a.dmGood) + '</div>' +
+      '</div></div>';
+  }).join("");
+  $("#evo").innerHTML = ev;
+  $("#evo-foot").textContent = s.evoFoot || "";
+  $("#history").innerHTML = s.history.map(function(h){
+    return '<div class="hist"><div class="hm">' + esc(h.m) + '</div><div class="hd">' + esc(h.d) + '</div>' +
+      (h.o ? '<div class="ho">' + esc(h.o) + '</div>' : '') + '</div>';
+  }).join("");
+  currentDay = 0;
+  renderDay(0);
+  var exit = $("#btn-exit");
+  exit.textContent = fromCoach ? "Voltar" : "Sair";
+  show("view-student");
+}
+function renderDay(i){
+  var s = STUDENTS[currentCode];
+  currentDay = i;
+  var btns = document.querySelectorAll("#day-tabs .tab");
+  btns.forEach(function(b, j){ b.classList.toggle("on", j === i); });
+  var day = s.days[i];
+  $("#ex-list").innerHTML = day.ex.map(function(e, k){
+    var h = '<div class="ex"><div class="nm">' + (k+1) + '. ' + esc(e.n) + '</div>' +
+      '<span class="badge">' + esc(e.m) + '</span>' +
+      (e.d ? '<div class="dt">' + esc(e.d) + '</div>' : '') +
+      (e.img ? '<img src="img/' + e.img + '" alt="' + esc(e.n) + '" loading="lazy">' : '') +
+      '</div>';
+    return h;
+  }).join("");
+}
+
+/* ---------- coach view ---------- */
+function renderCoach(){
+  var order = ["420421","230406","780409"];
+  $("#coach-list").innerHTML = order.map(function(code){
+    var s = STUDENTS[code];
+    return '<div class="stu"><div class="nm2">' + esc(s.name) + '</div>' +
+      '<div class="cd">' + code + '</div>' +
+      '<div class="mt">Treino atual: ' + esc(s.month) + '</div>' +
+      '<button type="button" data-code="' + code + '">Ver treino</button></div>';
+  }).join("");
+  show("view-coach");
+}
+
+/* ---------- events ---------- */
+$("#btn-enter").addEventListener("click", tryLogin);
+$("#code").addEventListener("keydown", function(e){ if (e.key === "Enter") tryLogin(); });
+$("#code").addEventListener("input", function(){ this.value = this.value.replace(/\D/g,"").slice(0,6); });
+$("#day-tabs").addEventListener("click", function(e){
+  var b = e.target.closest(".tab"); if (!b) return;
+  renderDay(parseInt(b.getAttribute("data-day"), 10));
+});
+$("#coach-list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-code]"); if (!b) return;
+  renderStudent(b.getAttribute("data-code"), true);
+});
+function logout(){
+  try { localStorage.removeItem("su_code"); } catch(e){}
+  currentCode = null; $("#code").value = ""; $("#err").textContent = "";
+  show("view-login");
+}
+$("#btn-exit").addEventListener("click", function(){
+  if (fromCoach){ renderCoach(); } else { logout(); }
+});
+$("#btn-exit2").addEventListener("click", logout);
+
+/* ---------- boot: resume session / lockout ---------- */
+(function(){
+  var lockedUntil = 0;
+  try { lockedUntil = parseInt(localStorage.getItem("su_lock_until") || "0", 10); } catch(e){}
+  if (lockedUntil && lockedUntil > Date.now()){ runLockCountdown(lockedUntil); }
+  var saved = "";
+  try { saved = localStorage.getItem("su_code") || ""; } catch(e){}
+  if (saved === COACH_CODE){ renderCoach(); }
+  else if (STUDENTS[saved]){ renderStudent(saved, false); }
+})();
+</script>
+</body>
+</html>
