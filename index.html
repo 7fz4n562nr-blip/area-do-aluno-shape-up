@@ -151,6 +151,7 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-he
 
 </div>
 <script>
+
 "use strict";
 var COACH_CODE = "420420";
 var STUDENTS = {
@@ -264,12 +265,12 @@ var STUDENTS = {
   legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PIRÂMIDE INVERSA:</b> 8-10-12-15 &nbsp;|&nbsp; <b>PRÉ-EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER:</b> 4x10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
   days: [
     { t: "MMII — Quadríceps", ex: [
-      { n: "Abdominal infra no colchonete + agachamento super slow + isométrico 12\" segurando anilha 10 kg", m: "Aquecimento", d: "2x15~20" },
-      { n: "Banco adutor", m: "Aquecimento", d: "2~3 séries de 20 reps com isometria de 5\" a cada 10" },
+      { n: "Abdominal infra no colchonete + agachamento super slow + isométrico 12\" segurando anilha 10 kg", m: "Aquecimento", d: "2x15~20", img: "fig-abdominal-infra.svg" },
+      { n: "Banco adutor", m: "Aquecimento", d: "2~3 séries de 20 reps com isometria de 5\" a cada 10", img: "fig-cadeira-adutora.svg" },
       { n: "Agachamento guiado no smith ou no livre", m: "Pirâmide", d: "1x15-1x12-1x10-1x8 — progredir carga, comece com 10 kg cada lado", img: "fig-smith-squat.svg" },
       { n: "Banco extensor", m: "Drop set adaptado", d: "3x10+10 — pode diminuir até 50% da carga se a primeira for pesada", img: "fig-banco-extensor.svg" },
       { n: "Leg press horizontal + panturrilha no leg", m: "Super série adaptada", d: "2x20+20", img: "fig-leg-press-horizontal.svg" },
-      { n: "Afundo alternado || abdominal canivete no colchonete (tabata)", m: "Série adaptada", d: "2x20 no afundo; 4x20\" com 10\" de descanso no abdominal" }
+      { n: "Afundo alternado || abdominal canivete no colchonete (tabata)", m: "Série adaptada", d: "2x20 no afundo; 4x20\" com 10\" de descanso no abdominal", img: "fig-abdominal-canivete.svg" }
     ]},
     { t: "MMSS — Costas + Bíceps + Trapézio + Abdômen", ex: [
       { n: "Manguito rotação externa || remada unilateral na polia média", m: "Aquecimento", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
@@ -420,7 +421,363 @@ var STUDENTS = {
   ],
   evoFoot: "Avaliação única em 27/05/2026, protocolo Pollock 7 dobras (somatório 131 mm). Altura 1,72 m; nascido em 09/01/1998. BF e massa magra são faixas estimadas no design.",
   history: []
-}
+},
+"360088": {
+  name: "Maria Angélica de Alvarenga", month: "Dezembro 2026",
+  plan: "Mesociclo de 30 a 40 dias. Ajuste com base nas informações passadas pela aluna: volume de movimentos reduzido para aumentar cargas de treino.",
+  cardio: "Sem meta de cardio na página de dezembro de 2026 (meses anteriores traziam ao menos 150 min/semana).",
+  note: "Alongamentos básicos: 2 a 4 séries de 15 a 20 segundos cada posição, de preferência ao acordar (ou antes do treino).",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER SET:</b> 4x10+10.<br>Descanso entre exercícios: 1min20seg. Descanso entre séries: máx. 2 min.",
+  days: [
+    { t: "A — Membros superiores (Costas + Bíceps + Lombar + Trapézio)", ex: [
+      { n: "Manguito rotação externa na polia média || Remada neutra unilateral na polia média", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Pulley Aberto Pronado com barra", m: "Pirâmide", d: "Aumentar carga sempre que possível, nas séries com menos reps", img: "fig-pulley-pronado.svg" },
+      { n: "Remada Curvada Pronada com barra reta || Remada Curvada neutra BILATERAL com halter", m: "Adaptada", d: "2x10 cada", img: "fig-remada-curvada-pronada.svg" },
+      { n: "Extensão de ombros com barra na polia alta || Rosca pronada com barra na polia baixa", m: "Adaptada", d: "2x10 cada", img: "fig-pulldown-extensao.svg" },
+      { n: "Rosca direta com halteres + Abdominal supra completo", m: "Adaptada", d: "2x10+20", img: "fig-rosca-direta-barra.svg" },
+      { n: "Banco Lombar || Remada alta com barra W", m: "Feeder set", d: "2 séries de 10 reps em cada", img: "fig-lombar-romano.svg" }
+    ]},
+    { t: "B — Membros inferiores (Quadríceps + Abdômen + Panturrilhas)", ex: [
+      { n: "Abdominal infra no colchonete + Agachamento isométrico 45'' a 1min", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-infra.svg" },
+      { n: "Banco Extensor", m: "Pirâmide", d: "Progressão de carga e drop na última série 8+8", img: "fig-banco-extensor.svg" },
+      { n: "Agachamento Guiado OU Pendular {se tiver}", m: "Pirâmide", d: "Progressão de carga e movimento lento", img: "fig-agachamento-articulado.svg" },
+      { n: "Afundo unilateral no guiado ou com sobrecarga", m: "Adaptado", d: "2x12 cada perna" },
+      { n: "Leg press Horizontal + Panturrilha no Leg", m: "Adaptado", d: "4x10+10 — insistência no movimento do leg (2 tempos)", img: "fig-leg-press-horizontal.svg" }
+    ]},
+    { t: "C — Membros superiores (Peito + Ombros + Tríceps + Abdômen)", ex: [
+      { n: "Flexão de braços ajoelhada + Abdominal supra tocando os pés com perna 90°", m: "Aquecimento/Warm up", d: "2x15~20" },
+      { n: "Crucifixo no banco 30° + Desenvolvimento de ombros com anilha", m: "Super série adaptada", d: "2x10+10", img: "fig-crucifixo-30.svg" },
+      { n: "Supino 30° com halteres + Elevação lateral de ombros com halteres", m: "Super série feeder", d: "4x10+10", img: "fig-supino-30.svg" },
+      { n: "Tríceps Polia alta com barra || Tríceps arremesso com corda", m: "Adaptado", d: "2x10 cada", img: "fig-triceps-polia-v.svg" },
+      { n: "Supino Máquina || Banco Voador", m: "Adaptado", d: "2x10 cada", img: "fig-supino-maquina.svg" }
+    ]},
+    { t: "D — Membros inferiores (Posterior de coxas + Panturrilhas)", ex: [
+      { n: "Banco Abdutor + Agachamento sumô {bem lento}", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-cadeira-abdutora.svg" },
+      { n: "Glúteo máquina unilateral ou na polia", m: "Adaptado", d: "3 séries de 10 reps cada" },
+      { n: "Elevação pélvica máquina ou livre", m: "Feeder set", d: "Movimento controlado contraindo bem toda a perna", img: "fig-elevacao-pelvica.svg" },
+      { n: "Mesa flexora", m: "Pirâmide", d: "Progressão de carga à medida das séries", img: "fig-mesa-flexora.svg" },
+      { n: "Stiff com barra", m: "Super série", d: "3x15+15 se possível; caso não dê supersérie, realize logo em sequência. (2º exercício da supersérie não nomeado no design.)", img: "fig-stiff.svg" }
+    ]}
+  ],
+  evo: [],
+  postural: "Ombros em depressão com leve rotação interna; escápulas em tilt anterior superior (possível fraqueza de trapézio e serrátil); baixa mobilidade escapular; leve anterversão pélvica com aumento da curvatura lombar (possível encurtamento de iliopsoas e glúteo máximo); cifose cervical e peitoral encurtado; encurtamento de panturrilhas e baixa mobilidade no ritmo lombo-pélvico.<br>Progressões: melhora do sistema metabólico e da disposição de energia diária; mobilidade escapular e dos ombros; mobilidade de pelve, quadril e tornozelo; fortalecimento de serrátil anterior/posterior, CORE e quadrado lombar; hipertrofia (ganho de massa magra).",
+  evoFoot: "Avaliação postural (sem data no design). Peso 62 kg citado na orientação de água; sem altura, % de gordura, massa magra ou medidas registrados.",
+  history: [
+    { m: "Novembro 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Dezembro 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Março 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Abril 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Maio 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Setembro 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Outubro 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." }
+  ]
+},
+"284053": {
+  name: "Angelica Gonzáles", month: "Dezembro 2026",
+  plan: "Planejamento 4 a 8 semanas: ganho de força, emagrecimento, hipertrofia.",
+  cardio: "Escolha o tipo de aeróbico que melhor encaixa na sua rotina e faça seu controle glicêmico. (Sem meta de minutos na página atual.)",
+  note: "Priorizar qualidade de execução e conforto; não prender a respiração; respeitar limites de amplitude e intensidade. Monitorar a glicemia conforme orientação da equipe do diabetes; em caso de desconforto, interromper e comunicar.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER SET:</b> 4x10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min. Legenda do design compartilhado (PEDRO GARRIDO CONSULT).",
+  days: [
+    { t: "Treino 1 — Fullbody com ênfase na parte anterior", ex: [
+      { n: "Mobilidade de ombros: manguito com elástico (rotação externa)", m: "Aquecimento", d: "", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Banco extensor", m: "3x12 a 15", d: "Controle a velocidade do movimento lentamente", img: "fig-banco-extensor.svg" },
+      { n: "Supino máquina sentada", m: "2x10 a 12", d: "Realizar com o cotovelo na altura dos ombros", img: "fig-supino-maquina.svg" },
+      { n: "Remada baixa sentada", m: "2x10 a 12", d: "Realizar na máquina sentada, na máquina sem apoio", img: "fig-remada-baixa.svg" },
+      { n: "Rosca direta com barra na polia baixa", m: "2x8 a 10", d: "Pode fazer livre", img: "fig-rosca-direta-barra.svg" }
+    ]},
+    { t: "Treino 2 — Fullbody com ênfase na parte posterior", ex: [
+      { n: "Agachamento thruster com anilha", m: "2x10 a 12", d: "Realizar no banco ou caixa de apoio (desde que não provoque dor)" },
+      { n: "Pulley neutro com triângulo", m: "3x12", d: "Pode realizar na máquina", img: "fig-pulley-pronado.svg" },
+      { n: "Tríceps com barra polia alta", m: "3x10 a 15", d: "", img: "fig-triceps-polia-v.svg" },
+      { n: "Panturrilha em pé com apoio", m: "3x12 a 15", d: "" },
+      { n: "Cadeira flexora", m: "2x12", d: "Somente se tiver cadeira sentada ou realizar flexão de joelho em pé com caneleira", img: "fig-mesa-flexora.svg" }
+    ]}
+  ],
+  evo: [
+    { d: "02/03/2021", peso: "59 kg", gord: "23,8%", magra: "44 kg", badge: "ini" },
+    { d: "12/09/2022", peso: "61 kg", gord: "22%", magra: "48 kg", badge: "ok", dp: "+2 kg", dg: "−1,8 p.p.", dgGood: true, dm: "+4 kg", dmGood: true }
+  ],
+  evoFoot: "Avaliações pelo protocolo Pollock 7 dobras. Avaliação mais recente no design: 12/09/2022. Altura 1,64 m; nascida em 01/08/1989. O arquivo cita uma \"avaliação antiga (março 2022)\" com os mesmos números de 02/03/2021 — possível erro de ano no design.",
+  history: [
+    { m: "Setembro 2020 (mesociclo 1)", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Novembro 2020 (mesociclo 2)", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Mesociclo 3 (mês não informado no design)", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2026", d: "", o: "Cardio: 120 min semanais. Divisão não levantada nesta etapa." },
+    { m: "Abril 2026", d: "", o: "Cardio: 120 min semanais. Divisão não levantada nesta etapa." },
+    { m: "Setembro 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." }
+  ]
+},
+"613864": {
+  name: "Pedro Garrido", month: "Outubro 2026",
+  plan: "Objetivos do mesociclo: melhora da composição corporal; mobilidade de ombros, coluna torácica e quadris; fortalecimento de core, cadeia posterior e estabilizadores escapulares.",
+  cardio: "Exercícios aeróbicos conforme a preferência do aluno. Tente realizar + 100 min/semana.",
+  note: "Alongamentos básicos: de preferência ao acordar, todos os dias, 1x30'' cada posição.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER SET:</b> 4x10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "A — Costas • Trapézio • Abdômen", ex: [
+      { n: "Barra fixa apenas retração escapular [15 reps] + Remada unilateral na polia média", m: "Aquecimento/Warm up", d: "15 reps", img: "fig-remada-unilateral-polia.svg" },
+      { n: "Pulley aberto pronado", m: "Feeder set", d: "Série de controle, não exagerar nas cargas", img: "fig-pulley-pronado.svg" },
+      { n: "Remada curvada com barra reta pronada", m: "Feeder set adaptado", d: "3x10 a 15", img: "fig-remada-curvada-pronada.svg" },
+      { n: "Pulldown com barra na polia alta + Remada curvada unilateral com halter", m: "Super série", d: "", img: "fig-pulldown-polia-alta.svg" },
+      { n: "Remada máquina neutra", m: "Drop set adaptado", d: "2x10+10 — reduzir 40/50% da carga no drop", img: "fig-remada-maquina-neutra.svg" },
+      { n: "Extensão de tronco no banco romano || Abdominal oblíquo alternado", m: "Adaptado", d: "2x20 cada", img: "fig-lombar-romano.svg" }
+    ]},
+    { t: "B — Peito • Abdômen", ex: [
+      { n: "Manguito rotação externa || WALLslides", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Abdominal supra com anilha + Flexão de braços no colchonete", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-supra.svg" },
+      { n: "Supino 30° com halteres", m: "Feeder set", d: "Realizar + 1 série de crucifixo após o fim dessa série", img: "fig-supino-30.svg" },
+      { n: "Supino máquina", m: "Drop set adaptado", d: "3x10+10 — pode reduzir 40/50% da carga no drop", img: "fig-supino-maquina.svg" },
+      { n: "Cross over polia alta", m: "Feeder set", d: "Controle do movimento e descanso reduzido", img: "fig-crossover-polia-alta.svg" },
+      { n: "Banco voador aberto", m: "Pico de contração", d: "", img: "fig-voador.svg" }
+    ]},
+    { t: "C — Pernas • Abdômen", ex: [
+      { n: "Abdominal infra || Stiff com barra reta", m: "Aquecimento/Warm up", d: "2x15 cada", img: "fig-abdominal-infra.svg" },
+      { n: "Elevação pélvica máquina ou livre com barra", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-elevacao-pelvica.svg" },
+      { n: "Agachamento guiado OU Hack", m: "Adaptado", d: "3x12 a 15", img: "fig-agachamento-articulado.svg" },
+      { n: "Leg press + Panturrilha no leg", m: "Super série", d: "", img: "fig-leg-press-horizontal.svg" },
+      { n: "Banco extensor", m: "Drop set adaptado", d: "2 séries 10+10", img: "fig-banco-extensor.svg" },
+      { n: "Banco flexor", m: "Pico de contração", d: "Alongamento do posterior em todos os intervalos de séries", img: "fig-mesa-flexora.svg" }
+    ]},
+    { t: "D — Ombros • Bíceps • Tríceps", ex: [
+      { n: "Manguito rotação externa || Tríceps polia alta com corda", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Desenvolvimento de ombros na máquina + Rosca neutra com halteres", m: "Aquecimento/Warm up", d: "Pode separar", img: "fig-desenvolvimento-maquina.svg" },
+      { n: "Tríceps polia alta com barra", m: "Drop set adaptado", d: "2 séries 10+10 || reduzir 40/50% da carga no drop", img: "fig-triceps-polia-v.svg" },
+      { n: "Abdução de ombros com halteres + Rosca neutra com corda na polia baixa", m: "Super série", d: "3x12 cada", img: "fig-elevacao-lateral.svg" },
+      { n: "Rosca direta com barra W + Crucifixo inverso com halteres", m: "Super série", d: "3x12 cada", img: "fig-rosca-direta-barra.svg" },
+      { n: "Rosca pronada com barra W + Tríceps testa com halter + Abdominal canivete", m: "Triset", d: "", img: "fig-rosca-pronada-barra.svg" }
+    ]}
+  ],
+  evo: [
+    { d: "12/09/2022", peso: "69,3 kg", gord: "não informada", magra: "não informada", badge: "ini" },
+    { d: "08/10/2026", peso: "75,9 kg", gord: "17,1%", magra: "~63 kg", badge: "ok", dp: "+6,6 kg", dg: null, dgGood: null, dm: null }
+  ],
+  postural: "Observar o controle de joelhos, quadris e tornozelos durante o agachamento. Foco: mobilidade de ombros, coluna torácica e quadris; fortalecimento de core, cadeia posterior e estabilizadores escapulares.",
+  evoFoot: "Avaliações pelo protocolo Pollock 7 dobras. Avaliação de 08/10/2026: gordura 17,1%, massa magra ~63 kg, massa de gordura ~13 kg. Altura 1,70 m; nascido em 29/04/1990. Avaliações anteriores registram só o peso.",
+  history: [
+    { m: "Abril 2020", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Maio 2020", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Junho 2020", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Julho 2020", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Abril 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Julho 2026", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." }
+  ]
+},
+"336373": {
+  name: "Arthur Secchin", month: "Setembro 2026",
+  plan: "Sem linha de planejamento na página de setembro de 2026.",
+  cardio: "Pelo menos 100 min semanais de cardio (orientação de jan/2026 e abr/mai/2026): escada 15 a 30 min, vel 7 a 11, PSE 8/10, ou esteira/elíptico 25 min, PSE 8/10.",
+  note: "Alongamentos ao acordar ou após o treino; água pelo menos 35 ml por kg de peso corporal.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PIRÂMIDE INVERSA:</b> 8-10-12-15 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x8~10 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min. Alongamentos básicos indicados.",
+  days: [
+    { t: "Dia 1 — Costas • Bíceps • Posterior de ombro • Lombar • Trapézio", ex: [
+      { n: "Manguito — rotação externa || Remada unilateral polia média c/ rotação", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Pulley Pronado Aberto com barra", m: "Pirâmide", d: "Realizar 1 série de barra fixa isométrica no final, 30''", img: "fig-pulley-pronado.svg" },
+      { n: "Remada Curvada unilateral c/ halter || Remada Curvada Pronada com barra reta livre", m: "Feeder set", d: "Realizar 2 séries de cada", img: "fig-remada-unilateral-halter.svg" },
+      { n: "Remada Máquina Neutra OU Remada Baixa Neutra", m: "Drop set adaptado", d: "2x10+10 — peitoral estufado, evite rotacionar ombro", img: "fig-remada-maquina-neutra.svg" },
+      { n: "Rosca pronada com barra W || Rosca Direta com barra W", m: "Super série feeder set", d: "", img: "fig-rosca-pronada-barra.svg" },
+      { n: "Crucifixo inverso com halteres + Rosca COM GIRO com halteres", m: "Adaptado", d: "Em sequência, 2x10 cada", img: "fig-crucifixo-inverso.svg" },
+      { n: "Lombar no banco Romano + Abdominal supra oblíquo", m: "Super série", d: "15 a 20 de cada, 3x", img: "fig-lombar-romano.svg" }
+    ]},
+    { t: "Dia 2 — Peito • Tríceps • Ombro • Abs", ex: [
+      { n: "Manguito — rotação externa na polia média || Tríceps Polia alta com corda", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Supino Máquina || Desenvolvimento Máquina", m: "Aquecimento/Warm up", d: "Realizar 2x15 a 20 cada", img: "fig-supino-maquina.svg" },
+      { n: "Supino no banco 30° com Halteres", m: "Feeder set adaptado", d: "3 a 4 séries de 8 a 12 reps — sem perder controle do movimento", img: "fig-supino-30.svg" },
+      { n: "Crucifixo BCO 30° com halteres || Banco Voador Aberto", m: "Feeder set", d: "Realizar 2 séries de cada, bem controlado", img: "fig-crucifixo-30.svg" },
+      { n: "Elevação frontal de ombros c/ barra W + Tríceps francês com halter unilateral", m: "Adaptado", d: "2x10+10", img: "fig-elevacao-frontal.svg" },
+      { n: "Abdução de ombros {elevação lateral} com halteres + Tríceps Polia alta com barra V", m: "Super série", d: "", img: "fig-elevacao-lateral.svg" },
+      { n: "Tríceps testa com anilha + Abdominal completo colchonete", m: "Super série", d: "", img: "fig-triceps-testa.svg" }
+    ]},
+    { t: "Dia 3 — LEGS: Pernas geral • ABS", ex: [
+      { n: "Abdominal Infra no colchonete || Afundo alternado sem carga", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-infra.svg" },
+      { n: "Stiff com Barra reta", m: "Aquecimento/Warm up", d: "Movimento controlado, progredir carga quando possível", img: "fig-stiff.svg" },
+      { n: "Mesa Flexora || Banco Abdutor", m: "Feeder set", d: "2 séries em cada, com pico de contração, 10 a 12 reps", img: "fig-mesa-flexora.svg" },
+      { n: "Elevação Pélvica Máquina ou livre", m: "Pirâmide", d: "Progressão gradativa", img: "fig-elevacao-pelvica.svg" },
+      { n: "Agachamento sumô com halter ou Máquina de agachamento ou Livre", m: "Feeder set", d: "3 a 4 séries de 8 a 12 reps", img: "fig-agachamento-sumo.svg" },
+      { n: "Banco Extensor", m: "Drop set", d: "2 séries drop 10+10 e + 1 série unilateral alternado, 25 reps cada perna", img: "fig-banco-extensor.svg" },
+      { n: "Panturrilha no Leg || Banco sóleo ou panturrilha máquina", m: "Feeder set", d: "3 séries de 15 reps em cada", img: "fig-soleo.svg" }
+    ]},
+    { t: "Dia 4 — FULL BODY ADAPTATIVO", ex: [
+      { n: "Agachamento Thruster [movimento único: agachamento + desenvolvimento com anilha]", m: "Aquecimento/Warm up", d: "2x15~20" },
+      { n: "Elevação combinada com halteres + Abdominal canivete no colchonete ou banco", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-canivete.svg" },
+      { n: "Leg Press + Panturrilha no Leg", m: "Super série", d: "3 séries de 15 reps cada", img: "fig-leg-press-horizontal.svg" },
+      { n: "Pulley Supinado com barra || Pulley Pronado com barra", m: "Feeder set", d: "2 séries em cada", img: "fig-pulley-pronado.svg" },
+      { n: "Supino Reto Máquina + Rosca Direta com halteres", m: "Super série adaptada", d: "3x12+12", img: "fig-supino-maquina.svg" },
+      { n: "Remada Curvada Bilateral com halteres + Tríceps Francês Bilateral com halter", m: "Super série adaptada", d: "3x12+12", img: "fig-remada-curvada-pronada.svg" }
+    ]}
+  ],
+  evo: [
+    { d: "07/01/2022", peso: "77,2 kg", gord: "11,3%", magra: "não informada", badge: "ini" }
+  ],
+  postural: "Ombros com slide anterior, leve elevação do lado esquerdo; possível escoliose torácica/lombar; leve retroversão pélvica; abdução dos pés e boa mobilidade de quadril; escápulas em retração, cabeça anteriorizada e discinesia escapular; rotação interna de ombros em excesso; panturrilha encurtada.<br>Reavaliação postural (jan/2026, por fotos): excelente adaptação de condicionamento, porém o ajuste atual mais importante é organizar a postura escapular e torácica para melhorar eficiência mecânica e performance.",
+  evoFoot: "Avaliação única com números em 07/01/2022, protocolo Pollock 7 dobras. Massa magra / massa gorda não informadas no design. Altura 1,73 m.",
+  history: [
+    { m: "Janeiro 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Fevereiro 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Março 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Maio 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Julho 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Setembro 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Novembro 2022", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2023", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Março 2023", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Junho 2023", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Dezembro 2023", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Maio 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Outubro 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Dezembro 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Abril 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Maio 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Agosto 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2026", d: "", o: "Cardio: pelo menos 100 min semanais; alongamentos todos os dias. Divisão não levantada nesta etapa." },
+    { m: "Abril/Maio 2026", d: "", o: "Cardio: pelo menos 100 min semanais; alongamentos todos os dias. Divisão não levantada nesta etapa." }
+  ]
+},
+"297237": {
+  name: "Lucas de Lima", month: "Setembro 2026",
+  plan: "Sem linha de planejamento na página de setembro de 2026.",
+  cardio: "Cardio pós-treino em cada dia: 10 a 35 min, PSE 6 a 8/10 (conforme o dia). Sem meta semanal em minutos na página atual.",
+  note: "Alongamentos e aquecimentos tão importantes quanto o restante do treino; exercícios podem ser alterados em caso de não-adaptação, manter feedback atualizado.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10+10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x10 &nbsp;|&nbsp; <b>SUPER SÉRIE FEEDER SET:</b> 4x10+10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "Dia 1 — Costas • Trapézio • Lombar • Bíceps", ex: [
+      { n: "Lombar no banco romano || Abdominal oblíquo alternado || barra fixa isométrica 2x30''", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-lombar-romano.svg" },
+      { n: "Pulley Aberto Pronado | Supinado", m: "Feeder set", d: "Realizar 2 séries de cada pegada, 8 a 12 reps por série", img: "fig-pulley-pronado.svg" },
+      { n: "Rosca Neutra com corda na polia baixa + Elevação de ombros {trapézio} com corda polia baixa", m: "Super série", d: "3x12+12", img: "fig-rosca-neutra-halteres.svg" },
+      { n: "Remada unilateral na polia média || Rosca T unilateral na polia", m: "Feeder set", d: "Realizar 2 séries em cada", img: "fig-remada-unilateral-polia.svg" },
+      { n: "Remada Máquina Neutra + Rosca Pronada com barra W", m: "Super série", d: "3x15+15", img: "fig-remada-maquina-neutra.svg" },
+      { n: "Abdominal Supra curto + Rosca direta com barra W livre", m: "Adaptado", d: "2x MÁX cada", img: "fig-abdominal-supra.svg" }
+    ]},
+    { t: "Dia 2 — Pernas (FOCO QUADRÍCEPS)", ex: [
+      { n: "Agachamento conjugado c/ abdominal no banco declinado", m: "Aquecimento/Warm up", d: "2x15~20" },
+      { n: "Banco Adutor", m: "Pico de contração", d: "Realizar 1 série de afundo alternado após o fim desse, 1x30 [15 cada perna]", img: "fig-cadeira-adutora.svg" },
+      { n: "Agachamento Guiado ou Pendular Máquina", m: "Feeder set", d: "Pode realizar no hack se tiver", img: "fig-agachamento-articulado.svg" },
+      { n: "Leg Press Horizontal + Panturrilha no leg", m: "Super série", d: "Realizar + 2 séries somente panturrilha, 15 reps", img: "fig-leg-press-horizontal.svg" },
+      { n: "Banco Extensor", m: "Feeder set", d: "Movimento controlado, sem \"solavancos\"", img: "fig-banco-extensor.svg" },
+      { n: "Abdominal infra colchonete ou Abdominal completo no colchonete", m: "Série padrão", d: "", img: "fig-abdominal-infra.svg" }
+    ]},
+    { t: "Dia 3 — Peito • Tríceps • Ombros • Abdômen", ex: [
+      { n: "Abdominal supra com braços esticados || Crucifixo com halteres no banco 30°", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-supra.svg" },
+      { n: "Supino com halteres no banco 30°", m: "Feeder set", d: "Controle do movimento e progredir carga eventualmente", img: "fig-supino-30.svg" },
+      { n: "Elevação de ombros {abdução} lateral com halteres + Tríceps polia alta com corda", m: "Super série feeder set", d: "", img: "fig-elevacao-lateral.svg" },
+      { n: "Banco Voador Aberto + Desenvolvimento Neutro com anilha", m: "Super série", d: "", img: "fig-voador.svg" },
+      { n: "Supino Máquina + Elevação Frontal com barra W", m: "Super série", d: "", img: "fig-supino-maquina.svg" },
+      { n: "Tríceps francês com corda na polia média || Tríceps Polia alta com barra", m: "Adaptada", d: "2x MÁX cada", img: "fig-triceps-frances-corda.svg" }
+    ]},
+    { t: "Dia 4 — Pernas (FOCO POSTERIOR DE COXA)", ex: [
+      { n: "Abdominal SUPRA (joelho esticado tocando os pés) + Posição de cócoras 20 a 30''", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-abdominal-supra.svg" },
+      { n: "Banco Adutor", m: "Aquecimento/Warm up", d: "2 séries com carga moderada", img: "fig-cadeira-adutora.svg" },
+      { n: "Stiff com barra reta", m: "Feeder set", d: "3 a 4 séries de 10 reps cada", img: "fig-stiff.svg" },
+      { n: "Mesa ou cadeira Flexora", m: "Pico de contração", d: "Alongamento de posterior de coxa no intervalo das séries (20'')", img: "fig-mesa-flexora.svg" },
+      { n: "Agachamento Guiado OU livre", m: "Feeder set", d: "Carga moderada, controlar amplitude, pés abertos", img: "fig-agachamento-articulado.svg" },
+      { n: "Panturrilha na máquina ou banco sóleo", m: "Adaptada", d: "2x20", img: "fig-soleo.svg" }
+    ]}
+  ],
+  evo: [
+    { d: "25/01/2024", peso: "90 kg", gord: "23,47%", magra: "68,9 kg", badge: "ini" }
+  ],
+  postural: "Leve retroversão pélvica gerando retificação lombar; hipercifose cervical e peitoral encurtado; encurtamento de posterior de coxa e panturrilha, com necessidade de melhora da mobilidade (quadril/pelve); ombros em rotação interna, escápulas em tilt anterior superior (possível fraqueza de grande dorsal e serrátil).<br>Observação (abr/2025): melhora no padrão postural, porém hipercifose cervical anteriorizando a cabeça e rotação interna de ombros. Aumentar o foco de ativação de serrátil, low back e deltoides.",
+  evoFoot: "Avaliação única em 25/01/2024, protocolo Pollock 7 dobras. Taxa metabólica basal 1858 kcal. Altura 1,79 m; nascido em 24/07/1996. Quadril não medido.",
+  history: [
+    { m: "Janeiro 2024", d: "", o: "Cardio semanal: 100 min livres (20 min/dia, intensidade média). Divisão não levantada nesta etapa." },
+    { m: "Abril 2025", d: "", o: "Observação postural registrada (ver evolução). Divisão não levantada nesta etapa." }
+  ]
+},
+"770363": {
+  name: "Guilherme Pinho", month: "Abril 2026",
+  plan: "A partir de abril de 2026 o treino passa de 3 dias para 2 dias (Superiores / Inferiores). Descanso: entre séries máx. 1 min; entre exercícios máx. 2 min.",
+  cardio: "Cardio não especificado na página de abril de 2026. Última indicação registrada (janeiro 2026): 10 a 25 min diário, manter PSE 7/10.",
+  note: "Alongamentos: realizar ao acordar ou antes do treino (média 2x20'' cada); priorizar o grupo muscular do dia se fizer antes do treino. Tentar sempre realizar cardio e os alongamentos frequentemente; atualizar as fotos posturais quando possível.",
+  legend: "<b>AQUECIMENTO/WARM UP:</b> 2x15~20 &nbsp;|&nbsp; <b>SÉRIE PADRÃO:</b> 4x15 &nbsp;|&nbsp; <b>SUPER-SÉRIE:</b> 3x15+15 &nbsp;|&nbsp; <b>REST N' PAUSE:</b> 1x50 &nbsp;|&nbsp; <b>TRISET:</b> 3x12+12+12 &nbsp;|&nbsp; <b>PICO DE CONTRAÇÃO:</b> 3x10 &nbsp;|&nbsp; <b>PIRÂMIDE:</b> 1x15-1x12-1x10-1x8 &nbsp;|&nbsp; <b>PIRÂMIDE INVERSA:</b> 1x8-1x10-1x12-1x15 &nbsp;|&nbsp; <b>DROP SET:</b> 3x10+10 &nbsp;|&nbsp; <b>PRÉ EXAUSTÃO:</b> 2x6+14 &nbsp;|&nbsp; <b>6-20:</b> 3x6+20 &nbsp;|&nbsp; <b>SUPER SLOW:</b> 3x12 (3:3) &nbsp;|&nbsp; <b>2 TEMPOS:</b> 3x10 &nbsp;|&nbsp; <b>FEEDER SET:</b> 4x8~10 &nbsp;|&nbsp; <b>GVT:</b> 10x10.<br>Descanso entre séries: máx. 1 min. Descanso entre exercícios: máx. 2 min.",
+  days: [
+    { t: "A — Membros Superiores", ex: [
+      { n: "Manguito rotação externa || Elevação frontal com corda polia baixa", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-rotacao-externa-v3.svg" },
+      { n: "Pulley Aberto ou Pulley Maquina articulada", m: "Feeder set", d: "Realizar a 1ª série somente retração escapular", img: "fig-pulley-pronado.svg" },
+      { n: "Remada supinada maquina articulada ou barra + Elevação lateral de ombros com halteres", m: "Super série feeder set", d: "", img: "fig-remada-maquina-supinada.svg" },
+      { n: "Supino com halteres 30° + Rosca neutra com halteres", m: "Super série", d: "", img: "fig-supino-30.svg" },
+      { n: "Remada Baixa neutra + Crucifixo inverso com halteres", m: "Adaptado", d: "2x20+10", img: "fig-remada-baixa.svg" },
+      { n: "Banco voador aberto + Tríceps frances unilateral com halter", m: "Adaptado", d: "2x15+10", img: "fig-voador.svg" },
+      { n: "Rosca direta com barra W ou na Rosca Maquina", m: "Drop set", d: "3x10+10", img: "fig-rosca-direta-barra.svg" },
+      { n: "Tríceps Polia alta com barra", m: "Drop set adaptado", d: "3x10+10", img: "fig-triceps-polia-v.svg" },
+      { n: "Abdominal supra completo no colchonete + Abdominal obliquo alternado", m: "Super série", d: "", img: "fig-abdominal-supra.svg" }
+    ]},
+    { t: "B — Membros Inferiores", ex: [
+      { n: "Extensão lombar no banco Romano || Posição de cócoras 2x40'' para mobilidade", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-lombar-romano.svg" },
+      { n: "Banco Adutor [fecha] || Banco Abdutor {abre}", m: "Aquecimento/Warm up", d: "2x20 cada (realizando lento)", img: "fig-cadeira-adutora.svg" },
+      { n: "Agachamento Aberto no HACK || Agachamento Sumo com halter ou Máquina", m: "Feeder set", d: "Realizar 2 em cada", img: "fig-agachamento-articulado.svg" },
+      { n: "Leg Press || Panturrilha no leg", m: "Adaptada", d: "4x10 leg + 4x15 panturrilha — pode realizar separado ou em sequência", img: "fig-leg-press-horizontal.svg" },
+      { n: "Mesa Flexora || cadeira Flexora", m: "Feeder set", d: "2 séries em cada ou 4x10 se tiver somente um", img: "fig-mesa-flexora.svg" },
+      { n: "Banco Extensor", m: "Drop set", d: "3x10+10 reduzindo 50% da carga para fazer o movimento bem lento", img: "fig-banco-extensor.svg" },
+      { n: "Afundo alternado com halter + Stiff com Barra reta livre", m: "Super série", d: "", img: "fig-stiff.svg" },
+      { n: "Abdominal infra no colchonete + Abdominal com pernas esticadas ao alto tocando ponta dos pés", m: "Super série", d: "", img: "fig-abdominal-infra.svg" }
+    ]}
+  ],
+  evo: [],
+  postural: "Leve anterversão pélvica e \"anteriorização\" do quadril em relação ao tronco; encurtamento de posterior de coxa e panturrilha, com necessidade de melhora da mobilidade (quadril/pelve); ombros em rotação interna, escápulas em tilt anterior superior (possível fraqueza de grande dorsal e serrátil).<br>Reavaliação (jan/2026, por fotos): ombros em leve rotação interna, porém melhora da mobilidade escapular; possível escoliose lombar e alteração na posição do quadril gerando retroversão da pelve; encurtamento em membros inferiores; ritmo escápulo-umeral e lombo-pélvico alterados.",
+  evoFoot: "Avaliação postural (sem data no design). Peso 64,2 kg, altura 174 cm; nascido em 11/06/1994. Sem % de gordura, dobras ou medidas registrados no design.",
+  history: [
+    { m: "Novembro 2023", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Março 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Abril/Maio 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Julho 2024", d: "", o: "Orientações médicas limitaram temporariamente peito e ombros. Divisão não levantada nesta etapa." },
+    { m: "Outubro 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Dezembro 2024", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Abril 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Agosto 2025", d: "", o: "Mês presente no design — divisão não levantada nesta etapa." },
+    { m: "Janeiro 2026", d: "", o: "Cardio: 10 a 25 min diário, PSE 7/10. Divisão não levantada nesta etapa." }
+  ]
+},
+"356425": {
+  name: "João & Ka", month: "Outubro / Novembro 2026",
+  plan: "Treino em casa (halteres, elástico, espaldar, kettlebell, step/degrau e peso corporal). Prioridades: força, estabilidade, hipertrofia de membros inferiores e condicionamento. A técnica precede a carga, sempre.",
+  cardio: "Sem meta de cardio em minutos no design. Finisher SHAPEUP (2 opções, 30'' trabalho / 15'' descanso, realizar 2 vezes) + corrida 2x/semana com introdução gradual (5 min caminhada rápida + 5 ciclos de 1 min trote leve + 5 min caminhada leve).",
+  note: "Alongamentos básicos todos os dias. Ao atingir o máximo de repetições em todas as séries, aumentar a carga; sem carga adicional, aumentar o tempo sob tensão. Evitar correr antes do treino de inferiores.",
+  legend: "Os exercícios trazem séries e repetições indicadas em cada item. WARM-UP: aquecimento antes da parte principal.<br>Treino em casa: halteres, elástico, espaldar, kettlebell, step/degrau e peso corporal — nenhum aparelho de academia.",
+  days: [
+    { t: "A — Superiores", ex: [
+      { n: "Wall Slides || NOMONEY", m: "Warm-up", d: "2x15 repetições" },
+      { n: "Elevação/retração escapular com braços altos segurando peso", m: "Warm-up", d: "15 rep.", img: "fig-escapular-elevacao.svg" },
+      { n: "Mountain climbers apoiados no banco", m: "Warm-up", d: "3x30s || OPCIONAL" },
+      { n: "Supino com halteres + Remada Bilateral com halteres", m: "Série padrão", d: "3x10 a 15 cada (pode fazer super série ou separado)", img: "fig-supino-reto.svg" },
+      { n: "Desenvolvimento bilateral com halteres + Rosca neutra com halteres", m: "Super série", d: "3x12 +12", img: "fig-desenvolvimento-halteres.svg" },
+      { n: "Crucifixo com halteres || Remada unilateral com halter", m: "Super série", d: "2x10 cada (pode fazer super série se quiser)", img: "fig-crucifixo-30.svg" },
+      { n: "Facepull com elastico no espaldar || Tríceps frances unilateral com halter", m: "Super série", d: "Facepull 2x15 || tríceps francês 2x10 — não precisa fazer super série", img: "fig-facepull.svg" }
+    ]},
+    { t: "B — Inferiores", ex: [
+      { n: "Posição de cócoras isométrica + Mobilidade de quadril [posição do afundo frontal e lateral somente alongando]", m: "Warm-up", d: "2x30 a 60 segundos" },
+      { n: "Afundo Alternado — (marcar no chao o local de deslocamento)", m: "Warm-up", d: "15 reps cada perna por série, sem carga" },
+      { n: "Goblet Squat", m: "Série padrão", d: "4x8-12" },
+      { n: "Afundo bulgaro", m: "Série padrão", d: "4x10 cada perna (LENTO)" },
+      { n: "Stiff Bilateral com halteres || unilateral com halter", m: "Adaptado", d: "2x10 cada (10 reps cada perna no unilateral)", img: "fig-stiff.svg" },
+      { n: "Elevação pelvica BILATERAL || Panturrilha em pé no step/degrau/escada", m: "Série padrão", d: "3x15 cada exercício", img: "fig-elevacao-pelvica.svg" }
+    ]},
+    { t: "C — Core + Mobilidade + Condicionamento", ex: [
+      { n: "Dead Bug / Bird Dog", m: "Série padrão", d: "2 séries cada, 15 reps cada perna" },
+      { n: "Abdominal obliquo alternado", m: "Série padrão", d: "2x30, 15 para cada lado (pode fazer pedalada)" },
+      { n: "Rotação de tronco em posição de afundo [segurando ketlebel]", m: "Série padrão", d: "2 a 4 séries de 10x para cada lado" },
+      { n: "Barra fixa isométrica || Panturrilha contraida isométrica", m: "Isometria", d: "15'' a 30'' segundos, 2x cada" },
+      { n: "Abdominal completo", m: "Série padrão", d: "5x10", img: "fig-abdominal-completo.svg" }
+    ]}
+  ],
+  evo: [],
+  postural: "Karime: boa mobilidade geral e bom padrão de movimento; leve tendência à anteversão pélvica e necessidade de fortalecimento de core e glúteos.<br>Prioridades: força, estabilidade, hipertrofia de membros inferiores e condicionamento. (Sobre o João Lucas, no mesmo bloco: boa base de movimento geral; melhorar mobilidade de cadeia posterior e estabilidade escapular e controle do core.)",
+  evoFoot: "Avaliação postural de junho de 2026. Não há nenhuma avaliação com peso, altura ou % de gordura da Karime no design.",
+  history: [
+    { m: "Junho 2024", d: "A-B-C-D (academia, aparelhos) — Karime sozinha", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Agosto 2024", d: "A-B-C-D (academia, aparelhos) — Karime sozinha", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Outubro 2024", d: "A-B-C-D (academia, aparelhos) — Karime sozinha", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Janeiro 2025", d: "A-B-C-D (academia, aparelhos) — Karime sozinha", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Maio–Junho 2025", d: "A-B-C-D (academia, aparelhos) — Karime sozinha", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Setembro 2025", d: "A-B-C-D (academia) — casal", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Junho 2026", d: "A-B-C (em casa) — casal", o: "Com o bloco de avaliação. Lista de exercícios não levantada." },
+    { m: "Julho 2026", d: "A-B-C (em casa) — casal", o: "Mês presente no design — lista de exercícios não levantada." },
+    { m: "Agosto–Setembro 2026", d: "A-B-C (em casa) — casal", o: "Treino idêntico ao de out/nov 2026." }
+  ]
+},
+
 };
 
 /* ---------- helpers ---------- */
@@ -528,6 +885,9 @@ function renderStudent(code, coach){
       '</div></div>';
   }).join("");
   $("#evo").innerHTML = ev;
+  if (s.postural){
+    $("#evo").innerHTML += '<div class="av"><div><span class="dt2">Avaliação postural</span></div><p class="note" style="margin-top:8px">' + s.postural + '</p></div>';
+  }
   $("#evo-foot").textContent = s.evoFoot || "";
   $("#history").innerHTML = s.history.map(function(h){
     return '<div class="hist"><div class="hm">' + esc(h.m) + '</div><div class="hd">' + esc(h.d) + '</div>' +
@@ -561,7 +921,7 @@ function renderDay(i){
 
 /* ---------- coach view ---------- */
 function renderCoach(){
-  var order = ["420421","230406","780409","963082"];
+  var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","356425"];
   $("#coach-list").innerHTML = order.map(function(code){
     var s = STUDENTS[code];
     return '<div class="stu"><div class="nm2">' + esc(s.name) + '</div>' +
