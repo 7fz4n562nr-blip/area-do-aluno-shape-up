@@ -903,6 +903,26 @@ function runLockCountdown(until){
   tick();
   lockTimer = setInterval(tick, 250);
 }
+/* ---------- registro de acessos (planilha do professor) ---------- */
+function logAccess(code){
+  try {
+    if (location.search.indexOf("semregistro") !== -1) return;
+    var today = new Date().toISOString().slice(0,10);
+    var key = "su_log_" + code;
+    if (localStorage.getItem(key) === today) return;
+    localStorage.setItem(key, today);
+    var st = STUDENTS[code];
+    var now = new Date();
+    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    var when = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    var fd = new FormData();
+    fd.append("entry.1453524989", code);
+    fd.append("entry.329596337", st ? st.name : "");
+    fd.append("entry.797904919", when);
+    fd.append("entry.912949994", navigator.userAgent.slice(0,120));
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSe3R6U5ApQcJbHzDf5-oVJlyFAC5V8qKP-E0EtpIVmJbbZKiQ/formResponse", { method: "POST", mode: "no-cors", body: fd }).catch(function(){});
+  } catch(e){}
+}
 function tryLogin(){
   var code = $("#code").value.replace(/\D/g,"").slice(0,6);
   if (code.length !== 6){ $("#err").textContent = "Código não confere, confere os 6 dígitos e tenta de novo"; return; }
@@ -936,6 +956,7 @@ function deltaHtml(v, good){
 }
 function renderStudent(code, coach){
   currentCode = code; fromCoach = !!coach;
+  if (!coach) logAccess(code);
   var s = STUDENTS[code];
   $("#stu-name").textContent = s.name;
   $("#stu-month").textContent = "Treino do mês — " + s.month;
