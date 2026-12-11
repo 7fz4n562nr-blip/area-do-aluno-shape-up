@@ -58,7 +58,18 @@ button.small{width:auto;padding:8px 14px;font-size:13px;margin-top:0}
 .ex .nm{font-weight:700;font-size:15.5px}
 .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:2px 7px;margin:6px 6px 0 0;text-transform:uppercase}
 .ex .dt{color:var(--mut);font-size:13px;margin-top:6px}
-.ex img{flex:0 0 84px;width:84px;height:auto;border-radius:10px;border:1px solid var(--line);background:#000}
+.ex .thumbs{flex:0 0 auto;display:flex;gap:6px;align-items:flex-start}
+.thumb{position:relative;width:64px;background:none;border:0;padding:0;cursor:pointer;text-align:center;margin-top:0}
+.thumb.duo{width:48px}
+.thumb img{display:block;width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--red);background:#000}
+.thumb.duo img{width:48px;height:48px;border-radius:8px}
+.thumb .plus{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;line-height:20px;text-align:center}
+.thumb .cap{display:block;font-size:10px;font-weight:700;color:var(--red);margin-top:4px;line-height:1.2}
+.thumb.duo .cap{font-size:9px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:20px}
+.lb img{max-width:92vw;max-height:78vh;width:auto;height:auto;border-radius:12px;background:#000;border:1px solid var(--line)}
+.lb .lb-cap{color:#fff;font-size:14px;font-weight:700;margin-top:12px;text-align:center}
+.lb .lb-close{margin-top:14px;width:auto;padding:10px 18px}
 .more{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-top:8px;text-decoration:none}
 h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 10px}
 h2 span{color:var(--red)}
@@ -150,6 +161,7 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-he
   </section>
 
 </div>
+<div id="lightbox" class="lb hidden" onclick="closeLb()"><img id="lb-img" src="" alt=""><div class="lb-cap" id="lb-cap"></div><button type="button" class="lb-close" onclick="closeLb()">Fechar ×</button></div>
 <script>
 
 "use strict";
@@ -445,7 +457,7 @@ var STUDENTS = {
       { n: "Leg press Horizontal + Panturrilha no Leg", m: "Adaptado", d: "4x10+10 — insistência no movimento do leg (2 tempos)", img: "fig-leg-press-horizontal.svg" }
     ]},
     { t: "C — Membros superiores (Peito + Ombros + Tríceps + Abdômen)", ex: [
-      { n: "Flexão de braços ajoelhada + Abdominal supra tocando os pés com perna 90°", m: "Aquecimento/Warm up", d: "2x15~20" },
+      { n: "Flexão de braços ajoelhada + Abdominal supra tocando os pés com perna 90°", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-flexao-ajoelhada.svg" },
       { n: "Crucifixo no banco 30° + Desenvolvimento de ombros com anilha", m: "Super série adaptada", d: "2x10+10", img: "fig-crucifixo-30.svg" },
       { n: "Supino 30° com halteres + Elevação lateral de ombros com halteres", m: "Super série feeder", d: "4x10+10", img: "fig-supino-30.svg" },
       { n: "Tríceps Polia alta com barra || Tríceps arremesso com corda", m: "Adaptado", d: "2x10 cada", img: "fig-triceps-polia-v.svg" },
@@ -953,6 +965,76 @@ function renderStudent(code, coach){
   exit.textContent = fromCoach ? "Voltar" : "Sair";
   show("view-student");
 }
+function figFor(part, fallback){
+  var p = (part || "").toLowerCase();
+  function has(){ for (var i=0;i<arguments.length;i++){ if (p.indexOf(arguments[i]) !== -1) return true; } return false; }
+  if (has("barra fixa")) return "fig-barra-fixa-isometrica.svg";
+  if (has("remada neutra unilateral") && has("polia")) return "fig-remada-unilateral-polia.svg";
+  if (has("remada unilateral") && has("halter")) return "fig-remada-unilateral-halter.svg";
+  if (has("remada curvada neutra bilateral")) return "fig-remada-curvada-pronada.svg";
+  if (has("remada curvada")) return "fig-remada-curvada-pronada.svg";
+  if (has("remada m\u00e1quina") || has("remada maquina")) return has("supinada") ? "fig-remada-maquina-supinada.svg" : "fig-remada-maquina-neutra.svg";
+  if (has("remada baixa")) return "fig-remada-baixa.svg";
+  if (has("remada unilateral")) return "fig-remada-unilateral-polia.svg";
+  if (has("extens\u00e3o de ombros") || has("extensao de ombros")) return "fig-pulldown-extensao.svg";
+  if (has("remada")) return "fig-remada-maquina-neutra.svg";
+  if (has("pulldown") && has("extens")) return "fig-pulldown-extensao.svg";
+  if (has("pulldown")) return "fig-pulldown-polia-alta.svg";
+  if (has("pulley")) return "fig-pulley-pronado.svg";
+  if (has("crossover")) return "fig-crossover-polia-alta.svg";
+  if (has("facepull")) return "fig-facepull.svg";
+  if (has("crucifixo inverso")) return "fig-crucifixo-inverso.svg";
+  if (has("crucifixo m\u00e1quina") || has("crucifixo maquina")) return "fig-crucifixo-maquina.svg";
+  if (has("crucifixo")) return "fig-crucifixo-30.svg";
+  if (has("supino m\u00e1quina") || has("supino maquina")) return "fig-supino-maquina.svg";
+  if (has("supino 30") || has("supino inclinado") || has("supino no banco 30")) return "fig-supino-30.svg";
+  if (has("supino reto")) return "fig-supino-reto.svg";
+  if (has("supino")) return "fig-supino-30.svg";
+  if (has("voador")) return "fig-voador.svg";
+  if (has("desenvolvimento") && has("halteres")) return "fig-desenvolvimento-halteres.svg";
+  if (has("desenvolvimento")) return "fig-desenvolvimento-maquina.svg";
+  if (has("eleva\u00e7\u00e3o lateral") || has("elevacao lateral") || has("abdu\u00e7\u00e3o de ombros") || has("abducao de ombros")) return "fig-elevacao-lateral.svg";
+  if (has("eleva\u00e7\u00e3o frontal") || has("elevacao frontal")) return "fig-elevacao-frontal.svg";
+  if (has("eleva\u00e7\u00e3o p\u00e9lvica") || has("elevacao pelvica")) return "fig-elevacao-pelvica.svg";
+  if (has("tr\u00edceps testa") || has("triceps testa")) return "fig-triceps-testa.svg";
+  if (has("tr\u00edceps franc\u00eas") || has("triceps frances")) return "fig-triceps-frances-corda.svg";
+  if (has("tr\u00edceps corda") || has("triceps corda")) return "fig-triceps-corda.svg";
+  if (has("tr\u00edceps") || has("triceps")) return "fig-triceps-polia-v.svg";
+  if (has("rosca pronada")) return "fig-rosca-pronada-barra.svg";
+  if (has("rosca neutra")) return "fig-rosca-neutra-halteres.svg";
+  if (has("rosca t ")) return "fig-rosca-t-polia.svg";
+  if (has("rosca m\u00e1quina") || has("rosca maquina")) return "fig-rosca-maquina.svg";
+  if (has("rosca direta")) return "fig-rosca-direta-barra.svg";
+  if (has("rosca")) return "fig-rosca-direta-barra.svg";
+  if (has("abdominal canivete")) return "fig-abdominal-canivete.svg";
+  if (has("abdominal completo")) return "fig-abdominal-completo.svg";
+  if (has("abdominal infra")) return "fig-abdominal-infra.svg";
+  if (has("abdominal obl\u00edquo") || has("abdominal obliquo")) return "fig-abdominal-obliquo.svg";
+  if (has("abdominal supra")) return "fig-abdominal-supra.svg";
+  if (has("abdominal")) return "fig-abdominal-supra.svg";
+  if (has("lombar") || has("extens\u00e3o de tronco") || has("extensao de tronco")) return "fig-lombar-romano.svg";
+  if (has("prancha")) return "fig-prancha-isometrica.svg";
+  if (has("mesa flexora") || has("banco flexor")) return "fig-mesa-flexora.svg";
+  if (has("stiff")) return "fig-stiff.svg";
+  if (has("agachamento sumo") || has("agachamento sum\u00f4")) return "fig-agachamento-sumo.svg";
+  if (has("agachamento articulado")) return "fig-agachamento-articulado.svg";
+  if (has("agachamento")) return "fig-smith-squat.svg";
+  if (has("leg press")) return "fig-leg-press-horizontal.svg";
+  if (has("banco extensor") || has("cadeira extensora")) return "fig-banco-extensor.svg";
+  if (has("cadeira adutora") || has("banco adutor")) return "fig-cadeira-adutora.svg";
+  if (has("cadeira abdutora") || has("banco abdutor")) return "fig-cadeira-abdutora.svg";
+  if (has("afundo b\u00falgaro") || has("afundo bulgaro")) return "fig-afundo-bulgaro.svg";
+  if (has("afundo")) return "fig-afundo-unilateral.svg";
+  if (has("flex\u00e3o") || has("flexao")) return "fig-flexao-ajoelhada.svg";
+  if (has("escapular")) return "fig-escapular-elevacao.svg";
+  if (has("eleva\u00e7\u00e3o escapular") || has("elevacao escapular")) return "fig-escapular-elevacao.svg";
+  if (has("manguito") || has("rota\u00e7\u00e3o externa") || has("rotacao externa")) return "fig-rotacao-externa-v3.svg";
+  if (has("panturrilha") || has("s\u00f3leo") || has("soleo")) return "fig-soleo.svg";
+  if (has("gl\u00fateo") || has("gluteo")) return "fig-gluteo-maquina.svg";
+  return fallback || "";
+}
+function openLb(src, cap){ var lb = document.getElementById("lightbox"); document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = cap || ""; document.getElementById("lb-cap").textContent = cap || ""; lb.classList.remove("hidden"); }
+function closeLb(){ document.getElementById("lightbox").classList.add("hidden"); }
 function renderDay(i){
   var s = STUDENTS[currentCode];
   currentDay = i;
@@ -961,16 +1043,39 @@ function renderDay(i){
   var day = s.days[i];
   $("#day-title").textContent = day.t;
   $("#ex-list").innerHTML = day.ex.map(function(e, k){
-    var q = encodeURIComponent(e.n.split("||")[0].trim() + " execução");
+    var parts = e.n.split("||").map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+    if (parts.length < 2) parts = [e.n];
+    var isDuo = e.n.indexOf("||") !== -1 && parts.length > 1;
+    var figs = parts.map(function(p, idx){ return idx === 0 ? (e.img || "") : (figFor(p, e.img || "") || e.img || ""); });
+    var seen = {};
+    var uniqFigs = [];
+    figs.forEach(function(f, idx){ if (f && !seen[f]) { seen[f] = true; uniqFigs.push({fig: f, part: parts[idx]}); } });
+    var thumbsHtml = "";
+    if (uniqFigs.length) {
+      var cls = uniqFigs.length > 1 ? "thumb duo" : "thumb";
+      thumbsHtml = '<div class="thumbs">' + uniqFigs.map(function(u){
+        return '<button type="button" class="' + cls + '" data-src="img/' + u.fig + '" data-cap="' + esc(u.part) + '"><img src="img/' + u.fig + '" alt="' + esc(u.part) + '" loading="lazy"><span class="plus">+</span><span class="cap">Toque para ampliar</span></button>';
+      }).join("") + '</div>';
+    }
+    var linksHtml = parts.map(function(p, idx){
+      var q = encodeURIComponent(p + " execução");
+      var label = isDuo ? ("Ver execução " + (idx + 1) + " no YouTube ↗") : "Ver execução no YouTube ↗";
+      return '<a class="more" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">' + label + '</a>';
+    }).join("<br>");
     var h = '<div class="ex"><div class="tx"><div class="nm">' + (k+1) + '. ' + esc(e.n) + '</div>' +
       '<span class="badge">' + esc(e.m) + '</span>' +
       (e.d ? '<div class="dt">' + esc(e.d) + '</div>' : '') +
-      '<a class="more" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">Ver execução no YouTube ↗</a>' +
-      '</div>' +
-      (e.img ? '<img src="img/' + e.img + '" alt="' + esc(e.n) + '" loading="lazy">' : '') +
-      '</div>';
+      linksHtml +
+      '</div>' + thumbsHtml + '</div>';
     return h;
   }).join("");
+  if (!window.__lbBound) {
+    window.__lbBound = true;
+    document.getElementById("ex-list").addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest(".thumb") : null;
+      if (b) openLb(b.getAttribute("data-src"), b.getAttribute("data-cap"));
+    });
+  }
 }
 
 /* ---------- coach view ---------- */
