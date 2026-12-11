@@ -965,73 +965,109 @@ function renderStudent(code, coach){
   exit.textContent = fromCoach ? "Voltar" : "Sair";
   show("view-student");
 }
+/* Regra anti-erro (2026-12-11): a miniatura de cada movimento vem do NOME do movimento.
+   Nunca reaproveitar a figura do primeiro exercício para outro movimento, e nunca
+   mostrar figura quando não há uma figura confiável para aquele movimento. */
+function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function figFor(part, fallback){
-  var p = (part || "").toLowerCase();
-  function has(){ for (var i=0;i<arguments.length;i++){ if (p.indexOf(arguments[i]) !== -1) return true; } return false; }
+  var p = norm(part);
+  var ouIdx = p.search(/ ou /);
+  if (ouIdx !== -1) p = p.slice(0, ouIdx);
+  function has(){ for (var i = 0; i < arguments.length; i++){ if (p.indexOf(norm(arguments[i])) !== -1) return true; } return false; }
+  if (has("thruster")) return "fig-agachamento-thruster.svg";
+  if (has("agachamento conjugado")) return "fig-agachamento-conjugado.svg";
+  if (has("rotacao de tronco")) return "fig-rotacao-tronco-afundo.svg";
+  if (has("panturrilha em pe")) return "fig-panturrilha-em-pe.svg";
+  if (has("goblet")) return "fig-goblet-squat.svg";
+  if (has("mountain climber")) return "fig-mountain-climbers.svg";
+  if (has("dead bug") || has("bird dog")) return "fig-dead-bug.svg";
+  if (has("cocoras")) return "fig-cocoras-isometrica.svg";
+  if (has("wall slide") || has("wallslide")) return "fig-wall-slides.svg";
+  if (has("cross over") || has("crossover")) return "fig-crossover-polia-alta.svg";
   if (has("barra fixa")) return "fig-barra-fixa-isometrica.svg";
-  if (has("remada neutra unilateral") && has("polia")) return "fig-remada-unilateral-polia.svg";
-  if (has("remada unilateral") && has("halter")) return "fig-remada-unilateral-halter.svg";
-  if (has("remada curvada neutra bilateral")) return "fig-remada-curvada-pronada.svg";
-  if (has("remada curvada")) return "fig-remada-curvada-pronada.svg";
-  if (has("remada m\u00e1quina") || has("remada maquina")) return has("supinada") ? "fig-remada-maquina-supinada.svg" : "fig-remada-maquina-neutra.svg";
-  if (has("remada baixa")) return "fig-remada-baixa.svg";
-  if (has("remada unilateral")) return "fig-remada-unilateral-polia.svg";
-  if (has("extens\u00e3o de ombros") || has("extensao de ombros")) return "fig-pulldown-extensao.svg";
+  if (has("flexora") || has("flexor sentado") || has("banco flexor")) return "fig-mesa-flexora.svg";
+  if (has("remada") && has("unilateral") && has("halter")) return "fig-remada-unilateral-halter.svg";
+  if (has("remada") && has("unilateral") && has("polia")) return "fig-remada-unilateral-polia.svg";
+  if (has("remada") && has("unilateral")) return "fig-remada-unilateral-polia.svg";
+  if (has("remada") && has("curvada")) return "fig-remada-curvada-pronada.svg";
+  if (has("remada") && has("maquina")){
+    var ni = p.indexOf("neutra"), si = p.indexOf("supinada"), pi = p.indexOf("pronada");
+    var best = -1, fig = "fig-remada-maquina-neutra.svg";
+    if (ni !== -1 && (best === -1 || ni < best)){ best = ni; fig = "fig-remada-maquina-neutra.svg"; }
+    if (si !== -1 && (best === -1 || si < best)){ best = si; fig = "fig-remada-maquina-supinada.svg"; }
+    if (pi !== -1 && (best === -1 || pi < best)){ best = pi; fig = "fig-remada-maquina-neutra.svg"; }
+    return fig;
+  }
+  if (has("remada") && has("baixa")) return "fig-remada-baixa.svg";
   if (has("remada")) return "fig-remada-maquina-neutra.svg";
+  if (has("extensao de ombros")) return "fig-pulldown-extensao.svg";
   if (has("pulldown") && has("extens")) return "fig-pulldown-extensao.svg";
-  if (has("pulldown")) return "fig-pulldown-polia-alta.svg";
+  if (has("pulldown") || has("puxada alta")) return "fig-pulldown-polia-alta.svg";
   if (has("pulley")) return "fig-pulley-pronado.svg";
-  if (has("crossover")) return "fig-crossover-polia-alta.svg";
   if (has("facepull")) return "fig-facepull.svg";
   if (has("crucifixo inverso")) return "fig-crucifixo-inverso.svg";
-  if (has("crucifixo m\u00e1quina") || has("crucifixo maquina")) return "fig-crucifixo-maquina.svg";
+  if (has("crucifixo") && has("maquina")) return "fig-crucifixo-maquina.svg";
   if (has("crucifixo")) return "fig-crucifixo-30.svg";
-  if (has("supino m\u00e1quina") || has("supino maquina")) return "fig-supino-maquina.svg";
-  if (has("supino 30") || has("supino inclinado") || has("supino no banco 30")) return "fig-supino-30.svg";
-  if (has("supino reto")) return "fig-supino-reto.svg";
+  if (has("supino") && has("maquina") && !has("reto")) return "fig-supino-maquina.svg";
+  if (has("supino") && has("30")) return "fig-supino-30.svg";
+  if (has("supino") && has("inclinado")) return "fig-supino-30.svg";
+  if (has("supino") && has("reto")) return "fig-supino-reto.svg";
+  if (has("supino") && has("maquina")) return "fig-supino-maquina.svg";
   if (has("supino")) return "fig-supino-30.svg";
   if (has("voador")) return "fig-voador.svg";
-  if (has("desenvolvimento") && has("halteres")) return "fig-desenvolvimento-halteres.svg";
+  if (has("desenvolvimento") && has("halter")) return "fig-desenvolvimento-halteres.svg";
   if (has("desenvolvimento")) return "fig-desenvolvimento-maquina.svg";
-  if (has("eleva\u00e7\u00e3o lateral") || has("elevacao lateral") || has("abdu\u00e7\u00e3o de ombros") || has("abducao de ombros")) return "fig-elevacao-lateral.svg";
-  if (has("eleva\u00e7\u00e3o frontal") || has("elevacao frontal")) return "fig-elevacao-frontal.svg";
-  if (has("eleva\u00e7\u00e3o p\u00e9lvica") || has("elevacao pelvica")) return "fig-elevacao-pelvica.svg";
-  if (has("tr\u00edceps testa") || has("triceps testa")) return "fig-triceps-testa.svg";
-  if (has("tr\u00edceps franc\u00eas") || has("triceps frances")) return "fig-triceps-frances-corda.svg";
-  if (has("tr\u00edceps corda") || has("triceps corda")) return "fig-triceps-corda.svg";
-  if (has("tr\u00edceps") || has("triceps")) return "fig-triceps-polia-v.svg";
-  if (has("rosca pronada")) return "fig-rosca-pronada-barra.svg";
-  if (has("rosca neutra")) return "fig-rosca-neutra-halteres.svg";
-  if (has("rosca t ")) return "fig-rosca-t-polia.svg";
-  if (has("rosca m\u00e1quina") || has("rosca maquina")) return "fig-rosca-maquina.svg";
-  if (has("rosca direta")) return "fig-rosca-direta-barra.svg";
+  if (has("elevacao lateral") || has("abducao de ombros")) return "fig-elevacao-lateral.svg";
+  if (has("elevacao frontal")) return "fig-elevacao-frontal.svg";
+  if (has("elevacao pelvica")) return "fig-elevacao-pelvica.svg";
+  if (has("escapular")) return "fig-escapular-elevacao.svg";
+  if (has("triceps") && has("testa")) return "fig-triceps-testa.svg";
+  if (has("triceps") && has("frances")) return "fig-triceps-frances-corda.svg";
+  if (has("triceps") && has("corda")) return "fig-triceps-corda.svg";
+  if (has("triceps")) return "fig-triceps-polia-v.svg";
+  if (has("rosca") && has("pronada")) return "fig-rosca-pronada-barra.svg";
+  if (has("rosca") && has("neutra")) return "fig-rosca-neutra-halteres.svg";
+  if (has("rosca") && has("maquina")) return "fig-rosca-maquina.svg";
+  if (has("rosca") && has("direta")) return "fig-rosca-direta-barra.svg";
   if (has("rosca")) return "fig-rosca-direta-barra.svg";
   if (has("abdominal canivete")) return "fig-abdominal-canivete.svg";
   if (has("abdominal completo")) return "fig-abdominal-completo.svg";
   if (has("abdominal infra")) return "fig-abdominal-infra.svg";
-  if (has("abdominal obl\u00edquo") || has("abdominal obliquo")) return "fig-abdominal-obliquo.svg";
+  if (has("abdominal obliquo")) return "fig-abdominal-obliquo.svg";
   if (has("abdominal supra")) return "fig-abdominal-supra.svg";
   if (has("abdominal")) return "fig-abdominal-supra.svg";
-  if (has("lombar") || has("extens\u00e3o de tronco") || has("extensao de tronco")) return "fig-lombar-romano.svg";
   if (has("prancha")) return "fig-prancha-isometrica.svg";
-  if (has("mesa flexora") || has("banco flexor")) return "fig-mesa-flexora.svg";
+  if (has("lombar") || has("extensao de tronco")) return "fig-lombar-romano.svg";
   if (has("stiff")) return "fig-stiff.svg";
-  if (has("agachamento sumo") || has("agachamento sum\u00f4")) return "fig-agachamento-sumo.svg";
+  if (has("agachamento sumo")) return "fig-agachamento-sumo.svg";
   if (has("agachamento articulado")) return "fig-agachamento-articulado.svg";
   if (has("agachamento")) return "fig-smith-squat.svg";
   if (has("leg press")) return "fig-leg-press-horizontal.svg";
   if (has("banco extensor") || has("cadeira extensora")) return "fig-banco-extensor.svg";
   if (has("cadeira adutora") || has("banco adutor")) return "fig-cadeira-adutora.svg";
   if (has("cadeira abdutora") || has("banco abdutor")) return "fig-cadeira-abdutora.svg";
-  if (has("afundo b\u00falgaro") || has("afundo bulgaro")) return "fig-afundo-bulgaro.svg";
+  if (has("afundo bulgaro")) return "fig-afundo-bulgaro.svg";
   if (has("afundo")) return "fig-afundo-unilateral.svg";
-  if (has("flex\u00e3o") || has("flexao")) return "fig-flexao-ajoelhada.svg";
-  if (has("escapular")) return "fig-escapular-elevacao.svg";
-  if (has("eleva\u00e7\u00e3o escapular") || has("elevacao escapular")) return "fig-escapular-elevacao.svg";
-  if (has("manguito") || has("rota\u00e7\u00e3o externa") || has("rotacao externa")) return "fig-rotacao-externa-v3.svg";
-  if (has("panturrilha") || has("s\u00f3leo") || has("soleo")) return "fig-soleo.svg";
-  if (has("gl\u00fateo") || has("gluteo")) return "fig-gluteo-maquina.svg";
+  if (has("flexao")) return "fig-flexao-ajoelhada.svg";
+  if (has("manguito") || has("rotacao externa")) return "fig-rotacao-externa-v3.svg";
+  if (has("panturrilha") || has("soleo")) return "fig-soleo.svg";
+  if (has("gluteo")) return "fig-gluteo-maquina.svg";
   return fallback || "";
+}
+function splitParts(name){
+  var raw = [];
+  String(name).split(/\s*\|\|\s*/).forEach(function(seg){
+    seg.split(/\s\+\s/).forEach(function(q){ raw.push(q.trim()); });
+  });
+  raw = raw.filter(function(q){ return q; });
+  var out = [];
+  raw.forEach(function(q){
+    var nq = norm(q);
+    if (out.length && /^(com barra|supinado|supinada|neutro|neutra|pronada|pronado|interna|externa|unilateral|bilateral|isometrico|isometrica|fechada|aberta)\b/.test(nq)){
+      out[out.length - 1] = out[out.length - 1] + " + " + q;
+    } else out.push(q);
+  });
+  return out;
 }
 function openLb(src, cap){ var lb = document.getElementById("lightbox"); document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = cap || ""; document.getElementById("lb-cap").textContent = cap || ""; lb.classList.remove("hidden"); }
 function closeLb(){ document.getElementById("lightbox").classList.add("hidden"); }
@@ -1043,23 +1079,26 @@ function renderDay(i){
   var day = s.days[i];
   $("#day-title").textContent = day.t;
   $("#ex-list").innerHTML = day.ex.map(function(e, k){
-    var parts = e.n.split("||").map(function(x){ return x.trim(); }).filter(function(x){ return x; });
-    if (parts.length < 2) parts = [e.n];
-    var isDuo = e.n.indexOf("||") !== -1 && parts.length > 1;
-    var figs = parts.map(function(p, idx){ return idx === 0 ? (e.img || "") : (figFor(p, e.img || "") || e.img || ""); });
+    var parts = splitParts(e.n);
+    if (!parts.length) parts = [e.n];
+    var isMulti = parts.length > 1;
+    var figs = parts.map(function(p){ return figFor(p, ""); });
+    var used = {};
+    figs.forEach(function(f){ if (f) used[f] = true; });
+    if (!figs[0] && e.img && !used[e.img]){ figs[0] = e.img; used[e.img] = true; }
     var seen = {};
-    var uniqFigs = [];
-    figs.forEach(function(f, idx){ if (f && !seen[f]) { seen[f] = true; uniqFigs.push({fig: f, part: parts[idx]}); } });
+    var thumbs = [];
+    figs.forEach(function(f, idx){ if (f && !seen[f]){ seen[f] = true; thumbs.push({fig: f, part: parts[idx]}); } });
     var thumbsHtml = "";
-    if (uniqFigs.length) {
-      var cls = uniqFigs.length > 1 ? "thumb duo" : "thumb";
-      thumbsHtml = '<div class="thumbs">' + uniqFigs.map(function(u){
+    if (thumbs.length){
+      var cls = thumbs.length > 1 ? "thumb duo" : "thumb";
+      thumbsHtml = '<div class="thumbs">' + thumbs.map(function(u){
         return '<button type="button" class="' + cls + '" data-src="img/' + u.fig + '" data-cap="' + esc(u.part) + '"><img src="img/' + u.fig + '" alt="' + esc(u.part) + '" loading="lazy"><span class="plus">+</span><span class="cap">Toque para ampliar</span></button>';
       }).join("") + '</div>';
     }
     var linksHtml = parts.map(function(p, idx){
       var q = encodeURIComponent(p + " execução");
-      var label = isDuo ? ("Ver execução " + (idx + 1) + " no YouTube ↗") : "Ver execução no YouTube ↗";
+      var label = isMulti ? ("Ver execução " + (idx + 1) + " no YouTube ↗") : "Ver execução no YouTube ↗";
       return '<a class="more" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">' + label + '</a>';
     }).join("<br>");
     var h = '<div class="ex"><div class="tx"><div class="nm">' + (k+1) + '. ' + esc(e.n) + '</div>' +
@@ -1069,7 +1108,7 @@ function renderDay(i){
       '</div>' + thumbsHtml + '</div>';
     return h;
   }).join("");
-  if (!window.__lbBound) {
+  if (!window.__lbBound){
     window.__lbBound = true;
     document.getElementById("ex-list").addEventListener("click", function(ev){
       var b = ev.target.closest ? ev.target.closest(".thumb") : null;
