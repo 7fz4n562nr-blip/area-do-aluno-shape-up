@@ -85,7 +85,7 @@ h2 span{color:var(--red)}
 .pill.bad{background:rgba(255,90,90,.15);color:var(--amber)}
 .pill.ini{background:rgba(255,255,255,.08);color:var(--mut)}
 .nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center}
-.nums .lb{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.nums .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .nums .vl{font-size:19px;font-weight:800;margin-top:2px}
 .nums .dl{font-size:12px;margin-top:1px}
 .up{color:var(--green)} .down{color:var(--amber)} .flat{color:var(--mut)}
@@ -945,9 +945,9 @@ function renderStudent(code, coach){
   var ev = s.evo.map(function(a){
     return '<div class="av"><div><span class="dt2">' + esc(a.d) + '</span>' + badgeHtml(a.badge) + '</div>' +
       '<div class="nums">' +
-      '<div><div class="lb">Peso</div><div class="vl">' + esc(a.peso) + '</div>' + deltaHtml(a.dp, null) + '</div>' +
-      '<div><div class="lb">Gordura</div><div class="vl">' + esc(a.gord) + '</div>' + deltaHtml(a.dg, a.dgGood) + '</div>' +
-      '<div><div class="lb">Massa magra</div><div class="vl">' + esc(a.magra) + '</div>' + deltaHtml(a.dm, a.dmGood) + '</div>' +
+      '<div><div class="lbl">Peso</div><div class="vl">' + esc(a.peso) + '</div>' + deltaHtml(a.dp, null) + '</div>' +
+      '<div><div class="lbl">Gordura</div><div class="vl">' + esc(a.gord) + '</div>' + deltaHtml(a.dg, a.dgGood) + '</div>' +
+      '<div><div class="lbl">Massa magra</div><div class="vl">' + esc(a.magra) + '</div>' + deltaHtml(a.dm, a.dmGood) + '</div>' +
       '</div></div>';
   }).join("");
   $("#evo").innerHTML = ev;
