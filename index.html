@@ -101,6 +101,34 @@ h2 span{color:var(--red)}
 .stu .cd{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.25em;color:var(--red);margin:6px 0 2px}
 .stu .mt{color:var(--mut);font-size:13px;margin-bottom:10px}
 footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-height:1.7}
+
+/* ---------- bottom nav mobile + legenda colapsavel (quick wins 2026-12-13) ---------- */
+#sec-treino,#sec-evolucao,#sec-historico{scroll-margin-top:16px}
+.bottomnav{display:none}
+.legend-box{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:26px 0 14px;overflow:hidden}
+.legend-box summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 16px;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.legend-box summary::-webkit-details-marker{display:none}
+.legend-box summary .red{color:var(--red)}
+.legend-box summary .lg-hint{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.legend-box summary .lg-chev{color:var(--red);font-weight:800;transition:transform .25s ease}
+.legend-box[open] summary .lg-chev{transform:rotate(180deg)}
+.legend-box .legend{padding:0 16px 16px}
+.lg-foot{grid-column:1/-1}
+@media (max-width:700px){
+  #view-student{padding-bottom:92px}
+  .bottomnav{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,10,10,.96);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .bottomnav a .bn-dot{width:6px;height:6px;border-radius:50%;background:transparent}
+  .bottomnav a.on{color:#fff}
+  .bottomnav a.on .bn-dot{background:var(--red)}
+  .bottomnav a:active{transform:scale(.97)}
+}
+@media (prefers-reduced-motion:reduce){
+  .legend-box summary .lg-chev{transition:none}
+  .bottomnav a:active{transform:none}
+  html{scroll-behavior:auto}
+}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -132,20 +160,27 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-he
     <div class="month" id="stu-month"></div>
     <p class="plan" id="stu-plan"></p>
     <p class="plan" id="stu-cardio"></p>
-    <h2>Treino do <span>mês</span></h2>
+    <h2 id="sec-treino">Treino do <span>mês</span></h2>
     <div class="tabs" id="day-tabs"></div>
     <h3 class="day-h" id="day-title"></h3>
     <div class="card" id="ex-list"></div>
     <p class="note" id="stu-note"></p>
-    <h2>Legenda dos <span>métodos</span></h2>
-    <div class="card legend" id="legend"></div>
-    <h2>Sua <span>evolução</span></h2>
+    <details class="legend-box" id="legend-box">
+      <summary><span>Legenda dos <span class="red">métodos</span></span><span class="lg-hint">toque para abrir <span class="lg-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="legend" id="legend"></div>
+    </details>
+    <h2 id="sec-evolucao">Sua <span>evolução</span></h2>
     <div class="evo" id="evo"></div>
     <p class="foot" id="evo-foot"></p>
-    <h2>Treinos <span>anteriores</span></h2>
+    <h2 id="sec-historico">Treinos <span>anteriores</span></h2>
     <div class="card" id="history"></div>
     <p class="note">Os meses antigos mostram a divisão do mês. A lista completa de exercícios de cada mês está na ficha do Canva.</p>
     <footer>RUBENS GUIMARÃES — CREF 046736-G/MG<br>rubensgt@gmail.com &bull; 31 98404-3979</footer>
+    <nav class="bottomnav" aria-label="Seções da área do aluno">
+      <a href="#sec-treino" data-bn="sec-treino" class="on"><span class="bn-dot" aria-hidden="true"></span>Treino</a>
+      <a href="#sec-evolucao" data-bn="sec-evolucao"><span class="bn-dot" aria-hidden="true"></span>Evolução</a>
+      <a href="#sec-historico" data-bn="sec-historico"><span class="bn-dot" aria-hidden="true"></span>Histórico</a>
+    </nav>
   </section>
 
   <!-- COACH -->
@@ -1202,6 +1237,26 @@ $("#btn-exit").addEventListener("click", function(){
   if (fromCoach){ renderCoach(); } else { logout(); }
 });
 $("#btn-exit2").addEventListener("click", logout);
+
+/* ---------- bottom nav: secao ativa ---------- */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll(".bottomnav a"));
+  if (!links.length) return;
+  function setOn(id){
+    links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-bn") === id); });
+  }
+  links.forEach(function(a){
+    a.addEventListener("click", function(){ setOn(a.getAttribute("data-bn")); });
+  });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) setOn(en.target.id); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    ["sec-treino","sec-evolucao","sec-historico"].forEach(function(id){
+      var el = document.getElementById(id); if (el) io.observe(el);
+    });
+  }
+})();
 
 /* ---------- boot: resume session / lockout ---------- */
 (function(){
