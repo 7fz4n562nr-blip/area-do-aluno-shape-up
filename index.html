@@ -35,6 +35,8 @@ button{width:100%;background:var(--red);color:#fff;border:0;border-radius:10px;p
 button:disabled{opacity:.45;cursor:not-allowed}
 button.ghost{background:transparent;border:1px solid #444;color:var(--txt)}
 button.small{width:auto;padding:8px 14px;font-size:13px;margin-top:0}
+button.export{background:transparent;border:1px solid var(--red);color:#ff6b6b;font-size:14px;padding:12px}
+.stu .row{display:flex;gap:8px}.stu .row button{flex:1}
 .err{color:var(--amber);font-size:14px;text-align:center;margin-top:12px;min-height:20px}
 .warn{color:#ffb020;font-size:14px;text-align:center;margin-top:12px}
 .lock{color:#ffb020;font-size:15px;text-align:center;margin-top:6px;font-weight:700}
@@ -160,6 +162,7 @@ html{scroll-behavior:smooth}
     <div class="month" id="stu-month"></div>
     <p class="plan" id="stu-plan"></p>
     <p class="plan" id="stu-cardio"></p>
+    <button class="export" id="btn-export" type="button">Baixar treino em PDF (pra abrir sem internet)</button>
     <h2 id="sec-treino">Treino do <span>mês</span></h2>
     <div class="tabs" id="day-tabs"></div>
     <h3 class="day-h" id="day-title"></h3>
@@ -1203,6 +1206,101 @@ function renderDay(i){
   }
 }
 
+/* ---------- exportar treino em PDF (offline) ---------- */
+function loadJsPdf(cb){
+  if (window.jspdf) return cb();
+  var sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+  sc.onload = cb;
+  sc.onerror = function(){ alert("Não consegui gerar o PDF agora. Confere a internet e tenta de novo."); };
+  document.head.appendChild(sc);
+}
+function pdfText(t){
+  return String(t || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&bull;/g, "-").replace(/\u2022/g, "-").replace(/\s+/g, " ").trim();
+}
+function exportPdf(code){
+  var s = STUDENTS[code]; if (!s) return;
+  loadJsPdf(function(){
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var W = 210, H = 297, M = 14, y = 0;
+    function bg(){ doc.setFillColor(10,10,10); doc.rect(0, 0, W, H, "F"); }
+    function footer(){
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(150,150,150);
+      doc.text("RUBENS GUIMARÃES - CREF 046736-G/MG  |  WhatsApp 31 98404-3979", W/2, H - 10, { align: "center" });
+    }
+    function newPage(){ doc.addPage(); bg(); footer(); y = 16; }
+    function need(h){ if (y + h > H - 16) newPage(); }
+    function para(text, size, color, bold, gap){
+      if (!text) return;
+      doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size);
+      var lines = doc.splitTextToSize(text, W - 2*M);
+      lines.forEach(function(ln){
+        need(size * 0.55);
+        doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(color[0], color[1], color[2]);
+        doc.text(ln, M, y); y += size * 0.55;
+      });
+      y += (gap || 2);
+    }
+    bg(); footer(); y = 18;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor(230,30,30);
+    doc.text("SHAPE UP", M, y); y += 9;
+    para(pdfText(s.name), 16, [255,255,255], true, 1);
+    para("Treino do mês - " + pdfText(s.month), 11, [255,90,90], true, 4);
+    para(pdfText(s.plan), 10, [210,210,210], false, 1);
+    para(pdfText(s.cardio), 10, [210,210,210], false, 1);
+    if (s.note) para(pdfText(s.note), 10, [170,170,170], false, 2);
+    y += 2;
+    (s.days || []).forEach(function(day){
+      need(14);
+      doc.setFillColor(28,28,28); doc.rect(M - 2, y - 5.5, W - 2*M + 4, 8.5, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.setTextColor(255,90,90);
+      doc.text(pdfText(day.t), M, y); y += 8;
+      (day.ex || []).forEach(function(e, i){
+        var name = (i + 1) + ". " + pdfText(e.n);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(255,255,255);
+        var nl = doc.splitTextToSize(name, W - 2*M);
+        nl.forEach(function(ln){
+          need(6);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(255,255,255);
+          doc.text(ln, M, y); y += 5.2;
+        });
+        var m = pdfText(e.m), d = pdfText(e.d);
+        if (m || d){
+          need(6);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(255,90,90);
+          doc.text(m, M + 5, y);
+          if (d){
+            var mw = m ? doc.getTextWidth(m) : 0;
+            doc.setFont("helvetica", "normal"); doc.setTextColor(175,175,175);
+            var dtxt = (m ? " - " : "") + d;
+            if (M + 5 + mw + doc.getTextWidth(dtxt) > W - M){
+              y += 4.6; need(6);
+              doc.splitTextToSize(d, W - 2*M - 5).forEach(function(ln){
+                need(5);
+                doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(175,175,175);
+                doc.text(ln, M + 5, y); y += 4.6;
+              });
+              y -= 4.6;
+            } else {
+              doc.text(dtxt, M + 5 + mw, y);
+            }
+          }
+          y += 6.4;
+        } else { y += 1.6; }
+      });
+      y += 4;
+    });
+    if (s.legend){
+      need(12);
+      para("Legenda dos métodos", 11, [255,90,90], true, 2);
+      para(pdfText(s.legend), 9, [175,175,175], false, 2);
+    }
+    var slug = pdfText(s.name).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    var mslug = pdfText(s.month).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    doc.save("treino-" + slug + "-" + mslug + ".pdf");
+  });
+}
+
 /* ---------- coach view ---------- */
 function renderCoach(){
   var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","356425"];
@@ -1211,7 +1309,8 @@ function renderCoach(){
     return '<div class="stu"><div class="nm2">' + esc(s.name) + '</div>' +
       '<div class="cd">' + code + '</div>' +
       '<div class="mt">Treino atual: ' + esc(s.month) + '</div>' +
-      '<button type="button" data-code="' + code + '">Ver treino</button></div>';
+      '<div class="row"><button type="button" data-act="view" data-code="' + code + '">Ver treino</button>' +
+      '<button type="button" class="ghost" data-act="pdf" data-code="' + code + '">Exportar PDF</button></div></div>';
   }).join("");
   show("view-coach");
 }
@@ -1226,8 +1325,10 @@ $("#day-tabs").addEventListener("click", function(e){
 });
 $("#coach-list").addEventListener("click", function(e){
   var b = e.target.closest("button[data-code]"); if (!b) return;
+  if (b.getAttribute("data-act") === "pdf"){ exportPdf(b.getAttribute("data-code")); return; }
   renderStudent(b.getAttribute("data-code"), true);
 });
+$("#btn-export").addEventListener("click", function(){ if (currentCode) exportPdf(currentCode); });
 function logout(){
   try { localStorage.removeItem("su_code"); } catch(e){}
   currentCode = null; $("#code").value = ""; $("#err").textContent = "";
