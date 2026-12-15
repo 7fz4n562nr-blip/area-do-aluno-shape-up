@@ -206,6 +206,29 @@ html{scroll-behavior:smooth}
 "use strict";
 var COACH_CODE = "420420";
 var STUDENTS = {
+"512847": {
+  name: "Carol Cerceau", month: "Dezembro 2026",
+  plan: "Rotina de mobilidade em casa — foco em quadril, adutores e posteriores. Complemento do personal e do yoga.",
+  cardio: "Sem meta de aeróbico nesta rotina: o foco aqui é mobilidade.",
+  note: "Fazer 3x por semana, de preferência nos dias sem personal. Alongar até sentir tensão leve, sem dor. Respirar fundo e relaxar na posição.",
+  legend: "",
+  days: [
+    { t: "Casa: Mobilidade", ex: [
+      { n: "90/90 — rotações de quadril", m: "Mobilidade", d: "2x8 cada lado", img: "" },
+      { n: "Cossack squat", m: "Adutores", d: "2x6 a 8 cada lado", img: "fig-cossack-squat.svg" },
+      { n: "Frog stretch (sapo)", m: "Adutores", d: "2x60 a 90''", img: "fig-frog-stretch.svg" },
+      { n: "Couch stretch (flexor de quadril)", m: "Mobilidade", d: "2x60 a 90'' cada lado", img: "fig-couch-stretch.svg" },
+      { n: "Afundo com rotação torácica", m: "Mobilidade", d: "2x6 cada lado", img: "fig-afundo-rotacao.svg" },
+      { n: "Meio espacate (posterior)", m: "Mobilidade", d: "2x60'' cada lado", img: "fig-meio-espacate.svg" },
+      { n: "Figura 4 deitado", m: "Mobilidade", d: "2x60'' cada lado", img: "" },
+      { n: "Cócoras isométrica", m: "Mobilidade", d: "2x60''", img: "fig-cocoras-isometrica.svg" }
+    ] }
+  ],
+  evo: [],
+  postural: "Foco atual: melhorar a extensão de quadril. Adutores são o ponto principal a trabalhar; posteriores também encurtados.",
+  evoFoot: "",
+  history: []
+},
 "420421": {
   name: "Humberto Luiz", month: "Novembro 2026",
   plan: "Planejamento 3 a 6 semanas: ganho de força, hipertrofia.",
@@ -1071,6 +1094,9 @@ function figFor(part, fallback){
   if (has("cocoras")) return "fig-cocoras-isometrica.svg";
   if (has("wall slide") || has("wallslide")) return "fig-wall-slides.svg";
   if (has("couch stretch")) return "fig-couch-stretch.svg";
+  if (has("frog stretch", "sapo")) return "fig-frog-stretch.svg";
+  if (has("cossack")) return "fig-cossack-squat.svg";
+  if (has("meio espacate")) return "fig-meio-espacate.svg";
   if (has("afundo") && has("rotacao")) return "fig-afundo-rotacao.svg";
   if (has("open book")) return "fig-open-book.svg";
   if (has("cross over") || has("crossover")) return "fig-crossover-polia-alta.svg";
@@ -1316,7 +1342,7 @@ function sendWhats(code){
 
 /* ---------- coach view ---------- */
 function renderCoach(){
-  var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","700190","356425"];
+  var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","700190","356425","512847"];
   $("#coach-list").innerHTML = order.map(function(code){
     var s = STUDENTS[code];
     return '<div class="stu"><div class="nm2">' + esc(s.name) + '</div>' +
