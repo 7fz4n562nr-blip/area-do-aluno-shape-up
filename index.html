@@ -1299,32 +1299,35 @@ function exportPdf(code){
     }
     /* cabecalho */
     footer();
-    /* selo da logo desenhado em vetor (nitido em qualquer zoom) */
+    /* selo redondo da logo, desenhado em vetor (nitido em qualquer zoom) */
     (function(){
-      var bx = M, by = 9, bs = 24, cx = bx + bs/2, cy = by + 9.2;
-      doc.setFillColor(0, 0, 0); doc.rect(bx, by, bs, bs, "F");
-      doc.setDrawColor(255, 255, 255); doc.setLineWidth(0.32);
+      var cx = M + 12, cy = 21, r = 12;
+      doc.setFillColor(0, 0, 0); doc.circle(cx, cy, r, "F");
+      doc.setDrawColor(245, 138, 125); doc.setLineWidth(0.7);
+      doc.circle(cx, cy, r + 0.55, "S");
+      var ly = cy - 3.4;
+      doc.setDrawColor(255, 255, 255); doc.setLineWidth(0.3);
       for (var k = 0; k < 5; k++){
         var rot = k * Math.PI / 5, pts = [];
         for (var i = 0; i <= 60; i++){
           var a = i / 60 * Math.PI * 2;
-          var ex = Math.cos(a) * 7.4, ey = Math.sin(a) * 6.1;
-          pts.push([cx + ex * Math.cos(rot) - ey * Math.sin(rot), cy + ex * Math.sin(rot) + ey * Math.cos(rot)]);
+          var ex = Math.cos(a) * 6.3, ey = Math.sin(a) * 5.2;
+          pts.push([cx + ex * Math.cos(rot) - ey * Math.sin(rot), ly + ex * Math.sin(rot) + ey * Math.cos(rot)]);
         }
         for (var j = 1; j < pts.length; j++) doc.line(pts[j-1][0], pts[j-1][1], pts[j][0], pts[j][1]);
       }
-      doc.setDrawColor(232, 45, 55); doc.setLineWidth(1.7);
+      doc.setDrawColor(232, 45, 55); doc.setLineWidth(1.55);
       if (doc.setLineCap) doc.setLineCap("round");
-      doc.line(cx - 3.6, cy + 1.9, cx, cy - 1.7);
-      doc.line(cx, cy - 1.7, cx + 3.6, cy + 1.9);
+      doc.line(cx - 3.1, ly + 1.7, cx, ly - 1.5);
+      doc.line(cx, ly - 1.5, cx + 3.1, ly + 1.7);
       if (doc.setLineCap) doc.setLineCap("butt");
-      doc.setFont("montserrat", "extrabold"); doc.setFontSize(6.8);
-      if (doc.setCharSpace) doc.setCharSpace(0.55);
+      doc.setFont("montserrat", "extrabold"); doc.setFontSize(6.2);
+      if (doc.setCharSpace) doc.setCharSpace(0.5);
       var t1 = "SHAPE ", t2 = "UP";
-      var w1 = doc.getTextWidth(t1) + 0.55 * t1.length, w2 = doc.getTextWidth(t2) + 0.55 * t2.length;
+      var w1 = doc.getTextWidth(t1) + 0.5 * t1.length, w2 = doc.getTextWidth(t2) + 0.5 * t2.length;
       var tx = cx - (w1 + w2) / 2;
-      doc.setTextColor(255, 255, 255); doc.text(t1, tx, by + 20.6);
-      doc.setTextColor(232, 45, 55); doc.text(t2, tx + w1, by + 20.6);
+      doc.setTextColor(255, 255, 255); doc.text(t1, tx, cy + 7.6);
+      doc.setTextColor(232, 45, 55); doc.text(t2, tx + w1, cy + 7.6);
       if (doc.setCharSpace) doc.setCharSpace(0);
     })();
     setF(21, "x");
