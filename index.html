@@ -323,7 +323,7 @@ html{scroll-behavior:smooth}
       <div class="summary">
         <h3 class="mv-subh">Resumo</h3>
         <div id="mv-summary-body">
-          <p class="empty">O resumo aparece aqui conforme as repetições são detectadas: ângulos por repetição, tempos de descida e subida e a leitura descritiva do padrão de movimento.</p>
+          <p class="empty">O resumo aparece aqui conforme as repetições são detectadas, em linguagem simples. O detalhe técnico completo vai no PDF da análise.</p>
         </div>
       </div>
       <button type="button" class="mv-pdf" id="mv-btn-pdf" disabled>Baixar PDF da análise</button>
@@ -2556,6 +2556,7 @@ function resetAnalysis() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   shareFeedback.textContent = "";
   pendingShareFile = null;
+  if (typeof mvPrebuildKey !== "undefined") mvPrebuildKey = "";
   btnPdf.disabled = true; btnWpp.disabled = true;
   renderSummary();
 }
@@ -2696,11 +2697,63 @@ function caveatLines() {
   return lines;
 }
 
+// Resumo leigo pra tela do aluno: sem graus nem tabela. O detalhe tecnico
+// completo (angulos por repeticao) vai no PDF, pra leitura do Rubens.
+function layLines() {
+  var reps = currentReps();
+  var pattern = effectivePattern();
+  var lines = [];
+  if (!reps.length) return lines;
+  function col(fn) { return reps.map(fn); }
+  var descent = avg(col(function (r) { return r.descent; }));
+  var ascent = avg(col(function (r) { return r.ascent; }));
+  if (pattern === "agachamento") {
+    var hipKnee = reps.map(function (r) { return r.extreme.hipBelowKnee; })
+      .filter(function (v) { return v !== null && v !== undefined; });
+    if (hipKnee.length) {
+      var hk = median(hipKnee);
+      lines.push(hk > 0.02 ? "Você desceu abaixo da paralela: o quadril passou do nível do joelho no ponto mais baixo."
+        : hk < -0.02 ? "Sua descida ficou acima da paralela: o quadril não chegou ao nível do joelho."
+        : "Você desceu até a paralela: quadril no nível do joelho no ponto mais baixo.");
+    }
+    if (reps.length >= 2) {
+      var depths = col(function (r) { return r.minKnee; });
+      var varD = Math.max.apply(null, depths) - Math.min.apply(null, depths);
+      lines.push(varD <= 8 ? "A profundidade foi bem parecida em todas as repetições."
+        : "A profundidade variou um pouco entre as repetições, umas mais fundas que outras.");
+    }
+  } else if (pattern === "terra") {
+    lines.push("O movimento foi de dobradiça de quadril: quadril indo pra trás e tronco inclinando junto.");
+    var kneeVar = avg(col(function (r) { return r.maxKnee - r.minKnee; }));
+    lines.push(kneeVar <= 25 ? "O joelho ficou bem quietinho durante o movimento, como se espera nesse padrão."
+      : "O joelho dobrou bastante junto, o que aproxima o movimento de um agachamento.");
+  } else if (pattern === "desenvolvimento") {
+    lines.push("Você empurrou o peso pra cima até passar da altura da cabeça.");
+    var trunkVar = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVar <= 8 ? "O tronco ficou firme durante a subida."
+      : "O tronco inclinou um pouco durante a subida, vale o Rubens olhar.");
+  } else if (pattern === "flexao" || pattern === "supino") {
+    lines.push("Você desceu e empurrou de volta em todas as repetições contadas.");
+    var trunkVarF = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarF <= 8 ? "O tronco ficou bem firme, sem balançar."
+      : "O tronco mexeu um pouco durante o movimento, vale o Rubens olhar.");
+  } else if (pattern === "puxar") {
+    lines.push("Você puxou e voltou controlando em todas as repetições contadas.");
+    var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarP <= 8 ? "O tronco ficou firme, sem balançar junto com a puxada."
+      : "O tronco balançou um pouco junto com a puxada, vale o Rubens olhar.");
+  } else {
+    lines.push("Repetições contadas e movimento registrado pra leitura do Rubens.");
+  }
+  lines.push("Ritmo médio: descida de " + fmtTime(descent) + " e subida de " + fmtTime(ascent) + " por repetição.");
+  return lines;
+}
+
 function renderSummary() {
   var reps = currentReps();
   btnPdf.disabled = !reps.length; btnWpp.disabled = !reps.length;
   if (!hasData && !reps.length) {
-    summaryBody.innerHTML = "<p class=\"empty\">O resumo aparece aqui conforme as repetições são detectadas: ângulos por repetição, tempos de descida e subida e a leitura descritiva do padrão de movimento.</p>";
+    summaryBody.innerHTML = "<p class=\"empty\">O resumo aparece aqui conforme as repetições são detectadas, em linguagem simples. O detalhe técnico completo vai no PDF da análise.</p>";
     return;
   }
   var html = "";
@@ -2709,30 +2762,22 @@ function renderSummary() {
   html += "<p class=\"honesty\" style=\"margin:0 0 12px\">" + muscleLegendText() + "</p>";
   html += "<div class=\"summary-stats\">";
   html += "<div class=\"stat\"><div class=\"name\">Repetições</div><div class=\"value\">" + reps.length + "</div></div>";
-  html += "<div class=\"stat\"><div class=\"name\">Joelho mín.</div><div class=\"value\">" + (overall ? fmt(overall.minKnee) + "°" : "—") + "</div></div>";
-  html += "<div class=\"stat\"><div class=\"name\">Quadril mín.</div><div class=\"value\">" + (overall ? fmt(overall.minHip) + "°" : "—") + "</div></div>";
   html += "</div>";
   if (reps.length) {
-    html += "<table class=\"reps-table\"><thead><tr>" +
-      "<th>Rep</th><th>Joelho mín.</th><th>Quadril mín.</th><th>Tronco máx.</th><th>Cotov. mín.</th><th>Tempo</th>" +
-      "</tr></thead><tbody>";
-    reps.forEach(function (r, i) {
-      html += "<tr><td>" + (i + 1) + "</td><td>" + fmt(r.minKnee) + "°</td><td>" +
-        fmt(r.minHip) + "°</td><td>" + fmt(r.maxTrunk) + "°</td><td>" + fmt(r.minElbow) + "°</td><td>" + fmtTime(r.duration) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    var desc = descriptiveLines();
+    var desc = layLines();
     if (desc.length) {
-      html += "<p class=\"chips-label\" style=\"margin-top:16px\">Leitura do padrão de movimento</p><ul style=\"margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px\">" +
+      html += "<p class=\"chips-label\" style=\"margin-top:16px\">Como foi seu movimento</p><ul style=\"margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px\">" +
         desc.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
     }
     html += caveatLines().map(function (l) {
       return "<p class=\"honesty\">" + l + "</p>";
     }).join("");
+    html += "<p class=\"honesty\">Os números detalhados (ângulos de cada repetição) vão no PDF da análise, pra leitura técnica do Rubens. Se quiser ver, é só baixar o PDF aqui embaixo.</p>";
   } else {
     html += "<p class=\"empty\">Nenhuma repetição completa detectada ainda. Confira a filmagem de lateral, com o corpo inteiro no quadro e descida e subida completas.</p>";
   }
   summaryBody.innerHTML = html;
+  if (reps.length && typeof mvSchedulePrebuild === "function") mvSchedulePrebuild();
 }
 
 /* ---------- PDF da analise (gerado no aparelho, mesmo visual da ficha) ---------- */
@@ -2840,11 +2885,13 @@ function buildMovPdf(cb){
       row.forEach(function(v, j){ if (j === 0) setF(10.5, true); else setF(10.5, false); doc.text(v, cols[j], y); });
       y += 6;
     });
-    if (overall) {
+    if (reps.length) {
       y += 1;
-      bullet("Totais do video: joelho min. " + fmt(overall.minKnee) + "°, quadril min. " +
-        fmt(overall.minHip) + "°, cotovelo min. " + fmt(overall.minElbow) +
-        "°, tronco max. " + fmt(overall.maxTrunk) + "°.", 10.5, true);
+      var tot = function(fn, pick){ return pick.apply(null, reps.map(fn)); };
+      bullet("Totais das repeticoes: joelho min. " + fmt(tot(function(r){return r.minKnee;}, Math.min)) +
+        "°, quadril min. " + fmt(tot(function(r){return r.minHip;}, Math.min)) +
+        "°, cotovelo min. " + fmt(tot(function(r){return r.minElbow;}, Math.min)) +
+        "°, tronco max. " + fmt(tot(function(r){return r.maxTrunk;}, Math.max)) + "°.", 10.5, true);
       y += 2;
     }
     /* leitura descritiva (sem nota) */
@@ -2898,21 +2945,26 @@ function mvFallbackWhats(file){
             : "Toque aqui pra abrir o WhatsApp, escolha a conversa do Rubens e anexe o PDF baixado: " +
               "<a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">abrir WhatsApp</a>");
 }
-btnWpp.addEventListener("click", function(){
+/* Um toque so: o PDF e pre-gerado em segundo plano assim que o resumo
+   estabiliza (ver mvSchedulePrebuild), entao o toque do aluno abre direto a
+   folha de compartilhamento dentro do gesto (exigencia do iPhone). */
+var mvPrebuildTimer = null, mvPrebuildKey = "";
+function mvSchedulePrebuild(){
   if (!currentReps().length) return;
-  if (!window.jspdf && !pendingShareFile) {
-    /* Primeiro toque so carrega o gerador de PDF; o segundo abre a folha de
-       compartilhamento dentro do gesto do aluno (exigencia do iPhone). */
-    shareFeedback.textContent = "Preparando o PDF…";
+  clearTimeout(mvPrebuildTimer);
+  mvPrebuildTimer = setTimeout(function(){
+    var key = currentReps().length + "|" + patternLabelText() + "|" + (variation || "");
+    if (key === mvPrebuildKey && pendingShareFile) return;
     buildMovPdf(function(doc){
       pendingShareFile = new File([doc.output("blob")], mvFileName(), { type: "application/pdf" });
-      shareFeedback.textContent = "PDF pronto — toque de novo em “Enviar pro Rubens no WhatsApp”.";
+      mvPrebuildKey = key;
     });
-    return;
-  }
-  buildMovPdf(function(doc){
-    var file = new File([doc.output("blob")], mvFileName(), { type: "application/pdf" });
-    pendingShareFile = file;
+  }, 900);
+}
+btnWpp.addEventListener("click", function(){
+  if (!currentReps().length) return;
+  var ready = pendingShareFile;
+  var proceed = function(file){
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({ files: [file], title: "Avaliação de movimento — Shape Up", text: mvShareText() })
         .then(function(){ shareFeedback.textContent = "Compartilhamento aberto — escolha o WhatsApp e a conversa do Rubens."; })
@@ -2926,6 +2978,13 @@ btnWpp.addEventListener("click", function(){
     } else {
       mvFallbackWhats(file);
     }
+  };
+  if (ready) { proceed(ready); return; }
+  shareFeedback.textContent = "Preparando o PDF…";
+  buildMovPdf(function(doc){
+    var file = new File([doc.output("blob")], mvFileName(), { type: "application/pdf" });
+    pendingShareFile = file;
+    proceed(file);
   });
 });
 
