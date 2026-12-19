@@ -1756,11 +1756,17 @@ function classifyPattern(samples) {
   var hingeElig = hR >= 35 && kR <= 28 && kR < 0.6 * hR;
   // Trunk near-horizontal (bench/push-up) also puts wrists "above" the
   // shoulder in image space; overhead press requires an upright trunk.
-  var overheadElig = wMax >= 0.45 && wRange >= 0.5 && legsQuiet && trunkMed <= 35;
+  var overheadElig = wMax >= 0.45 && wRange >= 0.5 && legsQuiet && trunkMed <= 35 && hipMed >= 140;
+  var kneeMed = median(col("knee"));
+  // Puxada vertical (pulley aberto/fechado): sentado (quadril e joelho
+  // dobrados e parados), tronco ereto, cotovelo flexiona forte e as maos
+  // sobem acima do ombro no retorno. Desenvolvimento em pe tem perna estendida.
+  var puxadaElig = eR >= 35 && kR <= 30 && hR <= 30 && trunkMed <= 28 &&
+    hipMed <= 130 && kneeMed <= 135 && wMax >= 0.25;
   var pullElig = eR >= 35 && legsQuiet && trunkMed >= 25 && trunkMed <= 80 &&
     hipMed <= 150 && wMax < 0.5 && elbowRelFlexed !== null &&
     elbowRelFlexed <= -0.08 && handRange >= 0.25;
-  var pushElig = eR >= 35 && legsQuiet && !overheadElig && !pullElig;
+  var pushElig = eR >= 35 && legsQuiet && !overheadElig && !pullElig && !puxadaElig;
 
   var pattern = null;
   if (saltoElig && !squatElig) pattern = "salto";
@@ -1769,6 +1775,7 @@ function classifyPattern(samples) {
   else if (overheadElig) pattern = "desenvolvimento";
   else if (squatElig) pattern = "agachamento";
   else if (hingeElig) pattern = "terra";
+  else if (puxadaElig) pattern = "puxada";
   else if (pullElig) pattern = "puxar";
   else if (pushElig) pattern = "flexao";
 
@@ -1779,6 +1786,7 @@ function classifyPattern(samples) {
     flexao: pushElig ? 50 + eR : eR / 4,
     puxar: pullElig ? 50 + eR : (trunkMed >= 25 && trunkMed <= 80 && hipMed <= 150 ? eR / 4 : 0),
     salto: saltoElig ? 50 + flipsPerSec * 10 : 0,
+    puxada: puxadaElig ? 50 + eR : 0,
     panturrilha: panturrilhaElig ? 50 + aR : aR / 4,
     pelvica: pelvicaElig ? 50 + hR : 0,
     rosca: 0, triceps: 0, elevacao: 0, remada_alta: 0, crucifixo: 0,
@@ -1987,7 +1995,7 @@ function muscleRegions(pattern, lm, side, aspect) {
     sides.forEach(function (idx) { glute(idx, 0.26); thighSeg(idx, -1, 0.20, "posteriores de coxa"); });
   } else if (pattern === "abdominal" || pattern === "abdominal_infra") {
     absEll(0.32);
-  } else if (pattern === "puxar") {
+  } else if (pattern === "puxar" || pattern === "puxada") {
     var pvB = perp(shMid, hipMid, -1, facing);
     var off = 0.11 * torso * offScale;
     seg(shift(lerp(shMid, hipMid, 0.06), pvB[0], pvB[1], off),
@@ -2122,7 +2130,8 @@ var PATTERNS = {
   terra:           { label: "Levantamento terra / dobradiça de quadril", chip: "Terra / dobradiça", question: "padrão de dobradiça de quadril (tipo terra)", tracker: "hip", muscles: "posteriores de coxa e glúteos (lombar secundária)" },
   desenvolvimento: { label: "Desenvolvimento (empurrar acima da cabeça)", chip: "Desenvolvimento", question: "padrão de empurrar acima da cabeça (desenvolvimento)", tracker: "elbow", muscles: "deltoides (tríceps secundário)" },
   flexao:          { label: "Flexão de braço / supino (empurrar)", chip: "Flexão / supino", question: "padrão de empurrar (flexão de braço / supino)", tracker: "elbow", muscles: "peitoral (tríceps secundário)" },
-  puxar:           { label: "Remada / puxada (puxar)", chip: "Remada / puxada", question: "padrão de puxar (remada / puxada)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  puxar:           { label: "Remada (puxar horizontal)", chip: "Remada", question: "padrão de remada (puxar horizontal)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  puxada:          { label: "Puxada no pulley (vertical)", chip: "Puxada / pulley", question: "padrão de puxada no pulley", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
   salto:           { label: "Salto / pular corda", chip: "Salto / corda", question: "padrão de salto (tipo pular corda)", tracker: "salto", muscles: "panturrilhas (quadríceps secundário)" },
   rosca:           { label: "Rosca (flexão de cotovelo)", chip: "Rosca", question: "padrão de rosca", tracker: "elbow", muscles: "bíceps" },
   triceps:         { label: "Tríceps (polia, testa, francês, kickback)", chip: "Tríceps", question: "padrão de tríceps", tracker: "elbow", muscles: "tríceps" },
@@ -2310,7 +2319,7 @@ function renderPatternCard() {
     html = "<p class=\"question\">Não identifiquei um padrão claro.</p>" +
       "<p class=\"waiting\" style=\"margin-top:6px\">A análise segue genérica, sem travar nada. Se quiser, rotule em 1 toque:</p>" +
       "<p class=\"chips-label\">Rotular como</p>" +
-      chipsHtml(["agachamento", "afundo", "legpress", "extensora", "flexora", "terra", "pelvica", "gluteo", "lombar", "panturrilha", "salto", "flexao", "crucifixo", "desenvolvimento", "elevacao", "remada_alta", "puxar", "crucifixo_inverso", "facepull", "rosca", "triceps", "abdominal", "abdominal_infra", "outro"], "data-pattern") +
+      chipsHtml(["agachamento", "afundo", "legpress", "extensora", "flexora", "terra", "pelvica", "gluteo", "lombar", "panturrilha", "salto", "flexao", "crucifixo", "desenvolvimento", "elevacao", "remada_alta", "puxar", "puxada", "crucifixo_inverso", "facepull", "rosca", "triceps", "abdominal", "abdominal_infra", "outro"], "data-pattern") +
       variationHtml();
   } else { // confirmed / chosen
     var others = Object.keys(PATTERNS).filter(function (k) { return k !== chosenPattern; });
@@ -2829,13 +2838,13 @@ function descriptiveLines() {
       lines.push("Consistência: a profundidade (cotovelo) variou " +
         fmt(Math.max.apply(null, elbows) - Math.min.apply(null, elbows)) + "° entre as repetições.");
     }
-  } else if (pattern === "puxar") {
+  } else if (pattern === "puxar" || pattern === "puxada") {
     lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
       " na puxada e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
       " no retorno (referência de leitura: 180° = braço estendido).");
     var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
     lines.push("Tronco: variação média de " + fmt(trunkVarP) + "° por repetição" +
-      (trunkVarP <= 8 ? " (praticamente parado, como se espera na remada)." :
+      (trunkVarP <= 8 ? " (praticamente parado, como se espera puxando)." :
         " — tronco balançando junto pode tirar trabalho das costas, veredito do personal."));
     if (reps.length >= 2) {
       var elbowsP = col(function (r) { return r.minElbow; });
@@ -2998,7 +3007,7 @@ function layLines() {
     var trunkVarF = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
     lines.push(trunkVarF <= 8 ? "O tronco ficou bem firme, sem balançar."
       : "O tronco mexeu um pouco durante o movimento, vale o Rubens olhar.");
-  } else if (pattern === "puxar") {
+  } else if (pattern === "puxar" || pattern === "puxada") {
     lines.push("Você puxou e voltou controlando em todas as repetições contadas.");
     var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
     lines.push(trunkVarP <= 8 ? "O tronco ficou firme, sem balançar junto com a puxada."
