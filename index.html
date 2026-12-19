@@ -178,6 +178,10 @@ html{scroll-behavior:smooth}
 .mv .stage canvas{pointer-events:none}
 .mv .detect-hint{display:none;margin-top:10px;font-size:13.5px;color:#ffb020;line-height:1.5}
 .mv .detect-hint.show{display:block}
+.mv .muscle-legend{display:none;margin:10px 2px 0;font-size:13px;color:var(--mut);line-height:1.5}
+.mv .muscle-legend.show{display:block}
+.mv .muscle-legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:rgba(227,6,19,.75);margin-right:6px;vertical-align:-1px}
+.mv .muscle-legend strong{color:var(--txt)}
 .mv .readouts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
 .mv .readout{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 2px;text-align:center;min-width:0}
 .mv .readout .name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
@@ -266,7 +270,7 @@ html{scroll-behavior:smooth}
     <p class="note">Os meses antigos mostram a divisão do mês. A lista completa de exercícios de cada mês está na ficha do Canva.</p>
     <h2 id="sec-movimento">Avaliação de <span>movimento</span></h2>
     <div class="card mv">
-      <p class="mv-intro">Escolha um vídeo do seu exercício e veja aqui mesmo o esqueleto, os ângulos de joelho, quadril, tronco e cotovelo e a contagem de repetições. A análise reconhece o padrão de movimento e pede sua confirmação — resumo descritivo, sem nota.</p>
+      <p class="mv-intro">Escolha um vídeo do seu exercício e veja aqui mesmo o esqueleto, o destaque sutil em vermelho dos músculos principais do padrão, os ângulos de joelho, quadril, tronco e cotovelo e a contagem de repetições. A análise reconhece o padrão de movimento e pede sua confirmação — resumo descritivo, sem nota.</p>
       <div class="mv-privacy">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#2fbf71" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#2fbf71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><strong>Seu vídeo fica no seu celular.</strong> A análise roda no aparelho e nada é enviado automaticamente. Se quiser a leitura do Rubens, você mesmo compartilha o PDF da análise no WhatsApp — só no seu toque.</div>
@@ -298,6 +302,7 @@ html{scroll-behavior:smooth}
         <canvas id="mv-overlay"></canvas>
       </div>
       <p class="detect-hint" id="mv-detect-hint">Corpo não detectado neste quadro — confira se o corpo inteiro está no quadro, com boa luz.</p>
+      <p class="muscle-legend" id="mv-muscle-legend" aria-live="polite"></p>
       <div class="readouts" aria-label="Ângulos ao vivo">
         <div class="readout"><div class="name">Joelho</div><div class="value"><span id="mv-angle-knee">—</span><span class="unit">°</span></div></div>
         <div class="readout"><div class="name">Quadril</div><div class="value"><span id="mv-angle-hip">—</span><span class="unit">°</span></div></div>
@@ -314,7 +319,7 @@ html{scroll-behavior:smooth}
       </div>
       <h3 class="mv-subh">Exercício</h3>
       <div id="mv-pattern-body" aria-live="polite"></div>
-      <p class="honesty">O reconhecimento é heurístico e pode errar — agachamento pendular e livre, por exemplo, são o mesmo padrão. O rótulo só organiza o resumo: ângulos e repetições não dependem dele, e trocar o rótulo não altera a medição.</p>
+      <p class="honesty">O reconhecimento é heurístico e pode errar — agachamento pendular e livre, por exemplo, são o mesmo padrão. O rótulo organiza o resumo e o destaque muscular: ângulos e repetições não dependem dele, e trocar o rótulo muda o destaque, mas não altera a medição.</p>
       <div class="summary">
         <h3 class="mv-subh">Resumo</h3>
         <div id="mv-summary-body">
@@ -1701,26 +1706,50 @@ function classifyPattern(samples) {
   var wrist = col("wristRel").slice().sort(function (a, b) { return a - b; });
   var wMax = percentile(wrist, 0.95), wRange = robustRange(col("wristRel"));
   var trunkMed = median(col("trunk"));
+  var hipMed = median(col("hip"));
   var legsQuiet = kR <= 28 && hR <= 28;
+  // Puxar horizontal (remada curvada): tronco inclinado e estavel, quadril
+  // flexionado e parado, cotovelo flexionando com o cotovelo terminando
+  // atras da linha do ombro e a mao viajando em direcao ao tronco.
+  // Sem elbowRel/handRel (amostras antigas) nao sugere: fica manual.
+  var elbowRelFlexed = null, handRange = 0;
+  var withRel = samples.filter(function (x) {
+    return typeof x.elbowRel === "number" && typeof x.handRel === "number";
+  });
+  if (withRel.length >= 20) {
+    var eSorted = withRel.map(function (x) { return x.elbow; })
+      .sort(function (a, b) { return a - b; });
+    var eCut = percentile(eSorted, 0.35);
+    var flexed = withRel.filter(function (x) { return x.elbow <= eCut; });
+    if (flexed.length) {
+      elbowRelFlexed = flexed.reduce(function (a, x) { return a + x.elbowRel; }, 0) / flexed.length;
+    }
+    handRange = robustRange(withRel.map(function (x) { return x.handRel; }));
+  }
 
   var squatElig = kR >= 35 && hR >= 28;
   var hingeElig = hR >= 35 && kR <= 28 && kR < 0.6 * hR;
   // Trunk near-horizontal (bench/push-up) also puts wrists "above" the
   // shoulder in image space; overhead press requires an upright trunk.
   var overheadElig = wMax >= 0.45 && wRange >= 0.5 && legsQuiet && trunkMed <= 35;
-  var pushElig = eR >= 35 && legsQuiet && !overheadElig;
+  var pullElig = eR >= 35 && legsQuiet && trunkMed >= 25 && trunkMed <= 80 &&
+    hipMed <= 150 && wMax < 0.5 && elbowRelFlexed !== null &&
+    elbowRelFlexed <= -0.08 && handRange >= 0.25;
+  var pushElig = eR >= 35 && legsQuiet && !overheadElig && !pullElig;
 
   var pattern = null;
   if (overheadElig) pattern = "desenvolvimento";
   else if (squatElig) pattern = "agachamento";
   else if (hingeElig) pattern = "terra";
+  else if (pullElig) pattern = "puxar";
   else if (pushElig) pattern = "flexao";
 
   var scores = {
     agachamento: squatElig ? 50 + Math.min(kR, hR) : (kR + hR) / 4,
     terra: hingeElig ? 50 + hR - kR : hR / 4,
     desenvolvimento: overheadElig ? 50 + wRange * 30 : Math.max(0, wMax) * 10,
-    flexao: pushElig ? 50 + eR : eR / 4
+    flexao: pushElig ? 50 + eR : eR / 4,
+    puxar: pullElig ? 50 + eR : (trunkMed >= 25 && trunkMed <= 80 && hipMed <= 150 ? eR / 4 : 0)
   };
   var alternatives = Object.keys(scores)
     .filter(function (k) { return k !== pattern; })
@@ -1730,9 +1759,136 @@ function classifyPattern(samples) {
     alternatives: alternatives,
     stats: {
       kneeRange: kR, hipRange: hR, trunkRange: tR, elbowRange: eR,
-      wristMax: wMax, wristRange: wRange, trunkMedian: trunkMed
+      wristMax: wMax, wristRange: wRange, trunkMedian: trunkMed,
+      hipMedian: hipMed, elbowRelFlexed: elbowRelFlexed, handRange: handRange
     }
   };
+}
+
+
+// Destaque muscular sutil por padrao, seguindo os landmarks (nunca desenho
+// fixo, nunca chute: padrao null/"outro" = nenhuma regiao). Retorna regioes
+// em coordenadas normalizadas: segment {x1,y1,x2,y2,width,alpha,label} ou
+// ellipse {cx,cy,rx,ry,rot,alpha,label}; width/rx/ry em fracao da ALTURA do
+// quadro. aspect = largura/altura do canvas (corrige offsets x).
+// Ilustracao dos grupos principais do padrao -- nao e medicao de ativacao.
+function muscleRegions(pattern, lm, side, aspect) {
+  if (!pattern || pattern === "outro" || !lm || !lm.length) return [];
+  aspect = aspect > 0 ? aspect : 1;
+  var IDX = {
+    esquerdo: { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 },
+    direito:  { shoulder: 12, elbow: 14, wrist: 16, hip: 24, knee: 26, ankle: 28, heel: 30, toe: 32 }
+  };
+  var prim = IDX[side] || IDX.esquerdo;
+  var other = side === "direito" ? IDX.esquerdo : IDX.direito;
+  function P(i) { var p = lm[i]; return (p && (p.visibility || 0) >= 0.3) ? p : null; }
+  function mid(a, b) { return (a && b) ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : (a || b); }
+  function lerp(a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; }
+  // distancia em unidades de altura do quadro
+  function dist(a, b) { return Math.hypot((b.x - a.x) * aspect, b.y - a.y); }
+  // desloca um ponto de `amt` (unidades de altura) na direcao (dx,dy) em
+  // espaco corrigido por aspecto
+  function shift(p, dx, dy, amt) {
+    var m = Math.hypot(dx, dy);
+    if (!m || !amt) return { x: p.x, y: p.y };
+    return { x: p.x + (dx / m) * amt / aspect, y: p.y + (dy / m) * amt };
+  }
+  // perpendicular ao segmento a->b apontando para frente (dir=1) ou para
+  // tras (dir=-1) do corpo; facing=0 (frontal) usa a perpendicular crua
+  // com deslocamento reduzido por quem chama.
+  function perp(a, b, dir, facing) {
+    var vx = (b.x - a.x) * aspect, vy = b.y - a.y;
+    var px = -vy, py = vx;
+    if (facing && px * facing * dir < 0) { px = -px; py = -py; }
+    if (!facing && dir < 0) { px = -px; py = -py; }
+    return [px, py];
+  }
+  var shP = P(prim.shoulder), shO = P(other.shoulder);
+  var hipP = P(prim.hip), hipO = P(other.hip);
+  var shMid = mid(shP, shO), hipMid = mid(hipP, hipO);
+  if (!shMid || !hipMid) return [];
+  var torso = dist(shMid, hipMid);
+  if (!(torso > 0.02)) return [];
+  var shoulderW = (shP && shO) ? dist(shP, shO) : 0;
+  var frontal = shoulderW > 0.35 * torso;
+  // direcao para onde o corpo olha (sinal em x); 0 = frontal/sem leitura
+  var facing = 0;
+  var toe = P(prim.toe), heel = P(prim.heel), nose = P(0);
+  if (!frontal && toe && heel && Math.abs(toe.x - heel.x) > 0.015) {
+    facing = toe.x > heel.x ? 1 : -1;
+  } else if (!frontal && nose && Math.abs(nose.x - shMid.x) > 0.02) {
+    facing = nose.x > shMid.x ? 1 : -1;
+  }
+  var offScale = facing ? 1 : 0.35; // frontal: frente/tras nao se separa em x
+  var sides = frontal ? [prim, other] : [prim];
+  var regions = [];
+  function seg(a, b, width, alpha, label) {
+    if (a && b) regions.push({ kind: "segment", x1: a.x, y1: a.y, x2: b.x, y2: b.y, width: width, alpha: alpha, label: label });
+  }
+  function ell(c, rx, ry, rot, alpha, label) {
+    if (c) regions.push({ kind: "ellipse", cx: c.x, cy: c.y, rx: rx, ry: ry, rot: rot || 0, alpha: alpha, label: label });
+  }
+  function thighSeg(idx, dir, alpha, label) {
+    var hip = P(idx.hip), knee = P(idx.knee);
+    if (!hip || !knee) return;
+    var thigh = dist(hip, knee);
+    var pv = perp(hip, knee, dir, facing);
+    var a = shift(lerp(hip, knee, 0.14), pv[0], pv[1], 0.10 * thigh * offScale);
+    var b = shift(lerp(hip, knee, 0.82), pv[0], pv[1], 0.10 * thigh * offScale);
+    seg(a, b, 0.36 * thigh, alpha, label);
+  }
+  function glute(idx, alpha) {
+    var hip = P(idx.hip), knee = P(idx.knee);
+    if (!hip) return;
+    var pv = knee ? perp(hip, knee, -1, facing) : [-facing || 1, 0];
+    var c = shift(hip, pv[0], pv[1], 0.10 * torso * offScale);
+    ell(c, 0.17 * torso, 0.15 * torso, 0, alpha, "glúteos");
+  }
+  function armSeg(idx, dir, alpha, label) {
+    var sh = P(idx.shoulder), el = P(idx.elbow);
+    if (!sh || !el) return;
+    var arm = dist(sh, el);
+    var pv = perp(sh, el, dir, facing);
+    if (!facing) { // frontal: desloca para fora da linha media
+      var out = sh.x >= shMid.x ? 1 : -1;
+      pv = [out * dir, 0];
+    }
+    var a = shift(lerp(sh, el, 0.12), pv[0], pv[1], 0.16 * arm * offScale);
+    var b = shift(lerp(sh, el, 0.85), pv[0], pv[1], 0.16 * arm * offScale);
+    seg(a, b, 0.34 * arm, alpha, label);
+  }
+  var trunkRot = Math.atan2(hipMid.y - shMid.y, (hipMid.x - shMid.x) * aspect);
+  if (pattern === "agachamento") {
+    sides.forEach(function (idx) { thighSeg(idx, 1, 0.30, "quadríceps"); glute(idx, 0.30); });
+  } else if (pattern === "terra") {
+    sides.forEach(function (idx) { thighSeg(idx, -1, 0.30, "posteriores de coxa"); glute(idx, 0.32); });
+    var pvL = perp(shMid, hipMid, -1, facing);
+    seg(shift(lerp(hipMid, shMid, 0.02), pvL[0], pvL[1], 0.08 * torso * offScale),
+        shift(lerp(hipMid, shMid, 0.34), pvL[0], pvL[1], 0.08 * torso * offScale),
+        0.24 * torso, 0.14, "lombar");
+  } else if (pattern === "flexao") {
+    var chestC = lerp(shMid, hipMid, 0.16);
+    var shRot = (shP && shO)
+      ? Math.atan2(shO.y - shP.y, (shO.x - shP.x) * aspect) : trunkRot + Math.PI / 2;
+    ell(chestC, Math.max(0.30 * torso, shoulderW * 0.48), 0.20 * torso, shRot, 0.32, "peitoral");
+    sides.forEach(function (idx) { armSeg(idx, -1, 0.16, "tríceps"); });
+  } else if (pattern === "desenvolvimento") {
+    sides.forEach(function (idx) {
+      var sh = P(idx.shoulder);
+      ell(sh, 0.18 * torso, 0.18 * torso, 0, 0.32, "deltoides");
+      armSeg(idx, -1, 0.16, "tríceps");
+    });
+  } else if (pattern === "puxar") {
+    var pvB = perp(shMid, hipMid, -1, facing);
+    var off = 0.11 * torso * offScale;
+    seg(shift(lerp(shMid, hipMid, 0.06), pvB[0], pvB[1], off),
+        shift(lerp(shMid, hipMid, 0.74), pvB[0], pvB[1], off),
+        0.48 * torso, 0.28, "costas (dorsal)");
+    ell(shift(lerp(shMid, hipMid, 0.36), pvB[0], pvB[1], off),
+        0.30 * torso, 0.22 * torso, trunkRot, 0.26, "costas (dorsal)");
+    sides.forEach(function (idx) { armSeg(idx, 1, 0.16, "bíceps"); });
+  }
+  return regions;
 }
 
 // Generic flexion/extension cycle counter for one joint signal.
@@ -1840,12 +1996,21 @@ var CONNECTIONS = [
   [24,26],[26,28],[28,30],[28,32]            // right leg
 ];
 var PATTERNS = {
-  agachamento:     { label: "Agachamento", chip: "Agachamento", question: "padrão de agachamento", tracker: "knee" },
-  terra:           { label: "Levantamento terra / dobradiça de quadril", chip: "Terra / dobradiça", question: "padrão de dobradiça de quadril (tipo terra)", tracker: "hip" },
-  desenvolvimento: { label: "Desenvolvimento (empurrar acima da cabeça)", chip: "Desenvolvimento", question: "padrão de empurrar acima da cabeça (desenvolvimento)", tracker: "elbow" },
-  flexao:          { label: "Flexão de braço / supino (empurrar)", chip: "Flexão / supino", question: "padrão de empurrar (flexão de braço / supino)", tracker: "elbow" },
-  outro:           { label: "Outro exercício (análise genérica)", chip: "Outro / não sei", question: "outro exercício", tracker: null }
+  agachamento:     { label: "Agachamento", chip: "Agachamento", question: "padrão de agachamento", tracker: "knee", muscles: "quadríceps e glúteos" },
+  terra:           { label: "Levantamento terra / dobradiça de quadril", chip: "Terra / dobradiça", question: "padrão de dobradiça de quadril (tipo terra)", tracker: "hip", muscles: "posteriores de coxa e glúteos (lombar secundária)" },
+  desenvolvimento: { label: "Desenvolvimento (empurrar acima da cabeça)", chip: "Desenvolvimento", question: "padrão de empurrar acima da cabeça (desenvolvimento)", tracker: "elbow", muscles: "deltoides (tríceps secundário)" },
+  flexao:          { label: "Flexão de braço / supino (empurrar)", chip: "Flexão / supino", question: "padrão de empurrar (flexão de braço / supino)", tracker: "elbow", muscles: "peitoral (tríceps secundário)" },
+  puxar:           { label: "Remada / puxada (puxar)", chip: "Remada / puxada", question: "padrão de puxar (remada / puxada)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  outro:           { label: "Outro exercício (análise genérica)", chip: "Outro / não sei", question: "outro exercício", tracker: null, muscles: null }
 };
+function muscleLegendText() {
+  var pattern = effectivePattern();
+  if (pattern && PATTERNS[pattern] && PATTERNS[pattern].muscles) {
+    return "Músculos em destaque: " + PATTERNS[pattern].muscles +
+      ". Ilustração dos grupos principais do padrão — não é medição de ativação muscular (EMG).";
+  }
+  return "Sem destaque muscular por enquanto: ele aparece quando um padrão é sugerido ou escolhido — nunca por chute. É ilustração dos grupos principais, não medição de ativação (EMG).";
+}
 var VARIATIONS = {
   livre: "Livre",
   maquina: "Máquina guiada",
@@ -1868,6 +2033,7 @@ var elKnee = $("mv-angle-knee"), elHip = $("mv-angle-hip"), elTrunk = $("mv-angl
 var elReps = $("mv-rep-count"), sideLine = $("mv-side-line");
 var btnPlay = $("mv-btn-play"), btnRestart = $("mv-btn-restart"), btnChange = $("mv-btn-change");
 var summaryBody = $("mv-summary-body"), patternBody = $("mv-pattern-body");
+var muscleLegend = $("mv-muscle-legend");
 var btnPdf = $("mv-btn-pdf"), btnWpp = $("mv-btn-wpp"), shareFeedback = $("mv-share-feedback");
 
 /* ---------- Estado ---------- */
@@ -1879,6 +2045,7 @@ var overall = null, hasData = false;
 var trackers = null, primaryTracker = null, samples = [], lastClassifyCheck = 0;
 var patternState = "waiting", suggestedPattern = null, suggestedAlternatives = [];
 var chosenPattern = null, variation = null;
+var lastLm = null, lastSide = null;
 
 function freshTrackers(){
   return {
@@ -1990,7 +2157,7 @@ function renderPatternCard() {
     html = "<p class=\"question\">Não identifiquei um padrão claro.</p>" +
       "<p class=\"waiting\" style=\"margin-top:6px\">A análise segue genérica, sem travar nada. Se quiser, rotule em 1 toque:</p>" +
       "<p class=\"chips-label\">Rotular como</p>" +
-      chipsHtml(["agachamento", "terra", "desenvolvimento", "flexao", "outro"], "data-pattern") +
+      chipsHtml(["agachamento", "terra", "desenvolvimento", "flexao", "puxar", "outro"], "data-pattern") +
       variationHtml();
   } else { // confirmed / chosen
     var others = Object.keys(PATTERNS).filter(function (k) { return k !== chosenPattern; });
@@ -2000,6 +2167,17 @@ function renderPatternCard() {
       variationHtml();
   }
   patternBody.innerHTML = html;
+  updateMuscleLegend();
+}
+function updateMuscleLegend() {
+  if (!muscleLegend) return;
+  if (!hasVideo) { muscleLegend.className = "muscle-legend"; muscleLegend.textContent = ""; return; }
+  muscleLegend.className = "muscle-legend show";
+  muscleLegend.innerHTML = "<span class=\"sw\" aria-hidden=\"true\"></span><strong>" +
+    muscleLegendText().split(". Ilustração")[0].split(": ele aparece")[0] + "</strong>" +
+    (muscleLegendText().indexOf(". Ilustração") > -1
+      ? ". Ilustração" + muscleLegendText().split(". Ilustração")[1]
+      : ": ele aparece" + muscleLegendText().split(": ele aparece")[1]);
 }
 
 patternBody.addEventListener("click", function (ev) {
@@ -2020,6 +2198,7 @@ patternBody.addEventListener("click", function (ev) {
   }
   renderPatternCard();
   renderSummary();
+  redrawOverlay(); // trocar o rotulo muda o destaque na hora, mesmo pausado
 });
 
 function maybeClassify(isFinal) {
@@ -2215,6 +2394,8 @@ function onResults(results) {
   detectHint.classList.remove("show");
   currentSide = pickSide(lm);
   sideFrames[currentSide]++;
+  lastLm = lm; lastSide = currentSide;
+  drawMuscles(lm, currentSide);
   drawSkeleton(lm, currentSide);
 
   var idx = SIDES[currentSide];
@@ -2266,7 +2447,20 @@ function onResults(results) {
     trackers.hip.feed(hipA, stats, t);
     trackers.elbow.feed(elbowA, stats, t);
     if (samples.length < 4000) {
-      samples.push({ t: t, knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel });
+      // Posicao da mao/cotovelo em relacao ao ombro, no sentido para onde o
+      // corpo olha (pe/nariz): separa remada (cotovelo atras do ombro) de
+      // empurrar. Sem leitura de direcao, vai null e o puxar fica manual.
+      var facingSign = 0;
+      if (footLen > 0.015 && (toe.visibility || 0) >= 0.5 && (heel.visibility || 0) >= 0.5) {
+        facingSign = toe.x >= heel.x ? 1 : -1;
+      } else if (lm[0] && (lm[0].visibility || 0) >= 0.5 && Math.abs(lm[0].x - shoulder.x) > 0.02) {
+        facingSign = lm[0].x > shoulder.x ? 1 : -1;
+      }
+      samples.push({
+        t: t, knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel,
+        elbowRel: (facingSign && torsoLen > 0) ? facingSign * (elbow.x - shoulder.x) / torsoLen : null,
+        handRel: (facingSign && torsoLen > 0) ? facingSign * (wrist.x - shoulder.x) / torsoLen : null
+      });
     }
     elReps.textContent = String(currentReps().length);
     if (currentReps().length !== repsBefore) renderSummary();
@@ -2275,6 +2469,48 @@ function onResults(results) {
       maybeClassify(false);
     }
   }
+}
+
+// Glow vermelho translucido e sutil sob o esqueleto: acompanha o padrao
+// confirmado (ou o sugerido, antes da confirmacao); sem padrao, nada.
+function drawMuscles(lm, side) {
+  var W = canvas.width, H = canvas.height;
+  if (!W || !H) return;
+  var regions = muscleRegions(effectivePattern(), lm, side, W / H);
+  ctx.lineCap = "round";
+  regions.forEach(function (r) {
+    if (r.kind === "segment") {
+      [[1.9, 0.35], [1, 1], [0.55, 0.9]].forEach(function (layer) {
+        ctx.strokeStyle = "rgba(227,6,19," + (r.alpha * layer[1]).toFixed(3) + ")";
+        ctx.lineWidth = Math.max(2, r.width * H * layer[0]);
+        ctx.beginPath();
+        ctx.moveTo(r.x1 * W, r.y1 * H);
+        ctx.lineTo(r.x2 * W, r.y2 * H);
+        ctx.stroke();
+      });
+    } else {
+      var rxPx = Math.max(3, r.rx * H), ryPx = Math.max(3, r.ry * H);
+      ctx.save();
+      ctx.translate(r.cx * W, r.cy * H);
+      ctx.rotate(r.rot || 0);
+      ctx.scale(1, ryPx / rxPx);
+      var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rxPx);
+      grad.addColorStop(0, "rgba(227,6,19," + r.alpha.toFixed(3) + ")");
+      grad.addColorStop(0.7, "rgba(227,6,19," + (r.alpha * 0.55).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(227,6,19,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rxPx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+}
+function redrawOverlay() {
+  if (!lastLm || !lastSide) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawMuscles(lastLm, lastSide);
+  drawSkeleton(lastLm, lastSide);
 }
 
 function drawSkeleton(lm, side) {
@@ -2309,7 +2545,7 @@ function resetAnalysis() {
   samples = []; lastClassifyCheck = 0;
   patternState = "waiting"; suggestedPattern = null; suggestedAlternatives = [];
   chosenPattern = null; variation = null;
-  overall = null; hasData = false; currentSide = null;
+  overall = null; hasData = false; currentSide = null; lastLm = null; lastSide = null;
   sideFrames = { esquerdo: 0, direito: 0 };
   smoothed = { knee: null, hip: null, trunk: null, elbow: null };
   elKnee.textContent = "—"; elHip.textContent = "—"; elTrunk.textContent = "—"; elElbow.textContent = "—";
@@ -2425,6 +2661,19 @@ function descriptiveLines() {
       lines.push("Consistência: a profundidade (cotovelo) variou " +
         fmt(Math.max.apply(null, elbows) - Math.min.apply(null, elbows)) + "° entre as repetições.");
     }
+  } else if (pattern === "puxar") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na puxada e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
+      " no retorno (referência de leitura: 180° = braço estendido).");
+    var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarP) + "° por repetição" +
+      (trunkVarP <= 8 ? " (praticamente parado, como se espera na remada)." :
+        " — tronco balançando junto pode tirar trabalho das costas, veredito do personal."));
+    if (reps.length >= 2) {
+      var elbowsP = col(function (r) { return r.minElbow; });
+      lines.push("Consistência: a profundidade da puxada (cotovelo) variou " +
+        fmt(Math.max.apply(null, elbowsP) - Math.min.apply(null, elbowsP)) + "° entre as repetições.");
+    }
   } else {
     lines.push("Menores ângulos por repetição: joelho " +
       rangeText(col(function (r) { return r.minKnee; }), "°") + ", quadril " +
@@ -2457,6 +2706,7 @@ function renderSummary() {
   var html = "";
   html += "<p class=\"exercise-line\">Exercício: <strong>" + patternLabelText() + "</strong>" +
     (variation ? " <span class=\"note\">· variação: " + VARIATIONS[variation].toLowerCase() + "</span>" : "") + "</p>";
+  html += "<p class=\"honesty\" style=\"margin:0 0 12px\">" + muscleLegendText() + "</p>";
   html += "<div class=\"summary-stats\">";
   html += "<div class=\"stat\"><div class=\"name\">Repetições</div><div class=\"value\">" + reps.length + "</div></div>";
   html += "<div class=\"stat\"><div class=\"name\">Joelho mín.</div><div class=\"value\">" + (overall ? fmt(overall.minKnee) + "°" : "—") + "</div></div>";
@@ -2569,6 +2819,7 @@ function buildMovPdf(cb){
     wrap("AVALIACAO DE MOVIMENTO", 13, "x", M, CW, 6.4); y += 1.5;
     bullet("Exercicio: " + mvPdfText(patternLabelText()), 10.5, true); y += 1.2;
     bullet("Variacao: " + (variation ? mvPdfText(VARIATIONS[variation]) : "nao informada"), 10.5, false); y += 1.2;
+    bullet(mvPdfText(muscleLegendText()), 10.5, false); y += 1.2;
     var side = dominantSide();
     if (side) { bullet("Lado analisado: " + side + " (o mais visivel na imagem)", 10.5, false); y += 1.2; }
     bullet("Repeticoes contadas: " + reps.length, 10.5, false); y += 2;
@@ -2690,7 +2941,8 @@ if (mvUpload) mvUpload.addEventListener("click", initPose);
 });
 window.__shapeUpMovimento = {
   angleDeg: angleDeg, trunkDeg: trunkDeg,
-  classifyPattern: classifyPattern, createCycleTracker: createCycleTracker
+  classifyPattern: classifyPattern, createCycleTracker: createCycleTracker,
+  muscleRegions: muscleRegions, muscleLegendText: muscleLegendText, PATTERNS: PATTERNS
 };
 })();
 </script>
