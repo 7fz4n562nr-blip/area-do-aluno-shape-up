@@ -1995,7 +1995,9 @@ function muscleRegions(pattern, lm, side, aspect) {
     sides.forEach(function (idx) { glute(idx, 0.26); thighSeg(idx, -1, 0.20, "posteriores de coxa"); });
   } else if (pattern === "abdominal" || pattern === "abdominal_infra") {
     absEll(0.32);
-  } else if (pattern === "puxar" || pattern === "puxada") {
+  } else if (pattern === "abdominal_obliquo") {
+    absEll(0.32);
+  } else if (pattern === "puxar" || pattern === "puxada" || pattern === "pulldown") {
     var pvB = perp(shMid, hipMid, -1, facing);
     var off = 0.11 * torso * offScale;
     seg(shift(lerp(shMid, hipMid, 0.06), pvB[0], pvB[1], off),
@@ -2003,7 +2005,7 @@ function muscleRegions(pattern, lm, side, aspect) {
         0.48 * torso, 0.28, "costas (dorsal)");
     ell(shift(lerp(shMid, hipMid, 0.36), pvB[0], pvB[1], off),
         0.30 * torso, 0.22 * torso, trunkRot, 0.26, "costas (dorsal)");
-    sides.forEach(function (idx) { armSeg(idx, 1, 0.16, "bíceps"); });
+    sides.forEach(function (idx) { armSeg(idx, pattern === "pulldown" ? -1 : 1, 0.16, pattern === "pulldown" ? "tríceps" : "bíceps"); });
   }
   return regions;
 }
@@ -2131,7 +2133,9 @@ var PATTERNS = {
   desenvolvimento: { label: "Desenvolvimento (empurrar acima da cabeça)", chip: "Desenvolvimento", question: "padrão de empurrar acima da cabeça (desenvolvimento)", tracker: "elbow", muscles: "deltoides (tríceps secundário)" },
   flexao:          { label: "Flexão de braço / supino (empurrar)", chip: "Flexão / supino", question: "padrão de empurrar (flexão de braço / supino)", tracker: "elbow", muscles: "peitoral (tríceps secundário)" },
   puxar:           { label: "Remada (puxar horizontal)", chip: "Remada", question: "padrão de remada (puxar horizontal)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
-  puxada:          { label: "Puxada no pulley (vertical)", chip: "Puxada / pulley", question: "padrão de puxada no pulley", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  puxada:          { label: "Puxada vertical (pulley / barra fixa)", chip: "Puxada/barra fixa", question: "padrão de puxada vertical (pulley ou barra fixa)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  pulldown:        { label: "Pulldown (extensão de ombros)", chip: "Pulldown", question: "padrão de pulldown (extensão de ombros)", tracker: "ombro", muscles: "costas/dorsal (tríceps cabeça longa secundário)" },
+  abdominal_obliquo:{ label: "Abdominal oblíquo (rotação de tronco)", chip: "Abdominal oblíquo", question: "padrão de abdominal oblíquo", tracker: "tronco", muscles: "oblíquos do abdômen" },
   salto:           { label: "Salto / pular corda", chip: "Salto / corda", question: "padrão de salto (tipo pular corda)", tracker: "salto", muscles: "panturrilhas (quadríceps secundário)" },
   rosca:           { label: "Rosca (flexão de cotovelo)", chip: "Rosca", question: "padrão de rosca", tracker: "elbow", muscles: "bíceps" },
   triceps:         { label: "Tríceps (polia, testa, francês, kickback)", chip: "Tríceps", question: "padrão de tríceps", tracker: "elbow", muscles: "tríceps" },
@@ -2319,7 +2323,7 @@ function renderPatternCard() {
     html = "<p class=\"question\">Não identifiquei um padrão claro.</p>" +
       "<p class=\"waiting\" style=\"margin-top:6px\">A análise segue genérica, sem travar nada. Se quiser, rotule em 1 toque:</p>" +
       "<p class=\"chips-label\">Rotular como</p>" +
-      chipsHtml(["agachamento", "afundo", "legpress", "extensora", "flexora", "terra", "pelvica", "gluteo", "lombar", "panturrilha", "salto", "flexao", "crucifixo", "desenvolvimento", "elevacao", "remada_alta", "puxar", "puxada", "crucifixo_inverso", "facepull", "rosca", "triceps", "abdominal", "abdominal_infra", "outro"], "data-pattern") +
+      chipsHtml(["agachamento", "afundo", "legpress", "extensora", "flexora", "terra", "pelvica", "gluteo", "lombar", "panturrilha", "salto", "flexao", "crucifixo", "desenvolvimento", "elevacao", "remada_alta", "puxar", "puxada", "pulldown", "crucifixo_inverso", "facepull", "rosca", "triceps", "abdominal", "abdominal_infra", "abdominal_obliquo", "outro"], "data-pattern") +
       variationHtml();
   } else { // confirmed / chosen
     var others = Object.keys(PATTERNS).filter(function (k) { return k !== chosenPattern; });
@@ -2945,6 +2949,19 @@ function descriptiveLines() {
       " na subida das pernas (referência: 180° = pernas estendidas no chão).");
     lines.push("Joelho durante o movimento: variou em média " +
       fmt(avg(col(function (r) { return r.maxKnee - r.minKnee; }))) + "° por repetição.");
+  } else if (pattern === "pulldown") {
+    lines.push("Ombro: o braço desceu de " + rangeText(col(function (r) { return r.maxOmbro; }), "°") +
+      " de elevação até perto do corpo (referência: 0° = braço ao lado, 90° = altura do ombro, acima = braço no alto).");
+    lines.push("Cotovelo durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxElbow - r.minElbow; }))) +
+      "° por repetição (pouca variação = cotovelo travado, extensão de ombro pura; dobrar muito vira puxada).");
+    var trunkVarPd = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarPd) + "° por repetição" +
+      (trunkVarPd <= 8 ? " (praticamente parado)." : " — balanço de tronco pode roubar do dorsal, veredito do personal."));
+  } else if (pattern === "abdominal_obliquo") {
+    lines.push("Tronco: subiu até " + rangeText(col(function (r) { return r.minTrunk; }), "°") +
+      " de inclinação (referência: ~85-90° = deitado; quanto menor, mais o tronco subiu).");
+    lines.push("Ressalva: a rotação do tronco acontece no plano transverso; de lateral ela é subestimada — o vídeo junto é quem mostra a rotação de verdade.");
   } else {
     lines.push("Menores ângulos por repetição: joelho " +
       rangeText(col(function (r) { return r.minKnee; }), "°") + ", quadril " +
@@ -3054,6 +3071,12 @@ function layLines() {
     lines.push("Você subiu o quadril apertando o glúteo e desceu controlando em todas as repetições contadas.");
   } else if (pattern === "lombar") {
     lines.push("Você desceu e subiu o tronco controlando em todas as repetições contadas.");
+  } else if (pattern === "pulldown") {
+    lines.push("Você desceu os braços estendidos puxando com as costas e voltou controlando em todas as repetições contadas.");
+    lines.push("O Rubens avalia no vídeo se o cotovelo ficou travado e o tronco firme.");
+  } else if (pattern === "abdominal_obliquo") {
+    lines.push("Você girou o tronco contraindo a lateral do abdômen em todas as repetições contadas.");
+    lines.push("A rotação lê melhor no vídeo; o Rubens avalia os dois juntos.");
   } else if (pattern === "abdominal" || pattern === "abdominal_infra") {
     lines.push("Você contraiu o abdômen e voltou controlando em todas as repetições contadas.");
     lines.push("O Rubens avalia no vídeo se o pescoço e o quadril não roubaram o movimento.");
