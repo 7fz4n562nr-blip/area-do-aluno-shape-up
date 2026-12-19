@@ -717,8 +717,8 @@ var STUDENTS = {
     { t: "Treino 2 — Fullbody com ênfase na parte posterior", ex: [
       { n: "Agachamento thruster com anilha", m: "2x10 a 12", d: "Realizar no banco ou caixa de apoio (desde que não provoque dor)", img: "fig-agachamento-thruster.svg" },
       { n: "Pulley neutro com triângulo", m: "3x12", d: "Pode realizar na máquina", img: "fig-pulley-pronado.svg" },
-      { n: "Tríceps com barra polia alta", m: "3x10 a 15", d: "", img: "fig-triceps-polia-v.svg" },
-      { n: "Panturrilha em pé com apoio", m: "3x12 a 15", d: "", img: "fig-panturrilha-em-pe.svg" },
+      { n: "Tríceps com barra polia alta", m: "", d: "3x10 a 15", img: "fig-triceps-polia-v.svg" },
+      { n: "Panturrilha em pé com apoio", m: "", d: "3x12 a 15", img: "fig-panturrilha-em-pe.svg" },
       { n: "Cadeira flexora", m: "2x12", d: "Somente se tiver cadeira sentada ou realizar flexão de joelho em pé com caneleira", img: "fig-mesa-flexora.svg" }
     ]}
   ],
@@ -824,7 +824,7 @@ var STUDENTS = {
       { n: "Elevação Pélvica Máquina ou livre", m: "Pirâmide", d: "Progressão gradativa", img: "fig-elevacao-pelvica.svg" },
       { n: "Agachamento sumô com halter ou Máquina de agachamento ou Livre", m: "Feeder set", d: "3 a 4 séries de 8 a 12 reps", img: "fig-agachamento-sumo.svg" },
       { n: "Banco Extensor", m: "Drop set", d: "2 séries drop 10+10 e + 1 série unilateral alternado, 25 reps cada perna", img: "fig-banco-extensor.svg" },
-      { n: "Panturrilha no Leg || Banco sóleo ou panturrilha máquina", m: "Feeder set", d: "3 séries de 15 reps em cada", img: "fig-soleo.svg" }
+      { n: "Panturrilha no Leg || Banco sóleo ou panturrilha máquina", m: "Feeder set", d: "3 séries de 15 reps em cada", img: "" }
     ]},
     { t: "Dia 4 — FULL BODY ADAPTATIVO", ex: [
       { n: "Agachamento Thruster [movimento único: agachamento + desenvolvimento com anilha]", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-agachamento-thruster.svg" },
@@ -948,7 +948,7 @@ var STUDENTS = {
     { t: "B — Membros Inferiores", ex: [
       { n: "Extensão lombar no banco Romano || Posição de cócoras 2x40'' para mobilidade", m: "Aquecimento/Warm up", d: "2x15~20", img: "fig-lombar-romano.svg" },
       { n: "Banco Adutor [fecha] || Banco Abdutor {abre}", m: "Aquecimento/Warm up", d: "2x20 cada (realizando lento)", img: "fig-cadeira-adutora.svg" },
-      { n: "Agachamento Aberto no HACK || Agachamento Sumo com halter ou Máquina", m: "Feeder set", d: "Realizar 2 em cada", img: "fig-agachamento-articulado.svg" },
+      { n: "Agachamento Aberto no HACK || Agachamento Sumo com halter ou Máquina", m: "Feeder set", d: "Realizar 2 em cada", img: "" },
       { n: "Leg Press || Panturrilha no leg", m: "Adaptada", d: "4x10 leg + 4x15 panturrilha — pode realizar separado ou em sequência", img: "fig-leg-press-horizontal.svg" },
       { n: "Mesa Flexora || cadeira Flexora", m: "Feeder set", d: "2 séries em cada ou 4x10 se tiver somente um", img: "fig-mesa-flexora.svg" },
       { n: "Banco Extensor", m: "Drop set", d: "3x10+10 reduzindo 50% da carga para fazer o movimento bem lento", img: "fig-banco-extensor.svg" },
@@ -980,7 +980,7 @@ var STUDENTS = {
   legend: "Os exercícios trazem séries e repetições indicadas em cada item. WARM-UP: aquecimento antes da parte principal.<br>Treino em casa: halteres, elástico, espaldar, kettlebell, step/degrau e peso corporal — nenhum aparelho de academia.",
   days: [
     { t: "A — Superiores", ex: [
-      { n: "Wall Slides || NOMONEY", m: "Warm-up", d: "2x15 repetições", img: "fig-wall-slides.svg" },
+      { n: "Wall Slides", m: "Warm-up", d: "2x15 repetições", img: "fig-wall-slides.svg" },
       { n: "Elevação/retração escapular com braços altos segurando peso", m: "Warm-up", d: "15 rep.", img: "fig-escapular-elevacao.svg" },
       { n: "Mountain climbers apoiados no banco", m: "Warm-up", d: "3x30s || OPCIONAL", img: "fig-mountain-climbers.svg" },
       { n: "Supino com halteres + Remada Bilateral com halteres", m: "Série padrão", d: "3x10 a 15 cada (pode fazer super série ou separado)", img: "fig-supino-reto.svg" },
@@ -1267,6 +1267,8 @@ function figFor(part, fallback){
     if (pi !== -1 && (best === -1 || pi < best)){ best = pi; fig = "fig-remada-maquina-neutra.svg"; }
     return fig;
   }
+  if (has("remada alta")) return "fig-remada-alta.svg";
+  if (has("remada") && has("bilateral") && has("halter")) return "fig-remada-bilateral-halteres.svg";
   if (has("remada") && has("baixa")) return "fig-remada-baixa.svg";
   if (has("remada")) return "fig-remada-maquina-neutra.svg";
   if (has("extensao de ombros")) return "fig-pulldown-extensao.svg";
@@ -1277,27 +1279,36 @@ function figFor(part, fallback){
   if (has("crucifixo inverso")) return "fig-crucifixo-inverso.svg";
   if (has("crucifixo") && has("maquina")) return "fig-crucifixo-maquina.svg";
   if (has("crucifixo")) return "";
-  if (has("supino") && has("maquina") && !has("reto")) return "fig-supino-maquina.svg";
+  if (has("supino") && has("maquina")) return "fig-supino-maquina.svg";
   if (has("supino") && has("30")) return "fig-supino-30.svg";
   if (has("supino") && has("inclinado")) return "fig-supino-30.svg";
   if (has("supino") && has("reto")) return "fig-supino-reto.svg";
   if (has("supino") && has("maquina")) return "fig-supino-maquina.svg";
+  if (has("supino") && has("halter")) return "fig-supino-halteres.svg";
   if (has("supino")) return "fig-supino-30.svg";
   if (has("voador")) return "fig-voador.svg";
+  if (has("desenvolvimento") && has("anilha")) return "fig-desenvolvimento-anilha.svg";
   if (has("desenvolvimento") && has("halter")) return "fig-desenvolvimento-halteres.svg";
   if (has("desenvolvimento")) return "fig-desenvolvimento-maquina.svg";
   if (has("elevacao lateral") || has("abducao de ombros")) return "fig-elevacao-lateral.svg";
   if (has("elevacao frontal")) return "fig-elevacao-frontal.svg";
+  if (has("flexao de ombros")) return "fig-flexao-ombros-polia-baixa.svg";
   if (has("elevacao pelvica")) return "fig-elevacao-pelvica.svg";
   if (has("escapular")) return "fig-escapular-elevacao.svg";
   if (has("triceps") && has("testa")) return "fig-triceps-testa.svg";
   if (has("triceps") && has("frances")) return "fig-triceps-frances-corda.svg";
   if (has("triceps") && has("corda")) return "fig-triceps-corda.svg";
+  if (has("triceps") && has("kickback")) return "fig-triceps-kickback.svg";
+  if (has("triceps") && has("maquina")) return "fig-triceps-maquina.svg";
   if (has("triceps")) return "fig-triceps-polia-v.svg";
   if (has("rosca") && has("pronada")) return "fig-rosca-pronada-barra.svg";
   if (has("rosca") && has("neutra")) return "fig-rosca-neutra-halteres.svg";
   if (has("rosca") && has("maquina")) return "fig-rosca-maquina.svg";
+  if (has("rosca") && has("direta") && has("halter")) return "fig-rosca-giro.svg";
   if (has("rosca") && has("direta")) return "fig-rosca-direta-barra.svg";
+  if (has("rosca t")) return "fig-rosca-t-polia.svg";
+  if (has("rosca") && has("giro")) return "fig-rosca-giro.svg";
+  if (has("rosca") && has("direta") && has("halter")) return "fig-rosca-giro.svg";
   if (has("rosca")) return "fig-rosca-direta-barra.svg";
   if (has("abdominal canivete")) return "fig-abdominal-canivete.svg";
   if (has("abdominal completo")) return "fig-abdominal-completo.svg";
@@ -1310,7 +1321,11 @@ function figFor(part, fallback){
   if (has("stiff")) return "fig-stiff.svg";
   if (has("agachamento sumo")) return "fig-agachamento-sumo.svg";
   if (has("agachamento articulado")) return "fig-agachamento-articulado.svg";
+  if (has("agachamento") && has("hack")) return "";
+  if (has("agachamento") && (has("isometrico") || has("super slow"))) return "fig-agachamento-isometrico.svg";
   if (has("agachamento")) return "fig-smith-squat.svg";
+  if (has("panturrilha") && has("leg")) return "";
+  if (has("leg press") && has("45")) return "fig-leg-press-45.svg";
   if (has("leg press")) return "fig-leg-press-horizontal.svg";
   if (has("banco extensor") || has("cadeira extensora")) return "fig-banco-extensor.svg";
   if (has("cadeira adutora") || has("banco adutor")) return "fig-cadeira-adutora.svg";
@@ -1319,6 +1334,8 @@ function figFor(part, fallback){
   if (has("afundo")) return "fig-afundo-unilateral.svg";
   if (has("flexao")) return "fig-flexao-ajoelhada.svg";
   if (has("manguito") || has("rotacao externa")) return "fig-rotacao-externa-v3.svg";
+  if (has("panturrilha") && has("leg")) return "";
+  if (has("panturrilha") && (has("isometrica") || has("contraida"))) return "fig-panturrilha-em-pe.svg";
   if (has("panturrilha") || has("soleo")) return "fig-soleo.svg";
   if (has("gluteo")) return "fig-gluteo-maquina.svg";
   return fallback || "";
