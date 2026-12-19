@@ -270,10 +270,10 @@ html{scroll-behavior:smooth}
     <p class="note">Os meses antigos mostram a divisão do mês. A lista completa de exercícios de cada mês está na ficha do Canva.</p>
     <h2 id="sec-movimento">Avaliação de <span>movimento</span></h2>
     <div class="card mv">
-      <p class="mv-intro">Escolha um vídeo do seu exercício e veja aqui mesmo o esqueleto, o destaque sutil em vermelho dos músculos principais do padrão, os ângulos de joelho, quadril, tronco e cotovelo e a contagem de repetições. A análise reconhece o padrão de movimento e pede sua confirmação — resumo descritivo, sem nota.</p>
+      <p class="mv-intro">Filme seu exercício e veja aqui mesmo, em linguagem simples, como foi seu movimento: repetições contadas, esqueleto e destaque dos músculos principais. Isso já serve como uma pré-autoavaliação rápida no treino. E se o seu plano inclui a avaliação com o Rubens, é só enviar: ele recebe o PDF técnico completo, assiste ao seu vídeo e te responde pessoalmente com a leitura profissional e os ajustes. Você é atendido por ele, não por um robô.</p>
       <div class="mv-privacy">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#2fbf71" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#2fbf71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><strong>Seu vídeo fica no seu celular.</strong> A análise roda no aparelho e nada é enviado automaticamente. Se quiser a leitura do Rubens, você mesmo compartilha o PDF da análise no WhatsApp — só no seu toque.</div>
+        <div><strong>Seu vídeo fica no seu celular.</strong> A análise roda no aparelho e nada é enviado automaticamente. Pra avaliação com o Rubens, você mesmo envia o PDF e o vídeo no WhatsApp dele — só no seu toque, e a resposta vem dele pessoalmente.</div>
       </div>
       <div class="mv-howto">
         <h3>Como filmar</h3>
@@ -2930,7 +2930,7 @@ var pendingShareFile = null;
 function mvShareText(){
   return "Fala, Rubens! Fiz a avaliação de movimento na área do aluno (" +
     patternLabelText() + (variation ? ", " + VARIATIONS[variation].toLowerCase() : "") +
-    ") e segue o PDF da análise. Pode me passar sua leitura?";
+    ") e segue o PDF da análise. Já te mando o vídeo em seguida pra você avaliar os dois juntos. Pode me passar sua leitura?";
 }
 function mvFallbackWhats(file){
   var a = document.createElement("a");
