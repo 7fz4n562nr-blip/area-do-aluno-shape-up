@@ -70,7 +70,9 @@ button.wpp{background:transparent;border:1px solid #25d366;color:#25d366}
 .thumb .cap{display:block;font-size:10px;font-weight:700;color:var(--red);margin-top:4px;line-height:1.2}
 .thumb.duo .cap{font-size:9px}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:20px}
-.lb img{max-width:92vw;max-height:78vh;width:auto;height:auto;border-radius:12px;background:#000;border:1px solid var(--line)}
+.lb{overflow:hidden}
+.lb img{max-width:92vw;max-height:78vh;width:auto;height:auto;border-radius:12px;background:#000;border:1px solid var(--line);touch-action:none;transform-origin:center center;will-change:transform}
+.lb .lb-hint{color:#9aa3ad;font-size:11.5px;margin-top:6px;text-align:center}
 .lb .lb-cap{color:#fff;font-size:14px;font-weight:700;margin-top:12px;text-align:center}
 .lb .lb-close{margin-top:14px;width:auto;padding:10px 18px}
 .more{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-top:8px;text-decoration:none}
@@ -200,7 +202,7 @@ html{scroll-behavior:smooth}
   </section>
 
 </div>
-<div id="lightbox" class="lb hidden" onclick="closeLb()"><img id="lb-img" src="" alt=""><div class="lb-cap" id="lb-cap"></div><button type="button" class="lb-close" onclick="closeLb()">Fechar ×</button></div>
+<div id="lightbox" class="lb hidden"><img id="lb-img" src="" alt=""><div class="lb-cap" id="lb-cap"></div><div class="lb-hint">Pinça pra ampliar · arraste pra mover · toque duplo pra voltar</div><button type="button" class="lb-close" onclick="closeLb()">Fechar ×</button></div>
 <script>
 
 "use strict";
@@ -1185,8 +1187,35 @@ function splitParts(name){
   });
   return out;
 }
-function openLb(src, cap){ var lb = document.getElementById("lightbox"); document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = cap || ""; document.getElementById("lb-cap").textContent = cap || ""; lb.classList.remove("hidden"); }
-function closeLb(){ document.getElementById("lightbox").classList.add("hidden"); }
+var lbScale=1, lbX=0, lbY=0;
+function lbApply(){ var im=document.getElementById("lb-img"); im.style.transform="translate("+lbX+"px,"+lbY+"px) scale("+lbScale+")"; }
+function lbReset(){ lbScale=1; lbX=0; lbY=0; lbApply(); }
+function openLb(src, cap){ var lb = document.getElementById("lightbox"); document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = cap || ""; document.getElementById("lb-cap").textContent = cap || ""; lbReset(); lb.classList.remove("hidden"); }
+function closeLb(){ document.getElementById("lightbox").classList.add("hidden"); lbReset(); }
+(function(){
+  var lb=document.getElementById("lightbox"), im=document.getElementById("lb-img");
+  var pts={}, pinchD=0, pinchS=1, lastTap=0, moved=false;
+  function dist(){ var a=Object.values(pts); return Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); }
+  im.addEventListener("pointerdown", function(e){ im.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false; if(Object.keys(pts).length===2){ pinchD=dist(); pinchS=lbScale; } });
+  im.addEventListener("pointermove", function(e){
+    if(!pts[e.pointerId]) return;
+    var prev=pts[e.pointerId]; pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var n=Object.keys(pts).length;
+    if(n===2){ moved=true; lbScale=Math.min(4, Math.max(1, pinchS*dist()/pinchD)); if(lbScale===1){lbX=0;lbY=0;} lbApply(); }
+    else if(n===1 && lbScale>1){ moved=true; lbX+=e.clientX-prev.x; lbY+=e.clientY-prev.y; lbApply(); }
+  });
+  function up(e){
+    delete pts[e.pointerId];
+    if(Object.keys(pts).length===0 && !moved){
+      var now=Date.now();
+      if(now-lastTap<320){ if(lbScale>1){ lbReset(); } else { lbScale=2.5; lbApply(); } lastTap=0; }
+      else lastTap=now;
+    }
+  }
+  im.addEventListener("pointerup", up);
+  im.addEventListener("pointercancel", up);
+  lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+})();
 function renderDay(i){
   var s = STUDENTS[currentCode];
   currentDay = i;
