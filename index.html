@@ -135,6 +135,19 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;line-he
 }
 html{scroll-behavior:smooth}
 
+/* ---------- UX 2026-12-20: feedback de toque + boas-vindas ---------- */
+button,.tab,.thumb,.mv .chip,.mv .btn,.bottomnav a,.legend-box summary,.more{-webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .1s ease}
+button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:active{transform:scale(.97);filter:brightness(1.18)}
+.legend-box summary:active{filter:brightness(1.3)}
+.welcome{border:1px solid var(--red);background:linear-gradient(180deg,rgba(227,6,19,.14),var(--card));border-radius:14px;padding:16px;margin-bottom:14px}
+.welcome h3{font-size:16px;margin-bottom:6px}
+.welcome p{font-size:13.5px;color:#ddd;line-height:1.55}
+.welcome button{margin-top:12px}
+@media (prefers-reduced-motion:reduce){
+  button,.tab,.thumb,.mv .chip,.mv .btn,.bottomnav a,.legend-box summary,.more{transition:none}
+  button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:active{transform:none}
+}
+
 /* ---------- avaliacao de movimento (analise no aparelho) ---------- */
 .mv .mv-intro{font-size:14.5px;color:#ddd;line-height:1.55}
 .mv .mv-privacy{display:flex;gap:10px;align-items:flex-start;background:rgba(47,191,113,.08);border:1px solid rgba(47,191,113,.35);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.5}
@@ -248,6 +261,11 @@ html{scroll-behavior:smooth}
     <div class="topbar">
       <div class="who"><img class="logo-sm" src="img/logo.svg" alt="Shape Up"><span id="stu-name"></span></div>
       <button class="ghost small" id="btn-exit" type="button">Sair</button>
+    </div>
+    <div class="welcome hidden" id="welcome">
+      <h3>Bem-vindo(a) à sua área 💪</h3>
+      <p>Aqui fica seu treino do mês: toque no dia, veja cada exercício e toque na figura pra ampliar. Tem vídeo de execução, sua evolução, histórico e a avaliação de movimento. Qualquer dúvida, me chama no WhatsApp. Bora treinar!</p>
+      <button type="button" id="btn-welcome-ok">Entendi, bora treinar</button>
     </div>
     <div class="month" id="stu-month"></div>
     <p class="plan" id="stu-plan"></p>
@@ -1169,6 +1187,20 @@ function deltaHtml(v, good){
   var arrow = good === true ? "▲ " : (good === false ? "▼ " : "");
   return '<div class="dl ' + cls + '">' + arrow + esc(v) + '</div>';
 }
+function initialDay(s, code){
+  var names = ["domingo","segunda","terca","quarta","quinta","sexta","sabado"];
+  var abbr = ["dom","seg","ter","qua","qui","sex","sab"];
+  var today = new Date().getDay();
+  for (var i = 0; i < s.days.length; i++){
+    var t = " " + norm(s.days[i].t) + " ";
+    if (t.indexOf(" " + names[today]) !== -1 || t.indexOf(" " + abbr[today] + " ") !== -1) return i;
+  }
+  try {
+    var last = parseInt(localStorage.getItem("su_day_" + code) || "0", 10);
+    if (last >= 0 && last < s.days.length) return last;
+  } catch(e){}
+  return 0;
+}
 function renderStudent(code, coach){
   currentCode = code; fromCoach = !!coach;
   if (!coach) logAccess(code);
@@ -1187,10 +1219,11 @@ function renderStudent(code, coach){
   $("#legend").innerHTML = lgCards + (lgFoot ? '<p class="lg-foot">' + esc(lgFoot) + '</p>' : '');
   var codes = s.days.map(function(d){ return d.t.split(" — ")[0]; });
   var dup = codes.some(function(c,i){ return codes.indexOf(c) !== i; });
+  var initDay = initialDay(s, code);
   var tabs = s.days.map(function(d,i){
     var grp = (d.t.split(" — ")[1] || "").trim();
     var top = dup ? ("DIA " + (i+1)) : codes[i];
-    return '<button type="button" class="tab' + (i===0 ? " on" : "") + '" data-day="' + i + '"><span class="dnum">' + esc(top) + '</span><span class="dgrp">' + esc(grp) + '</span></button>';
+    return '<button type="button" class="tab' + (i===initDay ? " on" : "") + '" data-day="' + i + '"><span class="dnum">' + esc(top) + '</span><span class="dgrp">' + esc(grp) + '</span></button>';
   }).join("");
   $("#day-tabs").innerHTML = tabs;
   var ev = s.evo.map(function(a){
@@ -1210,8 +1243,18 @@ function renderStudent(code, coach){
     return '<div class="hist"><div class="hm">' + esc(h.m) + '</div><div class="hd">' + esc(h.d) + '</div>' +
       (h.o ? '<div class="ho">' + esc(h.o) + '</div>' : '') + '</div>';
   }).join("");
-  currentDay = 0;
-  renderDay(0);
+  currentDay = initDay;
+  renderDay(initDay);
+  var wel = $("#welcome");
+  if (wel){
+    var seen = false;
+    try { seen = !!localStorage.getItem("su_welcome_" + code); } catch(e){}
+    if (!coach && !seen && window.__suReturning){
+      try { localStorage.setItem("su_welcome_" + code, "1"); } catch(e){}
+      seen = true;
+    }
+    wel.classList.toggle("hidden", coach || seen);
+  }
   var exit = $("#btn-exit");
   exit.textContent = fromCoach ? "Voltar" : "Sair";
   show("view-student");
@@ -1357,14 +1400,34 @@ function splitParts(name){
 }
 var lbScale=1, lbX=0, lbY=0;
 function lbApply(){ var im=document.getElementById("lb-img"); im.style.transform="translate("+lbX+"px,"+lbY+"px) scale("+lbScale+")"; }
-function lbReset(){ lbScale=1; lbX=0; lbY=0; lbApply(); }
-function openLb(src, cap){ var lb = document.getElementById("lightbox"); document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = cap || ""; document.getElementById("lb-cap").textContent = cap || ""; lbReset(); lb.classList.remove("hidden"); }
+function lbReset(){ lbScale=1; lbX=0; lbY=0; var im=document.getElementById("lb-img"); im.style.transition=""; im.style.opacity=""; lbApply(); }
+function openLb(src, cap, originEl){
+  var lb = document.getElementById("lightbox"), im = document.getElementById("lb-img");
+  im.src = src; im.alt = cap || "";
+  document.getElementById("lb-cap").textContent = cap || "";
+  lbReset(); lb.classList.remove("hidden");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!originEl || reduce || !originEl.getBoundingClientRect) return;
+  var r = originEl.getBoundingClientRect(), ir = im.getBoundingClientRect();
+  if (!ir.width || !r.width) return;
+  var dx = (r.left + r.width / 2) - (ir.left + ir.width / 2);
+  var dy = (r.top + r.height / 2) - (ir.top + ir.height / 2);
+  var sc = Math.max(.08, Math.min(1, r.width / ir.width));
+  im.style.transition = "none";
+  im.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sc + ")";
+  im.style.opacity = ".55";
+  void im.offsetWidth;
+  im.style.transition = "transform .22s ease-out, opacity .22s ease-out";
+  im.style.transform = "translate(0px,0px) scale(1)";
+  im.style.opacity = "1";
+  setTimeout(function(){ im.style.transition = ""; im.style.opacity = ""; lbApply(); }, 240);
+}
 function closeLb(){ document.getElementById("lightbox").classList.add("hidden"); lbReset(); }
 (function(){
   var lb=document.getElementById("lightbox"), im=document.getElementById("lb-img");
   var pts={}, pinchD=0, pinchS=1, lastTap=0, moved=false;
   function dist(){ var a=Object.values(pts); return Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); }
-  im.addEventListener("pointerdown", function(e){ im.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false; if(Object.keys(pts).length===2){ pinchD=dist(); pinchS=lbScale; } });
+  im.addEventListener("pointerdown", function(e){ im.style.transition=""; im.style.opacity=""; lbApply(); im.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false; if(Object.keys(pts).length===2){ pinchD=dist(); pinchS=lbScale; } });
   im.addEventListener("pointermove", function(e){
     if(!pts[e.pointerId]) return;
     var prev=pts[e.pointerId]; pts[e.pointerId]={x:e.clientX,y:e.clientY};
@@ -1387,6 +1450,7 @@ function closeLb(){ document.getElementById("lightbox").classList.add("hidden");
 function renderDay(i){
   var s = STUDENTS[currentCode];
   currentDay = i;
+  if (!fromCoach){ try { localStorage.setItem("su_day_" + currentCode, String(i)); } catch(e){} }
   var btns = document.querySelectorAll("#day-tabs .tab");
   btns.forEach(function(b, j){ b.classList.toggle("on", j === i); });
   var day = s.days[i];
@@ -1425,7 +1489,7 @@ function renderDay(i){
     window.__lbBound = true;
     document.getElementById("ex-list").addEventListener("click", function(ev){
       var b = ev.target.closest ? ev.target.closest(".thumb") : null;
-      if (b) openLb(b.getAttribute("data-src"), b.getAttribute("data-cap"));
+      if (b) openLb(b.getAttribute("data-src"), b.getAttribute("data-cap"), b);
     });
   }
 }
@@ -1629,6 +1693,10 @@ $("#coach-list").addEventListener("click", function(e){
   renderStudent(b.getAttribute("data-code"), true);
 });
 $("#btn-export").addEventListener("click", function(){ if (currentCode) exportPdf(currentCode); });
+$("#btn-welcome-ok").addEventListener("click", function(){
+  $("#welcome").classList.add("hidden");
+  if (currentCode){ try { localStorage.setItem("su_welcome_" + currentCode, "1"); } catch(e){} }
+});
 function logout(){
   try { localStorage.removeItem("su_code"); } catch(e){}
   currentCode = null; $("#code").value = ""; $("#err").textContent = "";
@@ -1666,6 +1734,7 @@ $("#btn-exit2").addEventListener("click", logout);
   if (lockedUntil && lockedUntil > Date.now()){ runLockCountdown(lockedUntil); }
   var saved = "";
   try { saved = localStorage.getItem("su_code") || ""; } catch(e){}
+  if (saved && STUDENTS[saved]) window.__suReturning = true;
   if (saved === COACH_CODE){ renderCoach(); }
   else if (STUDENTS[saved]){ renderStudent(saved, false); }
 })();
@@ -3264,6 +3333,12 @@ function buildMovPdf(cb){
     bullet("Reconhecimento do padrao e heuristico e pode errar; o rotulo so organiza este resumo.", 10.5, false); y += 1.6;
     bullet("Medicao 2D de um unico angulo de camera - os numeros dependem da filmagem. Sem nota: resumo descritivo, o veredito tecnico e do personal.", 10.5, false); y += 1.6;
     bullet("Analise feita no aparelho do aluno; o video nao foi enviado nem salvo em nenhum banco.", 10.5, false); y += 1.6;
+    /* fechamento: leitura do Rubens em destaque (peak-end) */
+    y += 3; bar();
+    wrap("LEITURA DO RUBENS", 13, "x", M, CW, 6.4); y += 1.5;
+    wrap("O app mede. Eu dou o parecer.", 12, true, M, CW, 6); y += 1;
+    wrap("Esta analise e a soma dos dois: o Shape Up Analyzer mediu o seu movimento e eu avalio o video junto com estes numeros para te devolver a leitura profissional e os ajustes do seu treino. Me envia o video com este PDF no WhatsApp que eu te respondo pessoalmente nas revisoes de segunda e sexta.", 10.5, false, M, CW, 5.4); y += 2;
+    wrap("- Rubens Guimaraes, personal trainer (CREF 046736-G/MG)", 10.5, true, M, CW, 5.4);
     cb(doc);
   });
 }
