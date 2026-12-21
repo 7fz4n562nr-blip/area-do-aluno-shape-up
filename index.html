@@ -106,7 +106,7 @@ h2 span{color:var(--red)}
 .hist-item:first-of-type{border-top:0}
 .hist-item .hi-main{flex:1;min-width:0}
 .hist-item .hi-m{font-weight:800;font-size:14px}
-.hist-item .hi-d{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item .hi-d{display:block;max-width:100%;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-item .hi-chev{color:var(--red);font-weight:800}
 .hist-empty{color:var(--mut);font-size:13px;padding:10px 2px}
 .hist-detail{border-top:1px solid var(--line);padding:12px 2px 4px}
@@ -1134,13 +1134,20 @@ function renderHistory(s){
     entries.push({ m: h.m, d: h.d, o: obs, current: false, ex: [],
       search: norm(h.m + " " + h.d + " " + obs) });
   });
+  /* Minimizado (2026-12-21): so o campo de busca visivel; a lista so aparece
+     ao tocar/digitar no campo e volta a minimizar ao limpar e sair. */
   box.innerHTML =
     '<input class="hist-search" id="hist-q" type="search" inputmode="search" autocomplete="off" ' +
-    'placeholder="Pesquisar mês, dia ou exercício" aria-label="Pesquisar no histórico de treinos">' +
-    '<div id="hist-list"></div><div id="hist-detail"></div>' +
+    'placeholder="Pesquisar mês, dia ou exercício" aria-label="Pesquisar no histórico de treinos" aria-expanded="false">' +
+    '<div id="hist-body" hidden><div id="hist-list"></div><div id="hist-detail"></div>' +
     (entries.length > 1 ? "" :
-      '<div class="hist-empty">Seu histórico aparece aqui conforme novos treinos forem adicionados.</div>');
-  var list = $("#hist-list"), detail = $("#hist-detail"), q = $("#hist-q");
+      '<div class="hist-empty">Seu histórico aparece aqui conforme novos treinos forem adicionados.</div>') +
+    '</div>';
+  var list = $("#hist-list"), detail = $("#hist-detail"), q = $("#hist-q"), body = $("#hist-body");
+  function setOpen(open){
+    body.hidden = !open;
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   function short(t){ t = String(t || ""); return t.length > 72 ? t.slice(0, 72) + "…" : t; }
   function openEntry(en){
     var html = '<div class="hist-detail"><div class="hm" style="font-weight:800;font-size:15px">' + esc(en.m) + '</div>' +
@@ -1184,7 +1191,22 @@ function renderHistory(s){
       list.appendChild(b);
     });
   }
-  q.addEventListener("input", draw);
+  q.addEventListener("focus", function(){ setOpen(true); draw(); });
+  q.addEventListener("input", function(){ setOpen(true); draw(); });
+  var touchingList = false;
+  body.addEventListener("pointerdown", function(){ touchingList = true; });
+  document.addEventListener("pointerup", function(){
+    setTimeout(function(){ touchingList = false; }, 350);
+  });
+  box.addEventListener("focusout", function(e){
+    if (e.relatedTarget && box.contains(e.relatedTarget)) return;
+    setTimeout(function(){
+      if (!touchingList && !box.contains(document.activeElement) && !q.value.trim()){
+        detail.innerHTML = "";
+        setOpen(false);
+      }
+    }, 180);
+  });
   draw();
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
