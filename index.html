@@ -100,6 +100,20 @@ h2 span{color:var(--red)}
 .hist .hm{font-weight:800;font-size:14px}
 .hist .hd{color:var(--red);font-weight:700;font-size:13px}
 .hist .ho{color:var(--mut);font-size:12.5px;margin-top:2px}
+.hist-search{width:100%;box-sizing:border-box;background:#000;border:1px solid #333;color:#fff;font-size:16px;padding:13px 14px;border-radius:10px;outline:none;margin-bottom:6px}
+.hist-search:focus{border-color:var(--red)}
+.hist-item{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;background:none;border:0;border-top:1px solid var(--line);color:inherit;text-align:left;padding:12px 2px;cursor:pointer;font:inherit;min-height:48px}
+.hist-item:first-of-type{border-top:0}
+.hist-item .hi-main{flex:1;min-width:0}
+.hist-item .hi-m{font-weight:800;font-size:14px}
+.hist-item .hi-d{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item .hi-chev{color:var(--red);font-weight:800}
+.hist-empty{color:var(--mut);font-size:13px;padding:10px 2px}
+.hist-detail{border-top:1px solid var(--line);padding:12px 2px 4px}
+.hist-detail .hd{color:var(--red);font-weight:700;font-size:13px}
+.hist-detail .ho{color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.55}
+.hist-detail .hday{font-weight:800;font-size:13px;margin:12px 0 4px}
+.hist-detail ul{margin:0;padding-left:18px;color:var(--mut);font-size:13px;line-height:1.7}
 .note{font-size:12.5px;color:var(--mut);line-height:1.6}
 .stu{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);margin-bottom:12px}
 .stu .nm2{font-weight:800;font-size:16px}
@@ -283,9 +297,8 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
     <h2 id="sec-evolucao">Sua <span>evolução</span></h2>
     <div class="evo" id="evo"></div>
     <p class="foot" id="evo-foot"></p>
-    <h2 id="sec-historico">Treinos <span>anteriores</span></h2>
+    <h2 id="sec-historico">Histórico de <span>treinos</span></h2>
     <div class="card" id="history"></div>
-    <p class="note">Os meses antigos mostram a divisão do mês. A lista completa de exercícios de cada mês está na ficha do Canva.</p>
     <h2 id="sec-movimento">Avaliação de <span>movimento</span></h2>
     <div class="card mv">
       <p class="mv-intro">Filme seu exercício e veja aqui mesmo, em linguagem simples, como foi seu movimento: repetições contadas, esqueleto e destaque dos músculos principais. Isso já serve como uma pré-autoavaliação rápida no treino. E se o seu plano inclui a avaliação com o Rubens, é só enviar: ele recebe o PDF técnico completo, assiste ao seu vídeo e te responde pessoalmente com a leitura profissional e os ajustes. Você é atendido por ele, não por um robô.</p>
@@ -1096,6 +1109,84 @@ var STUDENTS = {
 
 /* ---------- helpers ---------- */
 function $(s){ return document.querySelector(s); }
+/* Historico pesquisavel (2026-12-21): lista compacta so do que existe no sistema.
+   Mes antigo guarda mes/divisao/obs; exercicios completos so do treino atual.
+   Nada fora do sistema e exibido nem inventado. */
+function renderHistory(s){
+  var box = $("#history");
+  var entries = [];
+  var exNames = [];
+  (s.days || []).forEach(function(day){
+    (day.ex || []).forEach(function(e){ exNames.push(e.n); });
+  });
+  entries.push({
+    m: (s.month || "Treino atual") + " · atual",
+    d: (s.days || []).map(function(day){ return day.t; }).join(" · "),
+    o: "", current: true, ex: exNames,
+    search: norm((s.month || "") + " atual " + (s.days || []).map(function(day){ return day.t; }).join(" ") + " " + exNames.join(" "))
+  });
+  (s.history || []).slice().reverse().forEach(function(h){
+    if (!String(h.d || "").trim()) return; /* mes sem divisao no sistema: nao registrado */
+    var obs = String(h.o || "").split(". ").filter(function(part){
+      return !/levantad|presente no design|no design/i.test(part);
+    }).join(". ").trim();
+    if (obs && obs.slice(-1) !== ".") obs += ".";
+    entries.push({ m: h.m, d: h.d, o: obs, current: false, ex: [],
+      search: norm(h.m + " " + h.d + " " + obs) });
+  });
+  box.innerHTML =
+    '<input class="hist-search" id="hist-q" type="search" inputmode="search" autocomplete="off" ' +
+    'placeholder="Pesquisar mês, dia ou exercício" aria-label="Pesquisar no histórico de treinos">' +
+    '<div id="hist-list"></div><div id="hist-detail"></div>' +
+    (entries.length > 1 ? "" :
+      '<div class="hist-empty">Seu histórico aparece aqui conforme novos treinos forem adicionados.</div>');
+  var list = $("#hist-list"), detail = $("#hist-detail"), q = $("#hist-q");
+  function short(t){ t = String(t || ""); return t.length > 72 ? t.slice(0, 72) + "…" : t; }
+  function openEntry(en){
+    var html = '<div class="hist-detail"><div class="hm" style="font-weight:800;font-size:15px">' + esc(en.m) + '</div>' +
+      '<div class="hd">' + esc(en.d) + '</div>' +
+      (en.o ? '<div class="ho">' + esc(en.o) + '</div>' : '');
+    if (en.current){
+      (s.days || []).forEach(function(day){
+        html += '<div class="hday">' + esc(day.t) + '</div><ul>' +
+          (day.ex || []).map(function(e){
+            return '<li>' + esc(e.n) + (e.d ? ' (' + esc(e.d) + ')' : '') + '</li>';
+          }).join("") + '</ul>';
+      });
+    }
+    detail.innerHTML = html + '</div>';
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function draw(){
+    var terms = norm(q.value).split(" ").filter(Boolean);
+    var hits = entries.filter(function(en){
+      return terms.every(function(t){ return en.search.indexOf(t) !== -1; });
+    });
+    if (!hits.length){
+      list.innerHTML = '<div class="hist-empty">Nenhum treino encontrado nessa busca.</div>';
+      return;
+    }
+    list.innerHTML = "";
+    hits.forEach(function(en){
+      var sub = short(en.d);
+      if (terms.length && en.current){
+        var matched = en.ex.filter(function(n){
+          var nn = norm(n);
+          return terms.some(function(t){ return nn.indexOf(t) !== -1; });
+        });
+        if (matched.length) sub = short(matched.slice(0, 3).join(" · "));
+      }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "hist-item";
+      b.innerHTML = '<span class="hi-main"><span class="hi-m">' + esc(en.m) + '</span><br>' +
+        '<span class="hi-d">' + esc(sub) + '</span></span><span class="hi-chev" aria-hidden="true">›</span>';
+      b.addEventListener("click", function(){ openEntry(en); });
+      list.appendChild(b);
+    });
+  }
+  q.addEventListener("input", draw);
+  draw();
+}
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function show(id){
   ["view-login","view-student","view-coach"].forEach(function(v){ $( "#"+v ).classList.toggle("hidden", v!==id); });
@@ -1239,10 +1330,7 @@ function renderStudent(code, coach){
     $("#evo").innerHTML += '<div class="av"><div><span class="dt2">Avaliação postural</span></div><p class="note" style="margin-top:8px">' + s.postural + '</p></div>';
   }
   $("#evo-foot").textContent = s.evoFoot || "";
-  $("#history").innerHTML = s.history.map(function(h){
-    return '<div class="hist"><div class="hm">' + esc(h.m) + '</div><div class="hd">' + esc(h.d) + '</div>' +
-      (h.o ? '<div class="ho">' + esc(h.o) + '</div>' : '') + '</div>';
-  }).join("");
+  renderHistory(s);
   currentDay = initDay;
   renderDay(initDay);
   var wel = $("#welcome");
