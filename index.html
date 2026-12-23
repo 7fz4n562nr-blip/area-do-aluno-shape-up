@@ -253,29 +253,6 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
 .mv .mv-pdf:disabled,.mv .mv-wpp:disabled{opacity:.4;cursor:not-allowed}
 .mv .mv-share-feedback{margin-top:10px;font-size:13.5px;color:var(--green);line-height:1.55;min-height:1.2em}
 .mv .mv-share-feedback a{color:var(--green);font-weight:700}
-
-/* ---------- aba Avaliacao (coach-only) ---------- */
-#sec-avaliacao{scroll-margin-top:16px}
-.avc .avc-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:99px;text-transform:uppercase}
-.avc h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 10px}
-.avc p{font-size:14px;color:#ddd;line-height:1.55}
-.avc .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.avc .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.avc label{text-align:left;margin:0}
-.avc input,.avc select{width:100%;background:#000;border:1px solid #333;color:#fff;font-size:16px;padding:11px;border-radius:10px;outline:none;margin-top:5px}
-.avc input:focus,.avc select:focus{border-color:var(--red)}
-.avc .res{background:#000;border:1px solid var(--red);border-radius:12px;padding:14px;margin-top:14px}
-.avc .res .big{font-size:30px;font-weight:800;color:#fff}
-.avc .res .big span{color:var(--red)}
-.avc .res p{margin-top:4px}
-.avc .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.avc .slot{border:1px dashed #444;border-radius:12px;padding:10px;text-align:center}
-.avc .slot canvas{width:100%;height:auto;border-radius:8px;display:none;margin-top:8px}
-.avc .slot input{font-size:12px;padding:8px}
-.avc ul{margin:8px 0 0 18px;font-size:14px;color:#ddd;line-height:1.6}
-.avc .saved{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.6}
-.avc .fb{font-size:13.5px;color:#ddd;margin-top:10px;line-height:1.5}
-@media (max-width:700px){.bottomnav.coach{grid-template-columns:repeat(5,1fr)}.bottomnav.coach a{font-size:10px}}
 </style>
 </head>
 <body>
@@ -295,46 +272,6 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <div class="lock hidden" id="lock"></div>
     </div>
     <p class="hint">Dica: toque em Compartilhar e em Adicionar à Tela de Início para criar o ícone da área no seu celular.</p>
-
-    <h2 id="sec-avaliacao" class="hidden">Avaliação <span>Shape Up</span></h2>
-    <div class="card avc hidden" id="avc-card">
-      <span class="avc-badge">Só coach — aluno não vê</span>
-      <p style="margin-top:10px">Composição corporal e análise postural do aluno aberto. <strong>O app mede. Eu dou o parecer.</strong> Nada sai deste aparelho: fotos e números ficam aqui até você gerar o PDF e enviar.</p>
-      <h3>Aluno</h3>
-      <div class="grid">
-        <label>Nome<input id="avc-nome" type="text" autocomplete="off"></label>
-        <label>Sexo<select id="avc-sexo"><option value="M">Masculino</option><option value="F">Feminino</option></select></label>
-        <label>Idade (anos)<input id="avc-idade" type="number" inputmode="numeric" min="10" max="100"></label>
-        <label>Peso (kg)<input id="avc-peso" type="number" inputmode="decimal" step="0.1" min="20" max="300"></label>
-      </div>
-      <h3>Pollock 7 dobras (mm)</h3>
-      <div class="grid">
-        <label>Peitoral<input class="avc-dobra" data-k="peitoral" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Axilar média<input class="avc-dobra" data-k="axilar" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Tríceps<input class="avc-dobra" data-k="triceps" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Subescapular<input class="avc-dobra" data-k="subescapular" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Abdominal<input class="avc-dobra" data-k="abdominal" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Supra-ilíaca<input class="avc-dobra" data-k="suprailiaca" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-        <label>Coxa<input class="avc-dobra" data-k="coxa" type="number" inputmode="decimal" step="0.5" min="1" max="80"></label>
-      </div>
-      <div class="res" id="avc-res"><p>Preencha sexo, idade, peso e as 7 dobras — o resultado sai na hora, sem anotar em papel.</p></div>
-      <button type="button" id="avc-salvar">Salvar avaliação neste aparelho</button>
-      <div class="saved" id="avc-saved"></div>
-      <h3>Análise postural por foto</h3>
-      <p>Foto de corpo inteiro, boa luz, câmera na altura do quadril e pessoa de frente pra lente (ou de perfil nas laterais). A análise roda no aparelho e a foto não é enviada nem salva. Foto 2D sinaliza assimetria — não fecha diagnóstico de rotação nem escoliose.</p>
-      <div class="slots" style="margin-top:12px">
-        <div class="slot"><label>Frente<input type="file" accept="image/*" class="avc-foto" data-view="frente"></label><canvas id="avc-cv-frente"></canvas><div class="fb" id="avc-fb-frente"></div></div>
-        <div class="slot"><label>Costas<input type="file" accept="image/*" class="avc-foto" data-view="costas"></label><canvas id="avc-cv-costas"></canvas><div class="fb" id="avc-fb-costas"></div></div>
-        <div class="slot"><label>Lateral direita<input type="file" accept="image/*" class="avc-foto" data-view="lateral_direita"></label><canvas id="avc-cv-lateral_direita"></canvas><div class="fb" id="avc-fb-lateral_direita"></div></div>
-        <div class="slot"><label>Lateral esquerda<input type="file" accept="image/*" class="avc-foto" data-view="lateral_esquerda"></label><canvas id="avc-cv-lateral_esquerda"></canvas><div class="fb" id="avc-fb-lateral_esquerda"></div></div>
-      </div>
-      <div id="avc-postural"></div>
-      <h3>Relatório</h3>
-      <button type="button" id="avc-pdf">Gerar PDF da avaliação</button>
-      <button type="button" class="wpp" id="avc-wpp">Enviar no WhatsApp</button>
-      <div class="fb" id="avc-feedback" aria-live="polite"></div>
-      <p style="margin-top:12px;color:var(--mut);font-size:13px">O PDF sai no padrão Shape Up com Pollock e, se houver, as medidas posturais. O parecer é seu: o app mede, você conclui.</p>
-    </div>
     <footer>RUBENS GUIMARÃES — CREF 046736-G/MG<br>rubensgt@gmail.com &bull; 31 98404-3979</footer>
   </section>
 
@@ -436,7 +373,6 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <a href="#sec-evolucao" data-bn="sec-evolucao"><span class="bn-dot" aria-hidden="true"></span>Evolução</a>
       <a href="#sec-historico" data-bn="sec-historico"><span class="bn-dot" aria-hidden="true"></span>Histórico</a>
       <a href="#sec-movimento" data-bn="sec-movimento"><span class="bn-dot" aria-hidden="true"></span>Movimento</a>
-      <a href="#sec-avaliacao" data-bn="sec-avaliacao" id="bn-avaliacao" class="hidden"><span class="bn-dot" aria-hidden="true"></span>Avaliação</a>
     </nav>
   </section>
 
@@ -447,7 +383,6 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <button class="ghost small" id="btn-exit2" type="button">Sair</button>
     </div>
     <p class="plan" style="margin-bottom:14px">Alunos ativos, códigos e treino atual. Toque em “Ver treino” para abrir a ficha do aluno.</p>
-    <div class="card"><p class="note"><b style="color:#ddd">Avaliação (só coach):</b> toque em “Avaliação” no aluno para Pollock 7 dobras e análise postural por foto. O aluno não vê essa aba.</p></div>
     <div id="coach-list"></div>
     <div class="card"><p class="note"><b style="color:#ddd">Aluno novo?</b> Envia o nome + o treino do Canva que a página é atualizada com um código novo. O link é sempre o mesmo.</p></div>
     <footer>RUBENS GUIMARÃES — CREF 046736-G/MG</footer>
@@ -1456,12 +1391,6 @@ function renderStudent(code, coach){
   }
   var exit = $("#btn-exit");
   exit.textContent = fromCoach ? "Voltar" : "Sair";
-  var avcOn = !!coach;
-  ["sec-avaliacao","avc-card","bn-avaliacao"].forEach(function(id){
-    var el = document.getElementById(id); if (el) el.classList.toggle("hidden", !avcOn);
-  });
-  var bn = document.querySelector(".bottomnav"); if (bn) bn.classList.toggle("coach", avcOn);
-  if (avcOn && typeof window.__avcOnStudent === "function") window.__avcOnStudent(code);
   show("view-student");
 }
 /* Regra anti-erro (2026-12-11): a miniatura de cada movimento vem do NOME do movimento.
@@ -1878,7 +1807,6 @@ function renderCoach(){
       '<div class="mt">Treino atual: ' + esc(s.month) + '</div>' +
       '<div class="row"><button type="button" data-act="view" data-code="' + code + '">Ver treino</button>' +
       '<button type="button" class="ghost" data-act="pdf" data-code="' + code + '">Exportar PDF</button></div>' +
-      '<button type="button" class="ghost" data-act="aval" data-code="' + code + '">Avaliação — Pollock + postural</button>' +
       '<button type="button" class="wpp" data-act="wpp" data-code="' + code + '">Enviar no WhatsApp</button></div>';
   }).join("");
   show("view-coach");
@@ -1897,9 +1825,6 @@ $("#coach-list").addEventListener("click", function(e){
   if (b.getAttribute("data-act") === "pdf"){ exportPdf(b.getAttribute("data-code")); return; }
   if (b.getAttribute("data-act") === "wpp"){ sendWhats(b.getAttribute("data-code")); return; }
   renderStudent(b.getAttribute("data-code"), true);
-  if (b.getAttribute("data-act") === "aval"){
-    setTimeout(function(){ var el = document.getElementById("sec-avaliacao"); if (el) el.scrollIntoView({behavior:"smooth"}); }, 60);
-  }
 });
 $("#btn-export").addEventListener("click", function(){ if (currentCode) exportPdf(currentCode); });
 $("#btn-welcome-ok").addEventListener("click", function(){
@@ -1930,7 +1855,7 @@ $("#btn-exit2").addEventListener("click", logout);
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) setOn(en.target.id); });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    ["sec-treino","sec-evolucao","sec-historico","sec-movimento","sec-avaliacao"].forEach(function(id){
+    ["sec-treino","sec-evolucao","sec-historico","sec-movimento"].forEach(function(id){
       var el = document.getElementById(id); if (el) io.observe(el);
     });
   }
@@ -3642,374 +3567,6 @@ window.__shapeUpMovimento = {
   classifyPattern: classifyPattern, createCycleTracker: createCycleTracker,
   muscleRegions: muscleRegions, muscleLegendText: muscleLegendText, PATTERNS: PATTERNS
 };
-})();
-</script>
-<script>
-/* ---------- Aba Avaliacao (coach-only): Pollock 7 dobras + postural ----------
-   So aparece no acesso coach (renderStudent com coach=true). Nada sai do
-   aparelho: Pollock e calculo local, foto postural e analisada localmente
-   com MediaPipe Pose (modelo baixado sob demanda) e nao e salva nem
-   enviada. PDF gerado no aparelho; WhatsApp sem numero armazenado. */
-(function(){
-"use strict";
-function el(id){ return document.getElementById(id); }
-function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : null; }
-function fmt(n, d){ return n == null ? "—" : n.toFixed(d == null ? 1 : d).replace(".", ","); }
-
-/* ----- Pollock 7 dobras (Jackson & Pollock) + Siri ----- */
-function pollock7(sexo, idade, peso, dobras){
-  var keys = ["peitoral","axilar","triceps","subescapular","abdominal","suprailiaca","coxa"];
-  var soma = 0;
-  for (var i = 0; i < keys.length; i++){
-    var v = dobras ? dobras[keys[i]] : null;
-    if (v == null || !(v > 0)) return null;
-    soma += v;
-  }
-  if (!(idade > 0) || !(peso > 0)) return null;
-  var dc;
-  if (sexo === "F") dc = 1.097 - 0.00046971 * soma + 0.00000056 * soma * soma - 0.00012828 * idade;
-  else dc = 1.112 - 0.00043499 * soma + 0.00000055 * soma * soma - 0.00028826 * idade;
-  var gordura = 495 / dc - 450;
-  var massaGorda = peso * gordura / 100;
-  return { soma: soma, dc: dc, gordura: gordura, massaGorda: massaGorda, massaMagra: peso - massaGorda,
-           classificacao: classifica(sexo, idade, gordura) };
-}
-function classifica(sexo, idade, g){
-  var faixa = idade < 30 ? 0 : (idade < 40 ? 1 : (idade < 50 ? 2 : 3));
-  var limites = sexo === "F"
-    ? [[20,24,29,34],[22,26,31,36],[24,28,33,38],[26,30,35,40]]
-    : [[13,17,22,27],[15,19,24,29],[17,21,26,31],[19,23,28,33]];
-  var rotulos = ["excelente", "bom", "média", "acima da média", "alto"];
-  var lim = limites[faixa];
-  for (var i = 0; i < lim.length; i++) if (g <= lim[i]) return rotulos[i];
-  return rotulos[4];
-}
-
-var state = { pollock: null, postural: {} };
-function readDobras(){
-  var d = {};
-  Array.prototype.forEach.call(document.querySelectorAll(".avc-dobra"), function(inp){
-    d[inp.getAttribute("data-k")] = num(inp.value);
-  });
-  return d;
-}
-function compute(){
-  var r = pollock7(el("avc-sexo").value, num(el("avc-idade").value), num(el("avc-peso").value), readDobras());
-  state.pollock = r;
-  var box = el("avc-res");
-  if (!r){
-    box.innerHTML = "<p>Preencha sexo, idade, peso e as 7 dobras — o resultado sai na hora, sem anotar em papel.</p>";
-    return null;
-  }
-  box.innerHTML =
-    '<div class="big">' + fmt(r.gordura) + '<span>%</span> de gordura</div>' +
-    "<p>Soma das dobras: <strong>" + fmt(r.soma, 0) + " mm</strong> · Densidade corporal: <strong>" + fmt(r.dc, 5) + "</strong></p>" +
-    "<p>Massa gorda: <strong>" + fmt(r.massaGorda) + " kg</strong> · Massa magra: <strong>" + fmt(r.massaMagra) + " kg</strong></p>" +
-    "<p>Classificação de referência (sexo/idade): <strong>" + r.classificacao + "</strong></p>";
-  return r;
-}
-["avc-sexo","avc-idade","avc-peso"].forEach(function(id){
-  el(id).addEventListener("input", compute); el(id).addEventListener("change", compute);
-});
-Array.prototype.forEach.call(document.querySelectorAll(".avc-dobra"), function(inp){
-  inp.addEventListener("input", compute);
-});
-
-function storageKey(){
-  if (typeof currentCode !== "undefined" && currentCode) return "su_avaliacao_" + currentCode;
-  var nome = (el("avc-nome").value || "sem-nome").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return "su_avaliacao_nome_" + nome;
-}
-function loadSaved(){
-  try { return JSON.parse(localStorage.getItem(storageKey()) || "[]"); } catch(e){ return []; }
-}
-function renderSaved(){
-  var list = loadSaved();
-  if (!list.length){ el("avc-saved").textContent = "Nenhuma avaliação salva neste aparelho para este aluno ainda."; return; }
-  el("avc-saved").innerHTML = "<strong>Salvas neste aparelho:</strong><br>" + list.slice(-6).reverse().map(function(r){
-    return r.data + " — " + fmt(r.gordura) + "% gordura · " + fmt(r.peso) + " kg · magra " + fmt(r.massaMagra) + " kg";
-  }).join("<br>");
-}
-el("avc-salvar").addEventListener("click", function(){
-  if (typeof fromCoach !== "undefined" && !fromCoach) return;
-  var r = compute();
-  if (!r){ el("avc-feedback").textContent = "Preencha as 7 dobras, idade e peso antes de salvar."; return; }
-  var now = new Date();
-  var pad = function(n){ return (n < 10 ? "0" : "") + n; };
-  var rec = {
-    data: pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear(),
-    nome: el("avc-nome").value, sexo: el("avc-sexo").value,
-    idade: num(el("avc-idade").value), peso: num(el("avc-peso").value),
-    dobras: readDobras(), soma: r.soma, gordura: r.gordura,
-    massaGorda: r.massaGorda, massaMagra: r.massaMagra, classificacao: r.classificacao,
-    postural: state.postural
-  };
-  var list = loadSaved(); list.push(rec);
-  try { localStorage.setItem(storageKey(), JSON.stringify(list)); } catch(e){}
-  renderSaved();
-  el("avc-feedback").textContent = "Avaliação salva neste aparelho (" + rec.data + "). Foto não foi salva — só os números.";
-});
-
-window.__avcOnStudent = function(code){
-  try {
-    if (typeof STUDENTS !== "undefined" && STUDENTS[code]) el("avc-nome").value = STUDENTS[code].name;
-  } catch(e){}
-  renderSaved();
-};
-
-/* ----- Analise postural por foto (MediaPipe Pose, no aparelho) ----- */
-var MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/";
-var pose = null, posePromise = null, poseCb = null;
-function loadPose(){
-  if (posePromise) return posePromise;
-  posePromise = new Promise(function(resolve, reject){
-    function init(){
-      try {
-        pose = new window.Pose({ locateFile: function(f){ return MP_BASE + f; } });
-        pose.setOptions({ modelComplexity: 1, smoothLandmarks: false, enableSegmentation: false,
-                          minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
-        pose.onResults(function(res){ if (poseCb) poseCb(res); });
-        resolve(pose);
-      } catch(e){ reject(e); }
-    }
-    if (typeof window.Pose === "function") { init(); return; }
-    var sc = document.createElement("script");
-    sc.src = MP_BASE + "pose.js";
-    sc.onload = init;
-    sc.onerror = function(){ posePromise = null; reject(new Error("pose")); };
-    document.head.appendChild(sc);
-  });
-  return posePromise;
-}
-function vis(lm, i){ return lm[i] && (lm[i].visibility == null || lm[i].visibility >= 0.5); }
-function tiltDeg(a, b, w, h){
-  var dx = (b.x - a.x) * w, dy = (b.y - a.y) * h;
-  if (!dx) return null;
-  return Math.atan2(dy, dx) * 180 / Math.PI;
-}
-function angleAt(a, b, c, w, h){
-  var v1x = (a.x - b.x) * w, v1y = (a.y - b.y) * h;
-  var v2x = (c.x - b.x) * w, v2y = (c.y - b.y) * h;
-  var m1 = Math.hypot(v1x, v1y), m2 = Math.hypot(v2x, v2y);
-  if (!m1 || !m2) return null;
-  var cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (m1 * m2)));
-  return Math.acos(cos) * 180 / Math.PI;
-}
-var VIEW_LABEL = { frente: "Frente", costas: "Costas", lateral_direita: "Lateral direita", lateral_esquerda: "Lateral esquerda" };
-function measure(view, lm, w, h){
-  var lines = [], data = {};
-  if (view === "frente" || view === "costas"){
-    var need = [11, 12, 23, 24, 25, 26, 27, 28];
-    for (var i = 0; i < need.length; i++) if (!vis(lm, need[i])) return null;
-    var omb = tiltDeg(lm[11], lm[12], w, h);
-    var pel = tiltDeg(lm[23], lm[24], w, h);
-    data.ombros = Math.abs(omb); data.pelve = Math.abs(pel);
-    var ladoOmbro = lm[11].y > lm[12].y ? "esquerdo da foto" : "direito da foto";
-    var ladoPelve = lm[23].y > lm[24].y ? "esquerdo da foto" : "direito da foto";
-    lines.push("Ombros: Δ " + fmt(Math.abs(omb)) + "°" + (Math.abs(omb) >= 1 ? " (lado " + ladoOmbro + " mais baixo)" : " (nivelados na foto)"));
-    lines.push("Pelve: Δ " + fmt(Math.abs(pel)) + "°" + (Math.abs(pel) >= 1 ? " (lado " + ladoPelve + " mais baixo)" : " (nivelada na foto)"));
-    [["esquerdo da foto", 23, 25, 27], ["direito da foto", 24, 26, 28]].forEach(function(cfg){
-      var hip = lm[cfg[1]], knee = lm[cfg[2]], ank = lm[cfg[3]];
-      var ang = angleAt(hip, knee, ank, w, h);
-      var t = (knee.y - hip.y) / ((ank.y - hip.y) || 1);
-      var lineX = hip.x + (ank.x - hip.x) * t;
-      var midX = (lm[23].x + lm[24].x) / 2;
-      var inward = (knee.x - lineX) * (midX - hip.x >= 0 ? 1 : -1);
-      var cls = inward > 0.012 ? "valgo (joelho pra dentro)" : (inward < -0.012 ? "varo (joelho pra fora)" : "neutro");
-      data["joelho_" + cfg[0]] = { angulo: ang, leitura: cls };
-      lines.push("Joelho " + cfg[0] + ": " + cls + " · ângulo quadril-joelho-tornozelo " + fmt(ang, 0) + "°");
-    });
-    if (Math.abs(omb) >= 2 || Math.abs(pel) >= 2)
-      lines.push("Padrão sugerido: assimetria de ombros/pelve pra conferir no parecer (foto 2D não fecha causa).");
-  } else {
-    var ear = vis(lm, 7) ? 7 : (vis(lm, 8) ? 8 : null);
-    var sh = ear === 7 ? 11 : 12, hipI = ear === 7 ? 23 : 24;
-    if (ear == null || !vis(lm, sh) || !vis(lm, hipI)) return null;
-    var tronco = Math.atan2(Math.abs((lm[sh].x - lm[hipI].x) * w), Math.abs((lm[hipI].y - lm[sh].y) * h)) * 180 / Math.PI;
-    var trunkLen = Math.hypot((lm[sh].x - lm[hipI].x) * w, (lm[sh].y - lm[hipI].y) * h) || 1;
-    var cabeca = Math.abs((lm[ear].x - lm[sh].x) * w) / trunkLen * 100;
-    data.tronco = tronco; data.cabecaProjetadaPct = cabeca;
-    lines.push("Tronco: inclinação de " + fmt(tronco) + "° em relação à vertical");
-    lines.push("Cabeça: deslocamento horizontal da orelha em relação ao ombro de " + fmt(cabeca, 0) + "% do comprimento do tronco" +
-      (cabeca >= 12 ? " — sinal de cabeça projetada pra conferir no parecer" : " — dentro do esperado na foto"));
-    if (tronco >= 5) lines.push("Padrão sugerido: tronco inclinado na foto — conferir se é postura ou posição da câmera.");
-  }
-  return { lines: lines, data: data };
-}
-function drawPose(canvas, img, lm){
-  var maxW = 900, scale = Math.min(1, maxW / img.naturalWidth);
-  canvas.width = Math.round(img.naturalWidth * scale);
-  canvas.height = Math.round(img.naturalHeight * scale);
-  var ctx = canvas.getContext("2d");
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  var conn = [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28],[7,11],[8,12]];
-  ctx.strokeStyle = "#e30613"; ctx.lineWidth = Math.max(2, canvas.width / 220);
-  conn.forEach(function(c){
-    if (!lm[c[0]] || !lm[c[1]]) return;
-    ctx.beginPath();
-    ctx.moveTo(lm[c[0]].x * canvas.width, lm[c[0]].y * canvas.height);
-    ctx.lineTo(lm[c[1]].x * canvas.width, lm[c[1]].y * canvas.height);
-    ctx.stroke();
-  });
-  ctx.fillStyle = "#fff";
-  [7,8,11,12,23,24,25,26,27,28].forEach(function(i){
-    if (!lm[i]) return;
-    ctx.beginPath();
-    ctx.arc(lm[i].x * canvas.width, lm[i].y * canvas.height, Math.max(3, canvas.width / 160), 0, Math.PI * 2);
-    ctx.fill();
-  });
-  canvas.style.display = "block";
-  return { w: canvas.width, h: canvas.height };
-}
-function renderPostural(){
-  var views = Object.keys(state.postural);
-  if (!views.length){ el("avc-postural").innerHTML = ""; return; }
-  var html = "<h3>Leitura postural (sinalização, não diagnóstico)</h3>";
-  views.forEach(function(v){
-    html += "<p style='margin-top:10px'><strong>" + VIEW_LABEL[v] + "</strong></p><ul>" +
-      state.postural[v].lines.map(function(l){ return "<li>" + l + "</li>"; }).join("") + "</ul>";
-  });
-  html += "<p style='margin-top:10px;color:var(--mut);font-size:13px'>Foto 2D de um ângulo só: rotação de tronco e escoliose não são fechadas aqui. O app mede. Eu dou o parecer.</p>";
-  el("avc-postural").innerHTML = html;
-}
-Array.prototype.forEach.call(document.querySelectorAll(".avc-foto"), function(inp){
-  inp.addEventListener("change", function(){
-    if (typeof fromCoach !== "undefined" && !fromCoach) return;
-    var view = inp.getAttribute("data-view");
-    var file = inp.files && inp.files[0];
-    if (!file) return;
-    var fb = el("avc-fb-" + view);
-    fb.textContent = "Analisando no aparelho… (primeira vez baixa o modelo de pose)";
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      loadPose().then(function(p){
-        return new Promise(function(resolve){
-          var done = false;
-          poseCb = function(res){ if (!done){ done = true; resolve(res); } };
-          p.send({ image: img }).catch(function(){ if (!done){ done = true; resolve(null); } });
-          setTimeout(function(){ if (!done){ done = true; resolve(null); } }, 20000);
-        });
-      }).then(function(res){
-        URL.revokeObjectURL(url);
-        var lm = res && res.poseLandmarks;
-        if (!lm){
-          fb.textContent = "Foto não legível — corpo inteiro no quadro, boa luz e tente de novo. Sem medida inventada.";
-          delete state.postural[view]; renderPostural(); return;
-        }
-        var dims = drawPose(el("avc-cv-" + view), img, lm);
-        var m = measure(view, lm, dims.w, dims.h);
-        if (!m){
-          fb.textContent = "Foto não legível para esta vista — pontos do corpo não detectados com confiança. Tente outra foto.";
-          delete state.postural[view]; renderPostural(); return;
-        }
-        state.postural[view] = m;
-        fb.textContent = "Medido. Confira as linhas sobre a foto.";
-        renderPostural();
-      }).catch(function(){
-        URL.revokeObjectURL(url);
-        fb.textContent = "Não consegui carregar o modelo de pose. Confira a internet e tente de novo.";
-      });
-    };
-    img.onerror = function(){ URL.revokeObjectURL(url); fb.textContent = "Não consegui abrir esta foto."; };
-    img.src = url;
-  });
-});
-
-/* ----- PDF relatorio (padrao Shape Up) + WhatsApp sem numero ----- */
-function buildPdf(cb){
-  if (typeof loadJsPdf !== "function"){ el("avc-feedback").textContent = "Gerador de PDF indisponível nesta página."; return; }
-  loadJsPdf(function(){
-    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
-    try {
-      doc.addFileToVFS("Montserrat-Regular.ttf", PDF_FONTS.regular);
-      doc.addFont("Montserrat-Regular.ttf", "montserrat", "normal");
-      doc.addFileToVFS("Montserrat-Bold.ttf", PDF_FONTS.bold);
-      doc.addFont("Montserrat-Bold.ttf", "montserrat", "bold");
-      doc.addFileToVFS("Montserrat-ExtraBold.ttf", PDF_FONTS.extrabold);
-      doc.addFont("Montserrat-ExtraBold.ttf", "montserrat", "extrabold");
-    } catch(e){}
-    var W = 210, H = 297, M = 12, CW = W - 2 * M, y = 0;
-    var SALMON = [245, 138, 125], INK = [20, 20, 20];
-    function setF(size, bold){ try { doc.setFont("montserrat", bold === "x" ? "extrabold" : (bold ? "bold" : "normal")); } catch(e){} doc.setFontSize(size); doc.setTextColor(INK[0], INK[1], INK[2]); }
-    function footer(){
-      doc.setFillColor(SALMON[0], SALMON[1], SALMON[2]); doc.rect(0, H - 11, W, 11, "F");
-      setF(8.5, false);
-      doc.text("E-mail: rubensgt@gmail.com  ||  Instagram: @shapeup.oficial  ||  Telefone: 31 984043979  ||  CREF: 046736-G/MG", W / 2, H - 4.2, { align: "center" });
-    }
-    function need(h){ if (y + h > H - 16){ doc.addPage(); footer(); y = 18; } }
-    function bar(){ need(10); doc.setFillColor(SALMON[0], SALMON[1], SALMON[2]); doc.rect(M, y, CW, 3.6, "F"); y += 9; }
-    function line(text, size, bold){
-      setF(size || 11, bold);
-      doc.splitTextToSize(text, CW).forEach(function(ln){ need(7); setF(size || 11, bold); doc.text(ln, M, y); y += 6; });
-    }
-    footer();
-    try { doc.addImage(PDF_LOGO, "JPEG", M, 9, 24, 24); } catch(e){}
-    var now = new Date();
-    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
-    var data = pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear();
-    setF(16, "x"); doc.text((el("avc-nome").value || "ALUNO").toUpperCase(), M + 30, 20);
-    setF(11, true); doc.text("AVALIAÇÃO SHAPE UP — " + data, M + 30, 27);
-    y = 42;
-    var r = compute();
-    bar(); line("COMPOSIÇÃO CORPORAL — POLLOCK 7 DOBRAS", 12, true);
-    if (r){
-      var d = readDobras();
-      line("Sexo: " + (el("avc-sexo").value === "F" ? "Feminino" : "Masculino") + " · Idade: " + fmt(num(el("avc-idade").value), 0) + " anos · Peso: " + fmt(num(el("avc-peso").value)) + " kg");
-      line("Dobras (mm): peitoral " + fmt(d.peitoral, 0) + " · axilar média " + fmt(d.axilar, 0) + " · tríceps " + fmt(d.triceps, 0) +
-           " · subescapular " + fmt(d.subescapular, 0) + " · abdominal " + fmt(d.abdominal, 0) +
-           " · supra-ilíaca " + fmt(d.suprailiaca, 0) + " · coxa " + fmt(d.coxa, 0) + " · soma " + fmt(r.soma, 0) + " mm");
-      line("Gordura corporal: " + fmt(r.gordura) + "% (" + r.classificacao + " para sexo/idade)", 12, true);
-      line("Massa gorda: " + fmt(r.massaGorda) + " kg · Massa magra: " + fmt(r.massaMagra) + " kg · Densidade corporal: " + fmt(r.dc, 5));
-    } else {
-      line("Pollock não preenchido nesta avaliação.");
-    }
-    var views = Object.keys(state.postural);
-    if (views.length){
-      y += 4; bar(); line("ANÁLISE POSTURAL POR FOTO (SINALIZAÇÃO 2D)", 12, true);
-      views.forEach(function(v){
-        line(VIEW_LABEL[v] + ":", 11, true);
-        state.postural[v].lines.forEach(function(l){ line("• " + l); });
-      });
-      line("Foto 2D de um ângulo só sinaliza assimetria; não fecha diagnóstico de rotação nem escoliose.");
-    }
-    y += 4; bar(); line("LEITURA DO RUBENS — O app mede. Eu dou o parecer.", 12, true);
-    line("Parecer e próximos passos definidos pelo Rubens a partir destas medidas.");
-    cb(doc);
-  });
-}
-function pdfName(){
-  var nome = (el("avc-nome").value || "aluno").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
-  return "avaliacao-" + nome + ".pdf";
-}
-el("avc-pdf").addEventListener("click", function(){
-  if (typeof fromCoach !== "undefined" && !fromCoach) return;
-  buildPdf(function(doc){ doc.save(pdfName()); el("avc-feedback").textContent = "PDF gerado no aparelho."; });
-});
-el("avc-wpp").addEventListener("click", function(){
-  if (typeof fromCoach !== "undefined" && !fromCoach) return;
-  buildPdf(function(doc){
-    var file = null;
-    try { file = new File([doc.output("blob")], pdfName(), { type: "application/pdf" }); } catch(e){}
-    var msg = "Sua avaliação Shape Up tá pronta. Te mando o PDF aqui com composição corporal e leitura postural — o app mede, eu dou o parecer. Qualquer dúvida me chama.";
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })){
-      navigator.share({ files: [file], title: "Avaliação Shape Up", text: msg })
-        .then(function(){ el("avc-feedback").textContent = "Compartilhamento aberto — escolha o WhatsApp e a conversa do aluno."; })
-        .catch(function(err){
-          if (err && err.name === "AbortError") el("avc-feedback").textContent = "Envio cancelado — nada foi enviado.";
-        });
-      return;
-    }
-    doc.save(pdfName());
-    var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
-    var opened = window.open(url, "_blank");
-    el("avc-feedback").innerHTML = "PDF baixado. " + (opened
-      ? "Abrindo o WhatsApp: escolha a conversa do aluno e anexe o PDF."
-      : "Abra o WhatsApp, escolha a conversa do aluno e anexe o PDF baixado.");
-  });
-});
-
-window.__shapeUpAvaliacao = { pollock7: pollock7, classifica: classifica, measure: measure };
 })();
 </script>
 </body>
