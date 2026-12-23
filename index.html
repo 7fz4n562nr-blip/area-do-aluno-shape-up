@@ -1109,6 +1109,29 @@ var STUDENTS = {
     { m: "Agosto 2026", d: "A-B-C — Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Abdômen; Pernas", o: "Treino completo levantado no arquivo do aluno (mesma divisão do mês atual)." },
     { m: "Nov-Dez 2026", d: "A-B-C — Costas + Bíceps + Trapézio + Lombar; Peito + Ombros + Abdômen; Pernas", o: "Treino atual." }
   ]
+},
+"428521": {
+  name: "João Londe", month: "Dezembro 2026",
+  plan: "Treino demonstrativo — parceria Shape Up. Posterior + panturrilha, nível avançado, com mobilidade de quadril e joelho antes.",
+  cardio: "Sem meta de aeróbico neste demonstrativo: o foco é posterior, panturrilha e mobilidade.",
+  note: "Descanso de 90s a 2min entre séries. Mobilidade antes do treino principal, soltando quadril e joelho sem forçar amplitude.",
+  legend: "",
+  days: [
+    { t: "Mobilidade — quadril e joelho", ex: [
+      { n: "Frog stretch (sapo)", m: "Mobilidade", d: "2x40'' — quadril", img: "fig-frog-stretch.svg" },
+      { n: "Couch stretch (flexor de quadril)", m: "Mobilidade", d: "2x40'' cada lado — quadril/joelho", img: "fig-couch-stretch.svg" },
+      { n: "Cossack squat", m: "Mobilidade", d: "2x6 cada lado — tornozelo/joelho", img: "fig-cossack-squat.svg" }
+    ] },
+    { t: "Posterior + Panturrilha", ex: [
+      { n: "Stiff com barra", m: "Posterior", d: "4x6 a 8 • RPE 8 — quadril pra trás, barra colada, pausa embaixo", img: "fig-stiff.svg" },
+      { n: "Elevação pélvica", m: "Glúteo", d: "4x8 a 10 • pausa 2s no topo — glúteo contrai, costelas baixas, sem hiperestender", img: "fig-elevacao-pelvica.svg" },
+      { n: "Mesa flexora", m: "Posterior", d: "3x10 a 12 • última até a falha — quadril colado no banco, desce controlando 3s", img: "fig-mesa-flexora.svg" },
+      { n: "Panturrilha em pé", m: "Panturrilha", d: "4x12 a 15 • pausa no alongamento — amplitude total, sem quicar; alternar com sentado", img: "fig-panturrilha-em-pe.svg" }
+    ] }
+  ],
+  evo: [],
+  evoFoot: "",
+  history: []
 }
 };
 
@@ -1776,7 +1799,7 @@ function sendWhats(code){
 
 /* ---------- coach view ---------- */
 function renderCoach(){
-  var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","700190","356425","512847"];
+  var order = ["420421","230406","780409","963082","360088","284053","613864","336373","297237","770363","700190","356425","512847","428521"];
   $("#coach-list").innerHTML = order.map(function(code){
     var s = STUDENTS[code];
     return '<div class="stu"><div class="nm2">' + esc(s.name) + '</div>' +
