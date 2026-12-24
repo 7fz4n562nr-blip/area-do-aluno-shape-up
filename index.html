@@ -314,7 +314,7 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <div class="mv-howto">
         <h3>Como filmar</h3>
         <ul>
-          <li><span class="n">1</span><span><strong>De lateral</strong> — câmera de perfil, não de frente nem diagonal.</span></li>
+          <li><span class="n">1</span><span><strong>De lateral é o ideal</strong> — mas de frente também funciona: a análise identifica a posição da câmera e o exercício. Evite só girar a câmera no meio.</span></li>
           <li><span class="n">2</span><span><strong>Corpo inteiro no quadro</strong>, com uma margem em volta.</span></li>
           <li><span class="n">3</span><span><strong>Celular parado</strong>, apoiado mais ou menos na altura do quadril.</span></li>
           <li><span class="n">4</span><span><strong>3 a 5 repetições</strong> em ritmo normal, com boa luz.</span></li>
@@ -323,7 +323,7 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <label class="upload" id="mv-upload-label">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#ff3524" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="#ff3524"/></svg>
         <span class="big">Escolher vídeo da galeria</span>
-        <span class="small">Qualquer exercício, filmado de lateral — o padrão é reconhecido automaticamente</span>
+        <span class="small">Qualquer exercício, de lado ou de frente — posição e padrão são reconhecidos automaticamente</span>
         <input type="file" id="mv-file" accept="video/*" aria-label="Escolher vídeo da galeria">
       </label>
       <div class="file-name" id="mv-file-name"></div>
@@ -365,7 +365,7 @@ button:active,.tab:active,.thumb:active,.mv .chip:active,.mv .btn:active,.more:a
       <button type="button" class="mv-pdf" id="mv-btn-pdf" disabled>Baixar PDF da análise</button>
       <button type="button" class="mv-wpp" id="mv-btn-wpp" disabled>Enviar pro Rubens no WhatsApp</button>
       <div class="mv-share-feedback" id="mv-share-feedback" aria-live="polite"></div>
-      <p class="honesty">Medição 2D a partir de um único ângulo de câmera — os números dependem da filmagem. Vista lateral não avalia valgo nem simetria. O veredito técnico é do Rubens, não da página.</p>
+      <p class="honesty">Medição a partir de um único ângulo de câmera — os números dependem da filmagem e cada vista mede o que ela enxerga: lateral lê profundidade e tronco; frente lê valgo e simetria. O veredito técnico é do Rubens, não da página.</p>
     </div>
     <footer>RUBENS GUIMARÃES — CREF 046736-G/MG<br>rubensgt@gmail.com &bull; 31 98404-3979</footer>
     <nav class="bottomnav" aria-label="Seções da área do aluno">
@@ -1915,6 +1915,53 @@ function median(values) {
   return s.length ? percentile(s, 0.5) : null;
 }
 
+
+// Orientacao da camera por frame: largura ombros/quadril normalizada pelo
+// tronco (corrigida por aspecto) + visibilidade do rosto + z dos ombros.
+// frente/costas = largura grande; lateral = largura pequena; meio = diagonal.
+function orientationFromLandmarks(lm, aspect) {
+  if (!lm || lm.length < 25) return null;
+  aspect = aspect > 0 ? aspect : 1;
+  function d(a, b) { return Math.hypot((b.x - a.x) * aspect, b.y - a.y); }
+  var shMid = { x: (lm[11].x + lm[12].x) / 2, y: (lm[11].y + lm[12].y) / 2 };
+  var hipMid = { x: (lm[23].x + lm[24].x) / 2, y: (lm[23].y + lm[24].y) / 2 };
+  var torso = d(shMid, hipMid);
+  if (!(torso > 0.02)) return null;
+  var ratio = Math.max(d(lm[11], lm[12]), d(lm[23], lm[24]) * 1.25) / torso;
+  var faceVis = 0;
+  [0, 2, 5, 7, 8].forEach(function (i) { faceVis += (lm[i] && lm[i].visibility) || 0; });
+  faceVis /= 5;
+  var view;
+  if (ratio >= 0.52) view = faceVis >= 0.35 ? "frente" : "costas";
+  else if (ratio <= 0.30) view = "lateral";
+  else view = "diagonal";
+  return { view: view, ratio: ratio, faceVis: faceVis };
+}
+function summarizeOrientation(samples) {
+  var counts = { frente: 0, costas: 0, lateral: 0, diagonal: 0 }, total = 0;
+  (samples || []).forEach(function (x) {
+    if (x && counts.hasOwnProperty(x.view)) { counts[x.view]++; total++; }
+  });
+  if (!total) return null;
+  var views = Object.keys(counts).filter(function (k) { return counts[k] > 0; })
+    .sort(function (a, b) { return counts[b] - counts[a]; });
+  var predominant = views[0];
+  var shares = {};
+  views.forEach(function (k) { shares[k] = counts[k] / total; });
+  var rotating = views.length >= 2 && shares[views[1]] >= 0.20;
+  return { counts: counts, total: total, predominant: predominant,
+    predominantShare: shares[predominant], shares: shares, rotating: rotating };
+}
+var VIEW_LABELS = { frente: "de frente", costas: "de costas", lateral: "de lado (lateral)", diagonal: "diagonal" };
+function angleDeg3(a, b, c) {
+  if (!a || !b || !c) return null;
+  var v1 = [a.x-b.x, a.y-b.y, (a.z||0)-(b.z||0)], v2 = [c.x-b.x, c.y-b.y, (c.z||0)-(b.z||0)];
+  var m1 = Math.hypot(v1[0],v1[1],v1[2]), m2 = Math.hypot(v2[0],v2[1],v2[2]);
+  if (!m1 || !m2) return null;
+  var cos = (v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2])/(m1*m2);
+  return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+}
+
 // samples: [{t, knee, hip, trunk, elbow, wristRel}]
 // wristRel: (shoulder.y - wrist.y) / torsoLength; >0 = wrist above shoulder.
 function classifyPattern(samples) {
@@ -2600,7 +2647,13 @@ function maybeClassify(isFinal) {
   var span = samples[samples.length - 1].t - samples[0].t;
   var anyRep = trackers.knee.reps.length + trackers.hip.reps.length + trackers.elbow.reps.length + trackers.salto.reps.length + trackers.ombro.reps.length + trackers.tornozelo.reps.length + trackers.tronco.reps.length > 0;
   if (!isFinal && (span < 4 || (!anyRep && span < 8))) return;
-  var result = classifyPattern(samples);
+  var ori = summarizeOrientation(samples);
+  var classSamples = samples;
+  if (ori && ori.rotating) {
+    var seg = samples.filter(function (x) { return x.view === ori.predominant; });
+    if (seg.length >= 20) classSamples = seg;
+  }
+  var result = classifyPattern(classSamples);
   if (result.pattern) {
     var trackerKey = PATTERNS[result.pattern].tracker;
     // Wait for at least one full rep of that pattern, unless time is up.
@@ -2791,12 +2844,43 @@ function onResults(results) {
   var idx = SIDES[currentSide];
   var shoulder = lm[idx.shoulder], hip = lm[idx.hip], knee = lm[idx.knee], ankle = lm[idx.ankle];
   var elbow = lm[idx.elbow], wrist = lm[idx.wrist], heel = lm[idx.heel], toe = lm[idx.toe];
-  var kneeA = smooth("knee", angleDeg(hip, knee, ankle));
-  var hipA = smooth("hip", angleDeg(shoulder, hip, knee));
-  var trunkA = smooth("trunk", trunkDeg(hip, shoulder));
-  var elbowA = smooth("elbow", angleDeg(shoulder, elbow, wrist));
-  var ombroA = smooth("ombro", angleDeg(hip, shoulder, elbow));
-  var tornozeloA = smooth("tornozelo", angleDeg(knee, ankle, toe));
+  var wl = results.poseWorldLandmarks;
+  function ang3(a, b, c, fb) {
+    if (wl && wl.length > 32) { var v = angleDeg3(wl[a], wl[b], wl[c]); if (v !== null) return v; }
+    return fb;
+  }
+  var orient = orientationFromLandmarks(lm, canvas.height ? canvas.width / canvas.height : 1);
+  var view = orient ? orient.view : null;
+  var kneeA = smooth("knee", ang3(idx.hip, idx.knee, idx.ankle, angleDeg(hip, knee, ankle)));
+  var hipA = smooth("hip", ang3(idx.shoulder, idx.hip, idx.knee, angleDeg(shoulder, hip, knee)));
+  // Tronco sagital so faz sentido de lado/diagonal; de frente/costas o 2D
+  // mediria inclinacao lateral. Com world landmarks, inclinacao 3D do tronco.
+  var trunkRaw = trunkDeg(hip, shoulder);
+  if (wl && wl.length > 32) {
+    var sm = { x:(wl[11].x+wl[12].x)/2, y:(wl[11].y+wl[12].y)/2, z:(wl[11].z+wl[12].z)/2 };
+    var hm = { x:(wl[23].x+wl[24].x)/2, y:(wl[23].y+wl[24].y)/2, z:(wl[23].z+wl[24].z)/2 };
+    var tv = angleDeg3({x:hm.x, y:hm.y-1, z:hm.z}, hm, sm);
+    if (tv !== null) trunkRaw = tv;
+  }
+  var trunkA = smooth("trunk", trunkRaw);
+  var elbowA = smooth("elbow", ang3(idx.shoulder, idx.elbow, idx.wrist, angleDeg(shoulder, elbow, wrist)));
+  var ombroA = smooth("ombro", ang3(idx.hip, idx.shoulder, idx.elbow, angleDeg(hip, shoulder, elbow)));
+  var tornozeloA = smooth("tornozelo", ang3(idx.knee, idx.ankle, idx.toe, angleDeg(knee, ankle, toe)));
+  // Medidas de frente: valgo (joelho pra dentro da linha quadril-tornozelo,
+  // fracao da largura do quadril) e inclinacao ombros/quadril (simetria).
+  var valgo = null, shoulderTilt = null, hipTilt = null;
+  if (view === "frente" || view === "costas") {
+    var hipW = Math.abs(lm[24].x - lm[23].x);
+    if (hipW > 0.02) {
+      function valg(h, k, a, sgn) {
+        var lineX = h.x + (a.x - h.x) * ((k.y - h.y) / ((a.y - h.y) || 1));
+        return sgn * (k.x - lineX) / hipW;
+      }
+      valgo = Math.max(valg(lm[23], lm[25], lm[27], 1), valg(lm[24], lm[26], lm[28], -1));
+    }
+    shoulderTilt = Math.atan2(lm[12].y - lm[11].y, Math.abs(lm[12].x - lm[11].x) || 1) * 180 / Math.PI;
+    hipTilt = Math.atan2(lm[24].y - lm[23].y, Math.abs(lm[24].x - lm[23].x) || 1) * 180 / Math.PI;
+  }
   if (kneeA === null || hipA === null || trunkA === null || elbowA === null) return;
   if (ombroA === null) ombroA = 0;
   if (tornozeloA === null) tornozeloA = 90;
@@ -2821,7 +2905,7 @@ function onResults(results) {
   elHip.textContent = String(Math.round(hipA));
   elTrunk.textContent = String(Math.round(trunkA));
   elElbow.textContent = String(Math.round(elbowA));
-  sideLine.innerHTML = "Lado analisado: <strong>" + currentSide + "</strong> (o mais visível na imagem)";
+  sideLine.innerHTML = "Posição da câmera: <strong>" + (view ? VIEW_LABELS[view] : "—") + "</strong> · lado analisado: <strong>" + currentSide + "</strong> (o mais visível)";
 
   if (!overall) overall = { minKnee: kneeA, minHip: hipA, maxTrunk: trunkA, minElbow: elbowA };
   overall.minKnee = Math.min(overall.minKnee, kneeA);
@@ -2834,7 +2918,8 @@ function onResults(results) {
       knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel,
       ombro: ombroA, tornozelo: tornozeloA,
       hipBelowKnee: hipKneeReliable ? hip.y - knee.y : null,
-      kneeAdvance: kneeAdvance
+      kneeAdvance: kneeAdvance, view: view, valgo: valgo,
+      shoulderTilt: shoulderTilt, hipTilt: hipTilt
     };
     var t = video.currentTime;
     var repsBefore = currentReps().length;
@@ -2859,7 +2944,8 @@ function onResults(results) {
         t: t, knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel,
         ombro: ombroA, tornozelo: tornozeloA,
         elbowRel: (facingSign && torsoLen > 0) ? facingSign * (elbow.x - shoulder.x) / torsoLen : null,
-        handRel: (facingSign && torsoLen > 0) ? facingSign * (wrist.x - shoulder.x) / torsoLen : null
+        handRel: (facingSign && torsoLen > 0) ? facingSign * (wrist.x - shoulder.x) / torsoLen : null,
+        view: view, valgo: valgo, shoulderTilt: shoulderTilt, hipTilt: hipTilt
       });
     }
     elReps.textContent = String(currentReps().length);
@@ -2951,7 +3037,7 @@ function resetAnalysis() {
   elKnee.textContent = "—"; elHip.textContent = "—"; elTrunk.textContent = "—"; elElbow.textContent = "—";
   elReps.textContent = "0";
   renderPatternCard();
-  sideLine.innerHTML = "Lado analisado: <strong>—</strong> (o mais visível na imagem)";
+  sideLine.innerHTML = "Posição da câmera: <strong>—</strong> · lado analisado: <strong>—</strong>";
   detectHint.classList.remove("show");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   shareFeedback.textContent = "";
@@ -2994,6 +3080,9 @@ function descriptiveLines() {
   function col(fn) { return reps.map(fn); }
   var descent = avg(col(function (r) { return r.descent; }));
   var ascent = avg(col(function (r) { return r.ascent; }));
+  var oLine = orientationLine();
+  if (oLine) lines.push(oLine);
+  frontLines().forEach(function (l) { lines.push(l); });
 
   if (pattern === "agachamento") {
     lines.push("Profundidade: joelho chegou a " + rangeText(col(function (r) { return r.minKnee; }), "°") +
@@ -3194,10 +3283,47 @@ function descriptiveLines() {
   return lines;
 }
 
+function orientationSummary() { return summarizeOrientation(samples); }
+function orientationLine() {
+  var o = orientationSummary();
+  if (!o) return null;
+  var pct = Math.round(o.predominantShare * 100);
+  if (o.rotating) return "A câmera mudou de posição durante o vídeo (girando): a leitura foi feita no trecho predominante, " +
+    VIEW_LABELS[o.predominant] + " (" + pct + "% do vídeo).";
+  return "Posição da câmera identificada: " + VIEW_LABELS[o.predominant] + " (" + pct + "% do vídeo).";
+}
+function frontLines() {
+  var o = orientationSummary();
+  if (!o || (o.predominant !== "frente" && o.predominant !== "costas")) return [];
+  var lines = [];
+  var valgos = samples.filter(function (x) { return typeof x.valgo === "number"; })
+    .map(function (x) { return x.valgo; });
+  if (valgos.length >= 10) {
+    var v95 = percentile(valgos.slice().sort(function(a,b){return a-b;}), 0.95);
+    lines.push(v95 > 0.18
+      ? "De frente dá pra ver o joelho entrando um pouco pra dentro no movimento — o Rubens avalia se é valgo a corrigir."
+      : "De frente, os joelhos acompanharam a linha dos pés, sem entrar pra dentro de forma marcante.");
+  }
+  var tilts = samples.filter(function (x) { return typeof x.shoulderTilt === "number"; })
+    .map(function (x) { return Math.abs(x.shoulderTilt); });
+  if (tilts.length >= 10) {
+    var tMed = median(tilts);
+    lines.push(tMed > 4
+      ? "Os ombros ficaram um pouco inclinados de um lado durante o exercício — vale o Rubens olhar a simetria."
+      : "Ombros nivelados durante o exercício, boa simetria de frente.");
+  }
+  return lines;
+}
 function caveatLines() {
-  var lines = [
-    "Vista lateral não avalia valgo de joelho nem simetria esquerda-direita — isso exige vista frontal."
-  ];
+  var o = orientationSummary();
+  var lines = [];
+  if (o && o.predominant === "lateral") {
+    lines.push("Vista lateral não avalia valgo de joelho nem simetria esquerda-direita — isso exige vista frontal.");
+  } else if (o && (o.predominant === "frente" || o.predominant === "costas")) {
+    lines.push("Vista de frente/costas lê valgo e simetria; profundidade e inclinação de tronco leem melhor de lateral.");
+  } else if (o) {
+    lines.push("Vista diagonal mistura os planos: os números são aproximados e a leitura fina é do Rubens no vídeo.");
+  }
   if (variation === "maquina") {
     lines.push("Máquina guiada restringe a trajetória e muda a demanda de tronco e equilíbrio em relação ao livre: mesma família de padrão, interpretação diferente.");
   }
@@ -3303,6 +3429,7 @@ function layLines() {
   } else {
     lines.push("Repetições contadas e movimento registrado pra leitura do Rubens.");
   }
+  frontLines().forEach(function (l) { lines.push(l); });
   lines.push("Ritmo médio: descida de " + fmtTime(descent) + " e subida de " + fmtTime(ascent) + " por repetição.");
   return lines;
 }
@@ -3315,6 +3442,8 @@ function renderSummary() {
     return;
   }
   var html = "";
+  var oLine2 = orientationLine();
+  if (oLine2) html += "<p class=\"exercise-line\">" + oLine2 + "</p>";
   html += "<p class=\"exercise-line\">Exercício: <strong>" + patternLabelText() + "</strong>" +
     (variation ? " <span class=\"note\">· variação: " + VARIATIONS[variation].toLowerCase() + "</span>" : "") + "</p>";
   html += "<p class=\"honesty\" style=\"margin:0 0 12px\">" + muscleLegendText() + "</p>";
@@ -3332,7 +3461,7 @@ function renderSummary() {
     }).join("");
     html += "<p class=\"honesty\">Os números detalhados (ângulos de cada repetição) vão no PDF da análise, pra leitura técnica do Rubens. Se quiser ver, é só baixar o PDF aqui embaixo.</p>";
   } else {
-    html += "<p class=\"empty\">Nenhuma repetição completa detectada ainda. Confira a filmagem de lateral, com o corpo inteiro no quadro e descida e subida completas.</p>";
+    html += "<p class=\"empty\">Nenhuma repetição completa detectada ainda. Confira a filmagem, de lado ou de frente, com o corpo inteiro no quadro e descida e subida completas.</p>";
   }
   summaryBody.innerHTML = html;
   if (reps.length && typeof mvSchedulePrebuild === "function") mvSchedulePrebuild();
@@ -3565,6 +3694,8 @@ if (mvUpload) mvUpload.addEventListener("click", initPose);
 window.__shapeUpMovimento = {
   angleDeg: angleDeg, trunkDeg: trunkDeg,
   classifyPattern: classifyPattern, createCycleTracker: createCycleTracker,
+  orientationFromLandmarks: orientationFromLandmarks,
+  summarizeOrientation: summarizeOrientation, angleDeg3: angleDeg3,
   muscleRegions: muscleRegions, muscleLegendText: muscleLegendText, PATTERNS: PATTERNS
 };
 })();
