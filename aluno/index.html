@@ -62,6 +62,92 @@
   .topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .topo button{width:auto;margin:0;padding:10px 16px;min-height:44px;font-size:14px}
   .carregando{text-align:center;color:var(--mut);padding:40px 0}
+  /* Analyzer (transplantado da página antiga) */
+.mv .mv-intro{font-size:14.5px;color:#ddd;line-height:1.55}
+.mv .mv-privacy{display:flex;gap:10px;align-items:flex-start;background:rgba(47,191,113,.08);border:1px solid rgba(47,191,113,.35);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.5}
+.mv .mv-privacy svg{flex:0 0 auto;margin-top:2px}
+.mv .mv-privacy strong{color:var(--green)}
+.mv .mv-howto{margin-top:14px}
+.mv .mv-howto h3,.mv .mv-subh{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 10px}
+.mv .mv-howto ul{list-style:none;display:grid;gap:8px}
+.mv .mv-howto li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);line-height:1.45}
+.mv .mv-howto li strong{color:var(--txt)}
+.mv .mv-howto .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mv .upload{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;border:1.5px dashed #4a4a52;border-radius:14px;padding:20px 14px;margin-top:16px;text-transform:none;letter-spacing:normal}
+.mv .upload:hover,.mv .upload:focus-within{border-color:#ff3524;background:rgba(227,6,19,.06)}
+.mv .upload .big{font-size:16.5px;font-weight:750;color:var(--txt)}
+.mv .upload .small{color:var(--mut);font-size:13px;line-height:1.45}
+.mv .upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.mv .file-name{margin-top:10px;font-size:13px;color:var(--mut);word-break:break-all}
+.mv .file-name:empty{display:none}
+.mv .status{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px;font-weight:600;line-height:1.45}
+.mv .status .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.mv .status[data-kind="loading"] .dot{background:#ffb020;animation:mv-pulse 1s ease-in-out infinite}
+.mv .status[data-kind="ready"] .dot{background:var(--green)}
+.mv .status[data-kind="analyzing"] .dot{background:#ff3524;animation:mv-pulse 1s ease-in-out infinite}
+.mv .status[data-kind="done"] .dot{background:var(--green)}
+.mv .status[data-kind="error"]{color:#ff8a80}
+.mv .status[data-kind="error"] .dot{background:#ff3524}
+@keyframes mv-pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.mv .status .dot{animation:none!important}}
+.mv button{width:auto;margin-top:0}
+.mv .btn{cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;letter-spacing:normal}
+.mv .btn.primary{background:var(--red);border-color:var(--red);color:#fff;flex-grow:2}
+.mv .btn:disabled{opacity:.45;cursor:not-allowed}
+.mv .retry{margin-top:10px;display:none}
+.mv .retry.show{display:inline-flex}
+.mv .stage-empty{border:1px solid var(--line);border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,rgba(227,6,19,.14),transparent 60%),var(--card2);padding:28px 18px;text-align:center;color:var(--mut);margin-top:16px;font-size:14px;line-height:1.5}
+.mv .stage-empty .big{color:var(--txt);font-weight:750;font-size:16px;margin-bottom:4px}
+.mv .stage{--ar:.5625;position:relative;width:min(100%,calc(66dvh*var(--ar)));aspect-ratio:var(--ar);margin:16px auto 0;background:#000;border-radius:14px;overflow:hidden;display:none}
+.mv .stage.show{display:block}
+.mv .stage video,.mv .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mv .stage video{object-fit:fill}
+.mv .stage canvas{pointer-events:none}
+.mv .detect-hint{display:none;margin-top:10px;font-size:13.5px;color:#ffb020;line-height:1.5}
+.mv .detect-hint.show{display:block}
+.mv .muscle-legend{display:none;margin:10px 2px 0;font-size:13px;color:var(--mut);line-height:1.5}
+.mv .muscle-legend.show{display:block}
+.mv .muscle-legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:rgba(227,6,19,.75);margin-right:6px;vertical-align:-1px}
+.mv .muscle-legend strong{color:var(--txt)}
+.mv .readouts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.mv .readout{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 2px;text-align:center;min-width:0}
+.mv .readout .name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.mv .readout .value{font-size:clamp(18px,5.2vw,28px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.mv .readout.reps .value{color:#ff3524}
+.mv .readout .unit{font-size:12.5px;color:var(--mut);font-weight:600}
+.mv .angle-note{margin:10px 2px 0;font-size:12.5px;color:var(--mut);line-height:1.5}
+.mv .side-line{margin:4px 2px 0;font-size:12.5px;color:var(--mut)}
+.mv .side-line strong{color:var(--txt)}
+.mv .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mv .question{margin:0;font-size:16.5px;font-weight:750;line-height:1.35}
+.mv .question .accent{color:#ff3524}
+.mv .waiting{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
+.mv .chosen{margin:0;font-size:15.5px}
+.mv .chosen strong{color:var(--green)}
+.mv .pattern-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mv .pattern-actions .btn{flex:1 1 100%}
+.mv .chips-label{margin:14px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.mv .chips{display:flex;flex-wrap:wrap;gap:8px}
+.mv .chip{cursor:pointer;font:inherit;font-size:14px;font-weight:650;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--txt);letter-spacing:normal}
+.mv .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.mv .honesty{margin:14px 0 0;font-size:12.5px;color:var(--mut);line-height:1.55}
+.mv .summary .empty{color:var(--mut);font-size:14px;line-height:1.55}
+.mv .summary-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.mv .summary-stats .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;min-width:0}
+.mv .stat .name{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.mv .stat .value{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
+.mv .exercise-line{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.mv .exercise-line .note{color:var(--mut);font-size:12.5px}
+.mv table.reps-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mv .reps-table th,.mv .reps-table td{padding:8px 1px;text-align:center;border-bottom:1px solid var(--line)}
+.mv .reps-table th{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.mv .reps-table td:first-child{font-weight:800;color:#ff3524}
+.mv .mv-pdf,.mv .mv-wpp{width:100%;margin-top:12px;padding:14px;font-size:15px}
+.mv .mv-pdf{background:transparent;border:1px solid var(--red);color:#ff6b6b}
+.mv .mv-wpp{background:transparent;border:1px solid #25d366;color:#25d366}
+.mv .mv-pdf:disabled,.mv .mv-wpp:disabled{opacity:.4;cursor:not-allowed}
+.mv .mv-share-feedback{margin-top:10px;font-size:13.5px;color:var(--green);line-height:1.55;min-height:1.2em}
+.mv .mv-share-feedback a{color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
@@ -133,6 +219,70 @@
     <div id="aba-treino"></div>
     <div id="aba-evolucao" class="hidden"></div>
     <div id="aba-historico" class="hidden"></div>
+    <div id="aba-movimento" class="hidden">
+    <div class="card mv">
+      <p class="mv-intro">Filme seu exercício e veja aqui mesmo, em linguagem simples, como foi seu movimento: repetições contadas, esqueleto e destaque dos músculos principais. Isso já serve como uma pré-autoavaliação rápida no treino. E se o seu plano inclui a avaliação com o Rubens, é só enviar: ele recebe o PDF técnico completo, assiste ao seu vídeo e te responde pessoalmente com a leitura profissional e os ajustes. Você é atendido por ele, não por um robô.</p>
+      <div class="mv-privacy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#2fbf71" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#2fbf71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>Seu vídeo fica no seu celular.</strong> A análise roda no aparelho e nada é enviado automaticamente. Pra avaliação com o Rubens, você mesmo envia o PDF e o vídeo no WhatsApp dele — só no seu toque, e a resposta vem dele pessoalmente.</div>
+      </div>
+      <div class="mv-howto">
+        <h3>Como filmar</h3>
+        <ul>
+          <li><span class="n">1</span><span><strong>De lateral é o ideal</strong> — mas de frente também funciona: a análise identifica a posição da câmera e o exercício. Evite só girar a câmera no meio.</span></li>
+          <li><span class="n">2</span><span><strong>Corpo inteiro no quadro</strong>, com uma margem em volta.</span></li>
+          <li><span class="n">3</span><span><strong>Celular parado</strong>, apoiado mais ou menos na altura do quadril.</span></li>
+          <li><span class="n">4</span><span><strong>3 a 5 repetições</strong> em ritmo normal, com boa luz.</span></li>
+        </ul>
+      </div>
+      <label class="upload" id="mv-upload-label">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#ff3524" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="#ff3524"/></svg>
+        <span class="big">Escolher vídeo da galeria</span>
+        <span class="small">Qualquer exercício, de lado ou de frente — posição e padrão são reconhecidos automaticamente</span>
+        <input type="file" id="mv-file" accept="video/*" aria-label="Escolher vídeo da galeria">
+      </label>
+      <div class="file-name" id="mv-file-name"></div>
+      <div class="status" id="mv-status" data-kind="idle" role="status" aria-live="polite"><span class="dot"></span><span id="mv-status-text">Toque em “Escolher vídeo da galeria” — o modelo de pose carrega na hora, só o modelo é baixado.</span></div>
+      <button type="button" class="btn retry" id="mv-retry">Tentar carregar o modelo de novo</button>
+      <div class="stage-empty" id="mv-stage-empty">
+        <div class="big">Nenhum vídeo ainda</div>
+        <div>Escolha um vídeo para ver o esqueleto e os ângulos sobre a imagem.</div>
+      </div>
+      <div class="stage" id="mv-stage">
+        <video id="mv-video" playsinline webkit-playsinline muted preload="auto"></video>
+        <canvas id="mv-overlay"></canvas>
+      </div>
+      <p class="detect-hint" id="mv-detect-hint">Corpo não detectado neste quadro — confira se o corpo inteiro está no quadro, com boa luz.</p>
+      <p class="muscle-legend" id="mv-muscle-legend" aria-live="polite"></p>
+      <div class="readouts" aria-label="Ângulos ao vivo">
+        <div class="readout"><div class="name">Joelho</div><div class="value"><span id="mv-angle-knee">—</span><span class="unit">°</span></div></div>
+        <div class="readout"><div class="name">Quadril</div><div class="value"><span id="mv-angle-hip">—</span><span class="unit">°</span></div></div>
+        <div class="readout"><div class="name">Tronco</div><div class="value"><span id="mv-angle-trunk">—</span><span class="unit">°</span></div></div>
+        <div class="readout"><div class="name">Cotovelo</div><div class="value"><span id="mv-angle-elbow">—</span><span class="unit">°</span></div></div>
+        <div class="readout reps"><div class="name">Reps</div><div class="value" id="mv-rep-count">0</div></div>
+      </div>
+      <p class="angle-note">Joelho, quadril e cotovelo: 180° = totalmente estendido, menor = mais flexionado. Tronco: 0° = ereto, maior = mais inclinado à frente.</p>
+      <p class="side-line" id="mv-side-line">Lado analisado: <strong>—</strong> (o mais visível na imagem)</p>
+      <div class="controls">
+        <button type="button" class="btn primary" id="mv-btn-play" disabled>Reproduzir</button>
+        <button type="button" class="btn" id="mv-btn-restart" disabled>Reiniciar análise</button>
+        <button type="button" class="btn" id="mv-btn-change" disabled>Trocar vídeo</button>
+      </div>
+      <h3 class="mv-subh">Exercício</h3>
+      <div id="mv-pattern-body" aria-live="polite"></div>
+      <p class="honesty">O reconhecimento é heurístico e pode errar — agachamento pendular e livre, por exemplo, são o mesmo padrão. O rótulo organiza o resumo e o destaque muscular: ângulos e repetições não dependem dele, e trocar o rótulo muda o destaque, mas não altera a medição.</p>
+      <div class="summary">
+        <h3 class="mv-subh">Resumo</h3>
+        <div id="mv-summary-body">
+          <p class="empty">O resumo aparece aqui conforme as repetições são detectadas, em linguagem simples. O detalhe técnico completo vai no PDF da análise.</p>
+        </div>
+      </div>
+      <button type="button" class="mv-pdf" id="mv-btn-pdf" disabled>Baixar PDF da análise</button>
+      <button type="button" class="mv-wpp" id="mv-btn-wpp" disabled>Enviar pro Rubens no WhatsApp</button>
+      <div class="mv-share-feedback" id="mv-share-feedback" aria-live="polite"></div>
+      <p class="honesty">Medição a partir de um único ângulo de câmera — os números dependem da filmagem e cada vista mede o que ela enxerga: lateral lê profundidade e tronco; frente lê valgo e simetria. O veredito técnico é do Rubens, não da página.</p>
+    </div>
+    </div>
     <button class="ghost" id="btn-sair">Sair</button>
   </section>
 </div>
@@ -141,6 +291,7 @@
   <button type="button" data-aba="treino" class="ativo">Treino</button>
   <button type="button" data-aba="evolucao">Evolução</button>
   <button type="button" data-aba="historico">Histórico</button>
+  <button type="button" data-aba="movimento">Movimento</button>
 </nav>
 
 <div id="lightbox" class="hidden" role="dialog" aria-label="Figura ampliada">
@@ -380,6 +531,7 @@ async function abrirAluno(aluno, ehCoach) {
   $("aluno-badge").textContent = ehCoach ? "Visão do coach" : "Aluno";
   $("btn-voltar").classList.toggle("hidden", !ehCoach);
   $("aluno-nome").textContent = aluno.nome;
+  window.__alunoAtualNome = aluno.nome;
   $("aluno-meta").textContent = [treino && treino.mes, aluno.plano].filter(Boolean).join(" · ");
 
   renderTreino(treino);
@@ -462,7 +614,8 @@ function renderHistorico(historico) {
 
 /* ---------- abas e lightbox ---------- */
 function trocarAba(aba) {
-  ["treino", "evolucao", "historico"].forEach(a =>
+  if (aba !== "movimento") { const v = $("mv-video"); if (v) { try { v.pause(); } catch (e) {} } }
+  ["treino", "evolucao", "historico", "movimento"].forEach(a =>
     $("aba-" + a).classList.toggle("hidden", a !== aba));
   $("nav-abas").querySelectorAll("button").forEach(b =>
     b.classList.toggle("ativo", b.dataset.aba === aba));
@@ -497,6 +650,1834 @@ $("lightbox").addEventListener("click", () => $("lightbox").classList.add("hidde
     mostrar("tela-auth");
   }
 })();
+</script>
+<script>
+/* ---------- Avaliacao de movimento (analise no aparelho, sem backend) ----------
+   Logica reaproveitada do prototipo testado em 2026-12-18 (MediaPipe Pose
+   client-side). Nada carrega ate o aluno tocar em Movimento / escolher video.
+   O video nunca sai do celular: so o PDF gerado no aparelho pode ser
+   compartilhado pelo proprio aluno. */
+(function(){
+"use strict";
+function angleDeg(a, b, c) {
+  // Interior angle at vertex b, in degrees (0-180).
+  var v1x = a.x - b.x, v1y = a.y - b.y;
+  var v2x = c.x - b.x, v2y = c.y - b.y;
+  var m1 = Math.hypot(v1x, v1y), m2 = Math.hypot(v2x, v2y);
+  if (m1 === 0 || m2 === 0) return null;
+  var cos = (v1x * v2x + v1y * v2y) / (m1 * m2);
+  cos = Math.max(-1, Math.min(1, cos));
+  return Math.acos(cos) * 180 / Math.PI;
+}
+function trunkDeg(hip, shoulder) {
+  // Inclination of the hip->shoulder line from vertical. 0 = upright.
+  var vx = shoulder.x - hip.x, vy = shoulder.y - hip.y;
+  if (vx === 0 && vy === 0) return null;
+  return Math.atan2(Math.abs(vx), -vy) * 180 / Math.PI;
+}
+/*__PURE_START__*/
+/* Pure movement logic (no DOM): pattern heuristic + generic rep cycles.
+   Kept extractable so it can be tested with synthetic angle series. */
+function percentile(sorted, q) {
+  if (!sorted.length) return null;
+  var i = Math.min(sorted.length - 1, Math.max(0, Math.round(q * (sorted.length - 1))));
+  return sorted[i];
+}
+function robustRange(values) {
+  var s = values.slice().sort(function (a, b) { return a - b; });
+  if (!s.length) return 0;
+  return percentile(s, 0.95) - percentile(s, 0.05);
+}
+function median(values) {
+  var s = values.slice().sort(function (a, b) { return a - b; });
+  return s.length ? percentile(s, 0.5) : null;
+}
+
+
+// Orientacao da camera por frame: largura ombros/quadril normalizada pelo
+// tronco (corrigida por aspecto) + visibilidade do rosto + z dos ombros.
+// frente/costas = largura grande; lateral = largura pequena; meio = diagonal.
+function orientationFromLandmarks(lm, aspect) {
+  if (!lm || lm.length < 25) return null;
+  aspect = aspect > 0 ? aspect : 1;
+  function d(a, b) { return Math.hypot((b.x - a.x) * aspect, b.y - a.y); }
+  var shMid = { x: (lm[11].x + lm[12].x) / 2, y: (lm[11].y + lm[12].y) / 2 };
+  var hipMid = { x: (lm[23].x + lm[24].x) / 2, y: (lm[23].y + lm[24].y) / 2 };
+  var torso = d(shMid, hipMid);
+  if (!(torso > 0.02)) return null;
+  var ratio = Math.max(d(lm[11], lm[12]), d(lm[23], lm[24]) * 1.25) / torso;
+  var faceVis = 0;
+  [0, 2, 5, 7, 8].forEach(function (i) { faceVis += (lm[i] && lm[i].visibility) || 0; });
+  faceVis /= 5;
+  var view;
+  if (ratio >= 0.52) view = faceVis >= 0.35 ? "frente" : "costas";
+  else if (ratio <= 0.30) view = "lateral";
+  else view = "diagonal";
+  return { view: view, ratio: ratio, faceVis: faceVis };
+}
+function summarizeOrientation(samples) {
+  var counts = { frente: 0, costas: 0, lateral: 0, diagonal: 0 }, total = 0;
+  (samples || []).forEach(function (x) {
+    if (x && counts.hasOwnProperty(x.view)) { counts[x.view]++; total++; }
+  });
+  if (!total) return null;
+  var views = Object.keys(counts).filter(function (k) { return counts[k] > 0; })
+    .sort(function (a, b) { return counts[b] - counts[a]; });
+  var predominant = views[0];
+  var shares = {};
+  views.forEach(function (k) { shares[k] = counts[k] / total; });
+  var rotating = views.length >= 2 && shares[views[1]] >= 0.20;
+  return { counts: counts, total: total, predominant: predominant,
+    predominantShare: shares[predominant], shares: shares, rotating: rotating };
+}
+var VIEW_LABELS = { frente: "de frente", costas: "de costas", lateral: "de lado (lateral)", diagonal: "diagonal" };
+function angleDeg3(a, b, c) {
+  if (!a || !b || !c) return null;
+  var v1 = [a.x-b.x, a.y-b.y, (a.z||0)-(b.z||0)], v2 = [c.x-b.x, c.y-b.y, (c.z||0)-(b.z||0)];
+  var m1 = Math.hypot(v1[0],v1[1],v1[2]), m2 = Math.hypot(v2[0],v2[1],v2[2]);
+  if (!m1 || !m2) return null;
+  var cos = (v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2])/(m1*m2);
+  return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+}
+
+// samples: [{t, knee, hip, trunk, elbow, wristRel}]
+// wristRel: (shoulder.y - wrist.y) / torsoLength; >0 = wrist above shoulder.
+function classifyPattern(samples) {
+  var empty = { pattern: null, alternatives: [], stats: null };
+  if (!samples || samples.length < 20) return empty;
+  function col(key) { return samples.map(function (s) { return s[key]; }); }
+  var kR = robustRange(col("knee")), hR = robustRange(col("hip"));
+  var tR = robustRange(col("trunk")), eR = robustRange(col("elbow"));
+  var wrist = col("wristRel").slice().sort(function (a, b) { return a - b; });
+  var wMax = percentile(wrist, 0.95), wRange = robustRange(col("wristRel"));
+  var trunkMed = median(col("trunk"));
+  var hipMed = median(col("hip"));
+  var legsQuiet = kR <= 28 && hR <= 28;
+  // Puxar horizontal (remada curvada): tronco inclinado e estavel, quadril
+  // flexionado e parado, cotovelo flexionando com o cotovelo terminando
+  // atras da linha do ombro e a mao viajando em direcao ao tronco.
+  // Sem elbowRel/handRel (amostras antigas) nao sugere: fica manual.
+  var elbowRelFlexed = null, handRange = 0;
+  var withRel = samples.filter(function (x) {
+    return typeof x.elbowRel === "number" && typeof x.handRel === "number";
+  });
+  if (withRel.length >= 20) {
+    var eSorted = withRel.map(function (x) { return x.elbow; })
+      .sort(function (a, b) { return a - b; });
+    var eCut = percentile(eSorted, 0.35);
+    var flexed = withRel.filter(function (x) { return x.elbow <= eCut; });
+    if (flexed.length) {
+      elbowRelFlexed = flexed.reduce(function (a, x) { return a + x.elbowRel; }, 0) / flexed.length;
+    }
+    handRange = robustRange(withRel.map(function (x) { return x.handRel; }));
+  }
+
+  // Salto (pular corda, polichinelo, saltos): joelho oscila rapido e raso,
+  // quadril e tronco quietos e eretos, muitas inversoes de direcao.
+  var kneeCol = col("knee"), flips = 0, lastDir = 0;
+  for (var fi = 1; fi < kneeCol.length; fi++) {
+    var d = kneeCol[fi] - kneeCol[fi - 1];
+    if (Math.abs(d) < 1.2) continue;
+    var dir = d > 0 ? 1 : -1;
+    if (lastDir && dir !== lastDir) flips++;
+    lastDir = dir;
+  }
+  var spanS = samples[samples.length - 1].t - samples[0].t;
+  var flipsPerSec = spanS > 0 ? flips / spanS : 0;
+  var saltoElig = kR >= 10 && kR <= 45 && hR <= 30 && trunkMed <= 22 &&
+    hipMed >= 145 && flipsPerSec >= 1.2;
+  // Panturrilha: tornozelo oscila (flexao plantar), joelho/quadril quietos,
+  // tronco ereto, ritmo lento (salto e rapido e mexe o joelho).
+  var ankleVals = samples.filter(function (x) { return typeof x.tornozelo === "number"; })
+    .map(function (x) { return x.tornozelo; });
+  var aR = ankleVals.length >= 20 ? robustRange(ankleVals) : 0;
+  var panturrilhaElig = aR >= 22 && kR <= 14 && hR <= 20 && trunkMed <= 25 &&
+    flipsPerSec < 1.2;
+  // Elevacao pelvica / hip thrust: quadril abre e fecha com joelho dobrado
+  // e parado (terra tem joelho quase estendido) e tronco deitado/inclinado.
+  var kneeMed = median(col("knee"));
+  var pelvicaElig = hR >= 32 && kR <= 30 && kneeMed <= 125 && trunkMed >= 40;
+  var squatElig = kR >= 35 && hR >= 28;
+  var hingeElig = hR >= 35 && kR <= 28 && kR < 0.6 * hR;
+  // Trunk near-horizontal (bench/push-up) also puts wrists "above" the
+  // shoulder in image space; overhead press requires an upright trunk.
+  var overheadElig = wMax >= 0.45 && wRange >= 0.5 && legsQuiet && trunkMed <= 35 && hipMed >= 140;
+  var kneeMed = median(col("knee"));
+  // Puxada vertical (pulley aberto/fechado): sentado (quadril e joelho
+  // dobrados e parados), tronco ereto, cotovelo flexiona forte e as maos
+  // sobem acima do ombro no retorno. Desenvolvimento em pe tem perna estendida.
+  var puxadaElig = eR >= 35 && kR <= 30 && hR <= 30 && trunkMed <= 28 &&
+    hipMed <= 130 && kneeMed <= 135 && wMax >= 0.25;
+  var pullElig = eR >= 35 && legsQuiet && trunkMed >= 25 && trunkMed <= 80 &&
+    hipMed <= 150 && wMax < 0.5 && elbowRelFlexed !== null &&
+    elbowRelFlexed <= -0.08 && handRange >= 0.25;
+  var pushElig = eR >= 35 && legsQuiet && !overheadElig && !pullElig && !puxadaElig;
+
+  var pattern = null;
+  if (saltoElig && !squatElig) pattern = "salto";
+  else if (panturrilhaElig) pattern = "panturrilha";
+  else if (pelvicaElig && !squatElig) pattern = "pelvica";
+  else if (overheadElig) pattern = "desenvolvimento";
+  else if (squatElig) pattern = "agachamento";
+  else if (hingeElig) pattern = "terra";
+  else if (puxadaElig) pattern = "puxada";
+  else if (pullElig) pattern = "puxar";
+  else if (pushElig) pattern = "flexao";
+
+  var scores = {
+    agachamento: squatElig ? 50 + Math.min(kR, hR) : (kR + hR) / 4,
+    terra: hingeElig ? 50 + hR - kR : hR / 4,
+    desenvolvimento: overheadElig ? 50 + wRange * 30 : Math.max(0, wMax) * 10,
+    flexao: pushElig ? 50 + eR : eR / 4,
+    puxar: pullElig ? 50 + eR : (trunkMed >= 25 && trunkMed <= 80 && hipMed <= 150 ? eR / 4 : 0),
+    salto: saltoElig ? 50 + flipsPerSec * 10 : 0,
+    puxada: puxadaElig ? 50 + eR : 0,
+    panturrilha: panturrilhaElig ? 50 + aR : aR / 4,
+    pelvica: pelvicaElig ? 50 + hR : 0,
+    rosca: 0, triceps: 0, elevacao: 0, remada_alta: 0, crucifixo: 0,
+    crucifixo_inverso: 0, facepull: 0, legpress: 0, extensora: 0,
+    flexora: 0, afundo: 0, gluteo: 0, lombar: 0, abdominal: 0,
+    abdominal_infra: 0
+  };
+  var alternatives = Object.keys(scores)
+    .filter(function (k) { return k !== pattern; })
+    .sort(function (a, b) { return scores[b] - scores[a]; })
+    .slice(0, 4);
+  return {
+    pattern: pattern,
+    alternatives: alternatives,
+    stats: {
+      kneeRange: kR, hipRange: hR, trunkRange: tR, elbowRange: eR,
+      wristMax: wMax, wristRange: wRange, trunkMedian: trunkMed,
+      hipMedian: hipMed, elbowRelFlexed: elbowRelFlexed, handRange: handRange
+    }
+  };
+}
+
+
+// Destaque muscular sutil por padrao, seguindo os landmarks (nunca desenho
+// fixo, nunca chute: padrao null/"outro" = nenhuma regiao). Retorna regioes
+// em coordenadas normalizadas: segment {x1,y1,x2,y2,width,alpha,label} ou
+// ellipse {cx,cy,rx,ry,rot,alpha,label}; width/rx/ry em fracao da ALTURA do
+// quadro. aspect = largura/altura do canvas (corrige offsets x).
+// Ilustracao dos grupos principais do padrao -- nao e medicao de ativacao.
+function muscleRegions(pattern, lm, side, aspect) {
+  if (!pattern || pattern === "outro" || !lm || !lm.length) return [];
+  aspect = aspect > 0 ? aspect : 1;
+  var IDX = {
+    esquerdo: { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 },
+    direito:  { shoulder: 12, elbow: 14, wrist: 16, hip: 24, knee: 26, ankle: 28, heel: 30, toe: 32 }
+  };
+  var prim = IDX[side] || IDX.esquerdo;
+  var other = side === "direito" ? IDX.esquerdo : IDX.direito;
+  function P(i) { var p = lm[i]; return (p && (p.visibility || 0) >= 0.3) ? p : null; }
+  function mid(a, b) { return (a && b) ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : (a || b); }
+  function lerp(a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; }
+  // distancia em unidades de altura do quadro
+  function dist(a, b) { return Math.hypot((b.x - a.x) * aspect, b.y - a.y); }
+  // desloca um ponto de `amt` (unidades de altura) na direcao (dx,dy) em
+  // espaco corrigido por aspecto
+  function shift(p, dx, dy, amt) {
+    var m = Math.hypot(dx, dy);
+    if (!m || !amt) return { x: p.x, y: p.y };
+    return { x: p.x + (dx / m) * amt / aspect, y: p.y + (dy / m) * amt };
+  }
+  // perpendicular ao segmento a->b apontando para frente (dir=1) ou para
+  // tras (dir=-1) do corpo; facing=0 (frontal) usa a perpendicular crua
+  // com deslocamento reduzido por quem chama.
+  function perp(a, b, dir, facing) {
+    var vx = (b.x - a.x) * aspect, vy = b.y - a.y;
+    var px = -vy, py = vx;
+    if (facing && px * facing * dir < 0) { px = -px; py = -py; }
+    if (!facing && dir < 0) { px = -px; py = -py; }
+    return [px, py];
+  }
+  var shP = P(prim.shoulder), shO = P(other.shoulder);
+  var hipP = P(prim.hip), hipO = P(other.hip);
+  var shMid = mid(shP, shO), hipMid = mid(hipP, hipO);
+  if (!shMid || !hipMid) return [];
+  var torso = dist(shMid, hipMid);
+  if (!(torso > 0.02)) return [];
+  var shoulderW = (shP && shO) ? dist(shP, shO) : 0;
+  var frontal = shoulderW > 0.35 * torso;
+  // direcao para onde o corpo olha (sinal em x); 0 = frontal/sem leitura
+  var facing = 0;
+  var toe = P(prim.toe), heel = P(prim.heel), nose = P(0);
+  if (!frontal && toe && heel && Math.abs(toe.x - heel.x) > 0.015) {
+    facing = toe.x > heel.x ? 1 : -1;
+  } else if (!frontal && nose && Math.abs(nose.x - shMid.x) > 0.02) {
+    facing = nose.x > shMid.x ? 1 : -1;
+  }
+  var offScale = facing ? 1 : 0.35; // frontal: frente/tras nao se separa em x
+  var sides = frontal ? [prim, other] : [prim];
+  var regions = [];
+  function seg(a, b, width, alpha, label) {
+    if (a && b) regions.push({ kind: "segment", x1: a.x, y1: a.y, x2: b.x, y2: b.y, width: width, alpha: alpha, label: label });
+  }
+  function ell(c, rx, ry, rot, alpha, label) {
+    if (c) regions.push({ kind: "ellipse", cx: c.x, cy: c.y, rx: rx, ry: ry, rot: rot || 0, alpha: alpha, label: label });
+  }
+  function thighSeg(idx, dir, alpha, label) {
+    var hip = P(idx.hip), knee = P(idx.knee);
+    if (!hip || !knee) return;
+    var thigh = dist(hip, knee);
+    var pv = perp(hip, knee, dir, facing);
+    var a = shift(lerp(hip, knee, 0.14), pv[0], pv[1], 0.10 * thigh * offScale);
+    var b = shift(lerp(hip, knee, 0.82), pv[0], pv[1], 0.10 * thigh * offScale);
+    seg(a, b, 0.36 * thigh, alpha, label);
+  }
+  function glute(idx, alpha) {
+    var hip = P(idx.hip), knee = P(idx.knee);
+    if (!hip) return;
+    var pv = knee ? perp(hip, knee, -1, facing) : [-facing || 1, 0];
+    var c = shift(hip, pv[0], pv[1], 0.10 * torso * offScale);
+    ell(c, 0.17 * torso, 0.15 * torso, 0, alpha, "glúteos");
+  }
+  function armSeg(idx, dir, alpha, label) {
+    var sh = P(idx.shoulder), el = P(idx.elbow);
+    if (!sh || !el) return;
+    var arm = dist(sh, el);
+    var pv = perp(sh, el, dir, facing);
+    if (!facing) { // frontal: desloca para fora da linha media
+      var out = sh.x >= shMid.x ? 1 : -1;
+      pv = [out * dir, 0];
+    }
+    var a = shift(lerp(sh, el, 0.12), pv[0], pv[1], 0.16 * arm * offScale);
+    var b = shift(lerp(sh, el, 0.85), pv[0], pv[1], 0.16 * arm * offScale);
+    seg(a, b, 0.34 * arm, alpha, label);
+  }
+  function calfSeg(idx, alpha) {
+    var knee = P(idx.knee), ankle = P(idx.ankle);
+    if (!knee || !ankle) return;
+    var shin = dist(knee, ankle);
+    var pvC = perp(knee, ankle, -1, facing);
+    seg(shift(lerp(knee, ankle, 0.10), pvC[0], pvC[1], 0.10 * shin * offScale),
+        shift(lerp(knee, ankle, 0.55), pvC[0], pvC[1], 0.10 * shin * offScale),
+        0.34 * shin, alpha, "panturrilhas");
+  }
+  function chestEll(alpha) {
+    var chestC = lerp(shMid, hipMid, 0.16);
+    var shRot = (shP && shO)
+      ? Math.atan2(shO.y - shP.y, (shO.x - shP.x) * aspect) : trunkRot + Math.PI / 2;
+    ell(chestC, Math.max(0.30 * torso, shoulderW * 0.48), 0.20 * torso, shRot, alpha, "peitoral");
+  }
+  function backSeg(alpha, label) {
+    var pvB = perp(shMid, hipMid, -1, facing);
+    var off = 0.11 * torso * offScale;
+    seg(shift(lerp(shMid, hipMid, 0.06), pvB[0], pvB[1], off),
+        shift(lerp(shMid, hipMid, 0.74), pvB[0], pvB[1], off),
+        0.48 * torso, alpha, label);
+  }
+  function absEll(alpha) {
+    var pvA = perp(shMid, hipMid, 1, facing);
+    var c = shift(lerp(shMid, hipMid, 0.55), pvA[0], pvA[1], 0.10 * torso * offScale);
+    ell(c, 0.22 * torso, 0.30 * torso, trunkRot, alpha, "abdômen");
+  }
+  var trunkRot = Math.atan2(hipMid.y - shMid.y, (hipMid.x - shMid.x) * aspect);
+  if (pattern === "agachamento") {
+    sides.forEach(function (idx) { thighSeg(idx, 1, 0.30, "quadríceps"); glute(idx, 0.30); });
+  } else if (pattern === "terra") {
+    sides.forEach(function (idx) { thighSeg(idx, -1, 0.30, "posteriores de coxa"); glute(idx, 0.32); });
+    var pvL = perp(shMid, hipMid, -1, facing);
+    seg(shift(lerp(hipMid, shMid, 0.02), pvL[0], pvL[1], 0.08 * torso * offScale),
+        shift(lerp(hipMid, shMid, 0.34), pvL[0], pvL[1], 0.08 * torso * offScale),
+        0.24 * torso, 0.14, "lombar");
+  } else if (pattern === "flexao") {
+    var chestC = lerp(shMid, hipMid, 0.16);
+    var shRot = (shP && shO)
+      ? Math.atan2(shO.y - shP.y, (shO.x - shP.x) * aspect) : trunkRot + Math.PI / 2;
+    ell(chestC, Math.max(0.30 * torso, shoulderW * 0.48), 0.20 * torso, shRot, 0.32, "peitoral");
+    sides.forEach(function (idx) { armSeg(idx, -1, 0.16, "tríceps"); });
+  } else if (pattern === "desenvolvimento") {
+    sides.forEach(function (idx) {
+      var sh = P(idx.shoulder);
+      ell(sh, 0.18 * torso, 0.18 * torso, 0, 0.32, "deltoides");
+      armSeg(idx, -1, 0.16, "tríceps");
+    });
+  } else if (pattern === "salto") {
+    sides.forEach(function (idx) {
+      thighSeg(idx, 1, 0.16, "quadríceps");
+      var knee = P(idx.knee), ankle = P(idx.ankle);
+      if (knee && ankle) {
+        var shin = dist(knee, ankle);
+        var pvC = perp(knee, ankle, -1, facing);
+        seg(shift(lerp(knee, ankle, 0.10), pvC[0], pvC[1], 0.10 * shin * offScale),
+            shift(lerp(knee, ankle, 0.55), pvC[0], pvC[1], 0.10 * shin * offScale),
+            0.34 * shin, 0.32, "panturrilhas");
+      }
+    });
+  } else if (pattern === "rosca") {
+    sides.forEach(function (idx) { armSeg(idx, 1, 0.32, "bíceps"); });
+  } else if (pattern === "triceps") {
+    sides.forEach(function (idx) { armSeg(idx, -1, 0.32, "tríceps"); });
+  } else if (pattern === "elevacao" || pattern === "remada_alta") {
+    sides.forEach(function (idx) {
+      ell(P(idx.shoulder), 0.18 * torso, 0.18 * torso, 0, 0.32, "deltoides");
+    });
+    if (pattern === "remada_alta") backSeg(0.14, "trapézio");
+  } else if (pattern === "crucifixo") {
+    chestEll(0.32);
+    sides.forEach(function (idx) {
+      ell(P(idx.shoulder), 0.15 * torso, 0.15 * torso, 0, 0.16, "deltoide anterior");
+    });
+  } else if (pattern === "crucifixo_inverso" || pattern === "facepull") {
+    sides.forEach(function (idx) {
+      ell(P(idx.shoulder), 0.17 * torso, 0.17 * torso, 0, 0.30, "deltoide posterior");
+    });
+    backSeg(0.16, "trapézio");
+  } else if (pattern === "legpress" || pattern === "afundo") {
+    sides.forEach(function (idx) { thighSeg(idx, 1, 0.30, "quadríceps"); glute(idx, 0.28); });
+  } else if (pattern === "extensora") {
+    sides.forEach(function (idx) { thighSeg(idx, 1, 0.34, "quadríceps"); });
+  } else if (pattern === "flexora") {
+    sides.forEach(function (idx) { thighSeg(idx, -1, 0.32, "posteriores de coxa"); calfSeg(idx, 0.14); });
+  } else if (pattern === "panturrilha") {
+    sides.forEach(function (idx) { calfSeg(idx, 0.34); });
+  } else if (pattern === "pelvica" || pattern === "gluteo") {
+    sides.forEach(function (idx) { glute(idx, 0.34); thighSeg(idx, -1, 0.16, "posteriores de coxa"); });
+  } else if (pattern === "lombar") {
+    backSeg(0.20, "lombar");
+    sides.forEach(function (idx) { glute(idx, 0.26); thighSeg(idx, -1, 0.20, "posteriores de coxa"); });
+  } else if (pattern === "abdominal" || pattern === "abdominal_infra") {
+    absEll(0.32);
+  } else if (pattern === "abdominal_obliquo") {
+    absEll(0.32);
+  } else if (pattern === "puxar" || pattern === "puxada" || pattern === "pulldown") {
+    var pvB = perp(shMid, hipMid, -1, facing);
+    var off = 0.11 * torso * offScale;
+    seg(shift(lerp(shMid, hipMid, 0.06), pvB[0], pvB[1], off),
+        shift(lerp(shMid, hipMid, 0.74), pvB[0], pvB[1], off),
+        0.48 * torso, 0.28, "costas (dorsal)");
+    ell(shift(lerp(shMid, hipMid, 0.36), pvB[0], pvB[1], off),
+        0.30 * torso, 0.22 * torso, trunkRot, 0.26, "costas (dorsal)");
+    sides.forEach(function (idx) { armSeg(idx, pattern === "pulldown" ? -1 : 1, 0.16, pattern === "pulldown" ? "tríceps" : "bíceps"); });
+  }
+  return regions;
+}
+
+// Generic flexion/extension cycle counter for one joint signal.
+// Counts a rep when the signal leaves one end, reaches real depth at
+// the other end, and returns — whichever end the video starts at
+// (squat starts extended; overhead press starts flexed).
+function createCycleTracker(cfg) {
+  return {
+    cfg: cfg, phase: "unknown", current: null, reps: [],
+    feed: function (signal, stats, t) {
+      var self = this;
+      function begin(kind) {
+        self.phase = kind;
+        self.current = {
+          start: t, extremeT: t, extremeSignal: signal,
+          minSignal: signal, maxSignal: signal,
+          minKnee: stats.knee, maxKnee: stats.knee, minHip: stats.hip, maxHip: stats.hip,
+          minElbow: stats.elbow, maxElbow: stats.elbow,
+          minTrunk: stats.trunk, maxTrunk: stats.trunk,
+          minOmbro: stats.ombro || 0, maxOmbro: stats.ombro || 0,
+          minTornozelo: stats.tornozelo || 0, maxTornozelo: stats.tornozelo || 0,
+          maxWristRel: stats.wristRel, extreme: stats
+        };
+      }
+      function update() {
+        var c = self.current;
+        c.minKnee = Math.min(c.minKnee, stats.knee);
+        c.maxKnee = Math.max(c.maxKnee, stats.knee);
+        c.minHip = Math.min(c.minHip, stats.hip);
+        c.maxHip = Math.max(c.maxHip, stats.hip);
+        c.minElbow = Math.min(c.minElbow, stats.elbow);
+        c.maxElbow = Math.max(c.maxElbow, stats.elbow);
+        c.minTrunk = Math.min(c.minTrunk, stats.trunk);
+        c.maxTrunk = Math.max(c.maxTrunk, stats.trunk);
+        c.maxWristRel = Math.max(c.maxWristRel, stats.wristRel);
+        if (typeof stats.ombro === "number") {
+          c.minOmbro = Math.min(c.minOmbro, stats.ombro);
+          c.maxOmbro = Math.max(c.maxOmbro, stats.ombro);
+        }
+        if (typeof stats.tornozelo === "number") {
+          c.minTornozelo = Math.min(c.minTornozelo, stats.tornozelo);
+          c.maxTornozelo = Math.max(c.maxTornozelo, stats.tornozelo);
+        }
+        c.minSignal = Math.min(c.minSignal, signal);
+        c.maxSignal = Math.max(c.maxSignal, signal);
+        if (self.phase === "down" && signal < c.extremeSignal) {
+          c.extremeSignal = signal; c.extremeT = t; c.extreme = stats;
+        }
+        if (self.phase === "up" && signal > c.extremeSignal) {
+          c.extremeSignal = signal; c.extremeT = t; c.extreme = stats;
+        }
+      }
+      function finish(kind) {
+        var c = self.current, duration = t - c.start;
+        // "up" excursions only start after a real flexed position
+        // (phase "bottom"), so reaching extension completes the cycle.
+        var deepEnough = kind === "down"
+          ? c.minSignal <= cfg.minDepth
+          : c.maxSignal >= cfg.exitExt;
+        if (deepEnough && duration >= (cfg.minDuration || 0.7)) {
+          var toExtreme = c.extremeT - c.start;
+          var fromExtreme = t - c.extremeT;
+          self.reps.push({
+            minKnee: c.minKnee, maxKnee: c.maxKnee, minHip: c.minHip, maxHip: c.maxHip,
+            minElbow: c.minElbow, maxElbow: c.maxElbow,
+            minTrunk: c.minTrunk, maxTrunk: c.maxTrunk,
+            minOmbro: c.minOmbro, maxOmbro: c.maxOmbro,
+            minTornozelo: c.minTornozelo, maxTornozelo: c.maxTornozelo,
+            maxWristRel: c.maxWristRel, extreme: c.extreme,
+            duration: duration,
+            descent: kind === "down" ? toExtreme : fromExtreme,
+            ascent: kind === "down" ? fromExtreme : toExtreme
+          });
+          self.current = null;
+          return true;
+        }
+        self.current = null;
+        return false;
+      }
+      if (this.phase === "unknown") {
+        if (signal > cfg.exitExt) this.phase = "top";
+        else if (signal < cfg.enterFlex) this.phase = "bottom";
+        return false;
+      }
+      if (this.phase === "top") {
+        if (signal < cfg.enterFlex) begin("down");
+        return false;
+      }
+      if (this.phase === "bottom") {
+        if (signal > cfg.exitExt) begin("up");
+        return false;
+      }
+      if (this.phase === "down") {
+        update();
+        if (signal > cfg.exitExt) { var doneD = finish("down"); this.phase = "top"; return doneD; }
+        return false;
+      }
+      if (this.phase === "up") {
+        update();
+        if (signal < cfg.enterFlex) { var doneU = finish("up"); this.phase = "bottom"; return doneU; }
+        return false;
+      }
+      return false;
+    }
+  };
+}
+
+var MEDIAPIPE_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/";
+// MediaPipe Pose landmark indices
+var SIDES = {
+  esquerdo: { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 },
+  direito:  { shoulder: 12, elbow: 14, wrist: 16, hip: 24, knee: 26, ankle: 28, heel: 30, toe: 32 }
+};
+var CONNECTIONS = [
+  [11,12],[11,23],[12,24],[23,24],           // torso
+  [11,13],[13,15],[12,14],[14,16],           // arms
+  [23,25],[25,27],[27,29],[27,31],           // left leg
+  [24,26],[26,28],[28,30],[28,32]            // right leg
+];
+var PATTERNS = {
+  agachamento:     { label: "Agachamento", chip: "Agachamento", question: "padrão de agachamento", tracker: "knee", muscles: "quadríceps e glúteos" },
+  terra:           { label: "Levantamento terra / dobradiça de quadril", chip: "Terra / dobradiça", question: "padrão de dobradiça de quadril (tipo terra)", tracker: "hip", muscles: "posteriores de coxa e glúteos (lombar secundária)" },
+  desenvolvimento: { label: "Desenvolvimento (empurrar acima da cabeça)", chip: "Desenvolvimento", question: "padrão de empurrar acima da cabeça (desenvolvimento)", tracker: "elbow", muscles: "deltoides (tríceps secundário)" },
+  flexao:          { label: "Flexão de braço / supino (empurrar)", chip: "Flexão / supino", question: "padrão de empurrar (flexão de braço / supino)", tracker: "elbow", muscles: "peitoral (tríceps secundário)" },
+  puxar:           { label: "Remada (puxar horizontal)", chip: "Remada", question: "padrão de remada (puxar horizontal)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  puxada:          { label: "Puxada vertical (pulley / barra fixa)", chip: "Puxada/barra fixa", question: "padrão de puxada vertical (pulley ou barra fixa)", tracker: "elbow", muscles: "costas/dorsal (bíceps secundário)" },
+  pulldown:        { label: "Pulldown (extensão de ombros)", chip: "Pulldown", question: "padrão de pulldown (extensão de ombros)", tracker: "ombro", muscles: "costas/dorsal (tríceps cabeça longa secundário)" },
+  abdominal_obliquo:{ label: "Abdominal oblíquo (rotação de tronco)", chip: "Abdominal oblíquo", question: "padrão de abdominal oblíquo", tracker: "tronco", muscles: "oblíquos do abdômen" },
+  salto:           { label: "Salto / pular corda", chip: "Salto / corda", question: "padrão de salto (tipo pular corda)", tracker: "salto", muscles: "panturrilhas (quadríceps secundário)" },
+  rosca:           { label: "Rosca (flexão de cotovelo)", chip: "Rosca", question: "padrão de rosca", tracker: "elbow", muscles: "bíceps" },
+  triceps:         { label: "Tríceps (polia, testa, francês, kickback)", chip: "Tríceps", question: "padrão de tríceps", tracker: "elbow", muscles: "tríceps" },
+  elevacao:        { label: "Elevação de ombros (lateral / frontal)", chip: "Elevação lateral/frontal", question: "padrão de elevação de ombros", tracker: "ombro", muscles: "deltoides (lateral na elevação lateral, anterior na frontal)" },
+  remada_alta:     { label: "Remada alta", chip: "Remada alta", question: "padrão de remada alta", tracker: "ombro", muscles: "deltoides e trapézio (bíceps secundário)" },
+  crucifixo:       { label: "Crucifixo / voador / crossover", chip: "Crucifixo/voador", question: "padrão de crucifixo", tracker: "ombro", muscles: "peitoral (deltoide anterior secundário)" },
+  crucifixo_inverso:{ label: "Crucifixo inverso", chip: "Crucifixo inverso", question: "padrão de crucifixo inverso", tracker: "ombro", muscles: "deltoide posterior e trapézio médio" },
+  facepull:        { label: "Facepull", chip: "Facepull", question: "padrão de facepull", tracker: "elbow", muscles: "deltoide posterior e trapézio (manguito rotador)" },
+  legpress:        { label: "Leg press", chip: "Leg press", question: "padrão de leg press", tracker: "knee", muscles: "quadríceps e glúteos (posteriores secundários)" },
+  extensora:       { label: "Cadeira extensora / banco extensor", chip: "Extensora", question: "padrão de cadeira extensora", tracker: "knee", muscles: "quadríceps" },
+  flexora:         { label: "Mesa / cadeira / banco flexor", chip: "Flexora", question: "padrão de flexora", tracker: "knee", muscles: "posteriores de coxa (panturrilha secundária)" },
+  afundo:          { label: "Afundo / búlgaro", chip: "Afundo/búlgaro", question: "padrão de afundo", tracker: "knee", muscles: "quadríceps e glúteos" },
+  panturrilha:     { label: "Panturrilha (em pé, no leg, sóleo)", chip: "Panturrilha", question: "padrão de panturrilha", tracker: "tornozelo", muscles: "panturrilhas (gastrocnêmio e sóleo)" },
+  pelvica:         { label: "Elevação pélvica / hip thrust", chip: "Elevação pélvica", question: "padrão de elevação pélvica", tracker: "hip", muscles: "glúteos (posteriores secundários)" },
+  gluteo:          { label: "Glúteo na máquina / polia (kickback)", chip: "Glúteo máquina/polia", question: "padrão de glúteo", tracker: "hip", muscles: "glúteos" },
+  lombar:          { label: "Extensão de tronco / banco lombar", chip: "Banco lombar", question: "padrão de extensão de tronco", tracker: "hip", muscles: "lombar e glúteos (posteriores secundários)" },
+  abdominal:       { label: "Abdominal supra / completo / canivete", chip: "Abdominal supra", question: "padrão de abdominal", tracker: "tronco", muscles: "abdômen (reto abdominal)" },
+  abdominal_infra: { label: "Abdominal infra (elevação de pernas)", chip: "Abdominal infra", question: "padrão de abdominal infra", tracker: "hip", muscles: "abdômen (flexores de quadril secundários)" },
+  outro:           { label: "Outro exercício (análise genérica)", chip: "Outro / não sei", question: "outro exercício", tracker: null, muscles: null }
+};
+function muscleLegendText() {
+  var pattern = effectivePattern();
+  if (pattern && PATTERNS[pattern] && PATTERNS[pattern].muscles) {
+    return "Músculos em destaque: " + PATTERNS[pattern].muscles +
+      ". Ilustração dos grupos principais do padrão — não é medição de ativação muscular (EMG).";
+  }
+  return "Sem destaque muscular por enquanto: ele aparece quando um padrão é sugerido ou escolhido — nunca por chute. É ilustração dos grupos principais, não medição de ativação (EMG).";
+}
+var VARIATIONS = {
+  livre: "Livre",
+  maquina: "Máquina guiada",
+  outra: "Outra variação"
+};
+var TRACKER_CFGS = {
+  knee:  { enterFlex: 142, exitExt: 158, minDepth: 132 },
+  hip:   { enterFlex: 150, exitExt: 162, minDepth: 140 },
+  elbow: { enterFlex: 125, exitExt: 150, minDepth: 118 },
+  salto: { enterFlex: 160, exitExt: 169, minDepth: 154, minDuration: 0.28 },
+  // ombro: sinal = 180 - angulo quadril-ombro-cotovelo (braco ao lado ~170,
+  // braco na altura do ombro ~90). Eleva ate ~60-90 graus de abducao/flexao.
+  ombro: { enterFlex: 118, exitExt: 148, minDepth: 108 },
+  // tornozelo: sinal = 180 - angulo joelho-tornozelo-ponta do pe (neutro ~90,
+  // flexao plantar na ponta do pe ~130-150).
+  tornozelo: { enterFlex: 68, exitExt: 92, minDepth: 58 },
+  // tronco: sinal = inclinacao do tronco (deitado ~85, supra sobe pra ~45).
+  tronco: { enterFlex: 62, exitExt: 80, minDepth: 54 }
+};
+
+/* ---------- Elementos (ids mv-*) ---------- */
+function $(id){ return document.getElementById(id); }
+var fileInput = $("mv-file"), fileNameEl = $("mv-file-name");
+var statusEl = $("mv-status"), statusText = $("mv-status-text"), retryBtn = $("mv-retry");
+var stage = $("mv-stage"), stageEmpty = $("mv-stage-empty");
+var video = $("mv-video"), canvas = $("mv-overlay"), ctx = canvas.getContext("2d");
+var detectHint = $("mv-detect-hint");
+var elKnee = $("mv-angle-knee"), elHip = $("mv-angle-hip"), elTrunk = $("mv-angle-trunk"), elElbow = $("mv-angle-elbow");
+var elReps = $("mv-rep-count"), sideLine = $("mv-side-line");
+var btnPlay = $("mv-btn-play"), btnRestart = $("mv-btn-restart"), btnChange = $("mv-btn-change");
+var summaryBody = $("mv-summary-body"), patternBody = $("mv-pattern-body");
+var muscleLegend = $("mv-muscle-legend");
+var btnPdf = $("mv-btn-pdf"), btnWpp = $("mv-btn-wpp"), shareFeedback = $("mv-share-feedback");
+
+/* ---------- Estado ---------- */
+var pose = null, poseReady = false, poseLoading = false, busy = false;
+var objectUrl = null, hasVideo = false, loopRunning = false, processErrorShown = false;
+var currentSide = null, sideFrames = { esquerdo: 0, direito: 0 };
+var smoothed = { knee: null, hip: null, trunk: null, elbow: null, ombro: null, tornozelo: null };
+var overall = null, hasData = false;
+var trackers = null, primaryTracker = null, samples = [], lastClassifyCheck = 0;
+var patternState = "waiting", suggestedPattern = null, suggestedAlternatives = [];
+var chosenPattern = null, variation = null;
+var lastLm = null, lastSide = null;
+
+function freshTrackers(){
+  return {
+    knee: createCycleTracker(TRACKER_CFGS.knee),
+    hip: createCycleTracker(TRACKER_CFGS.hip),
+    elbow: createCycleTracker(TRACKER_CFGS.elbow),
+    salto: createCycleTracker(TRACKER_CFGS.salto),
+    ombro: createCycleTracker(TRACKER_CFGS.ombro),
+    tornozelo: createCycleTracker(TRACKER_CFGS.tornozelo),
+    tronco: createCycleTracker(TRACKER_CFGS.tronco)
+  };
+}
+trackers = freshTrackers();
+
+function currentReps(){
+  if (primaryTracker) return trackers[primaryTracker].reps;
+  var best = trackers.knee;
+  ["hip", "elbow", "salto", "ombro", "tornozelo", "tronco"].forEach(function(k){
+    if (trackers[k].reps.length > best.reps.length) best = trackers[k];
+  });
+  return best.reps;
+}
+function effectivePattern(){ return chosenPattern || suggestedPattern || null; }
+
+function setStatus(kind, text){
+  statusEl.setAttribute("data-kind", kind);
+  statusText.textContent = text;
+}
+
+/* ---------- Modelo de pose: carrega SO no toque (aba/botao) ---------- */
+function loadScript(src){
+  return new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = function(){ reject(new Error("script")); };
+    document.head.appendChild(s);
+    setTimeout(function(){ reject(new Error("timeout")); }, 30000);
+  });
+}
+
+function initPose(){
+  if (poseLoading || poseReady) return;
+  poseLoading = true;
+  retryBtn.classList.remove("show");
+  setStatus("loading", "Carregando o modelo de pose… (só o modelo é baixado; seu vídeo fica no aparelho)");
+  var ensureLib = (typeof window.Pose === "function")
+    ? Promise.resolve()
+    : loadScript(MEDIAPIPE_BASE + "pose.js");
+  ensureLib.then(function(){
+    pose = new window.Pose({
+      locateFile: function(file){ return MEDIAPIPE_BASE + file; }
+    });
+    pose.setOptions({
+      modelComplexity: 1,
+      smoothLandmarks: true,
+      enableSegmentation: false,
+      minDetectionConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+    pose.onResults(onResults);
+    var warm = document.createElement("canvas");
+    warm.width = 128; warm.height = 128;
+    var wctx = warm.getContext("2d");
+    wctx.fillStyle = "#888"; wctx.fillRect(0, 0, 128, 128);
+    return pose.send({ image: warm });
+  }).then(function(){
+    poseReady = true; poseLoading = false;
+    if (hasVideo && !video.paused && !video.ended) {
+      setStatus("analyzing", "Analisando…");
+    } else if (hasVideo) {
+      setStatus("ready", "Modelo pronto. Toque em Reproduzir para analisar.");
+    } else {
+      setStatus("ready", "Modelo pronto. Escolha um vídeo para analisar.");
+    }
+    if (hasVideo) processFrame();
+  }).catch(function(){
+    poseReady = false; poseLoading = false;
+    setStatus("error", "Não consegui carregar o modelo de pose. Confira sua conexão e tente de novo — sem o modelo, não há medição.");
+    retryBtn.classList.add("show");
+  });
+}
+retryBtn.addEventListener("click", initPose);
+
+function chipsHtml(keys, attr) {
+  return "<div class=\"chips\">" + keys.map(function (k) {
+    var label = attr === "data-variation" ? VARIATIONS[k] : PATTERNS[k].chip;
+    var pressed = attr === "data-variation" && variation === k;
+    return "<button type=\"button\" class=\"chip\" " + attr + "=\"" + k + "\"" +
+      (attr === "data-variation" ? " aria-pressed=\"" + pressed + "\"" : "") +
+      ">" + label + "</button>";
+  }).join("") + "</div>";
+}
+function variationHtml() {
+  return "<p class=\"chips-label\">Variação (opcional, 1 toque)</p>" +
+    chipsHtml(["livre", "maquina", "outra"], "data-variation");
+}
+
+function renderPatternCard() {
+  var html = "";
+  if (patternState === "waiting") {
+    html = "<p class=\"waiting\">" + (hasVideo
+      ? "Analisando o movimento… a sugestão do padrão aparece depois de alguns segundos ou repetições."
+      : "Nada pra escolher antes: a análise roda genérica e, depois de alguns segundos de movimento, sugere o padrão mais provável pra você confirmar ou trocar.") + "</p>";
+  } else if (patternState === "suggested") {
+    html = "<p class=\"question\">Parece <span class=\"accent\">" + PATTERNS[suggestedPattern].question +
+      "</span> — é esse exercício?</p>" +
+      "<div class=\"pattern-actions\"><button type=\"button\" class=\"btn primary\" data-confirm=\"1\">Sim, é esse</button></div>" +
+      "<p class=\"chips-label\">Ou troque em 1 toque</p>" +
+      chipsHtml(suggestedAlternatives.concat(["outro"]), "data-pattern") +
+      variationHtml();
+  } else if (patternState === "unknown") {
+    html = "<p class=\"question\">Não identifiquei um padrão claro.</p>" +
+      "<p class=\"waiting\" style=\"margin-top:6px\">A análise segue genérica, sem travar nada. Se quiser, rotule em 1 toque:</p>" +
+      "<p class=\"chips-label\">Rotular como</p>" +
+      chipsHtml(["agachamento", "afundo", "legpress", "extensora", "flexora", "terra", "pelvica", "gluteo", "lombar", "panturrilha", "salto", "flexao", "crucifixo", "desenvolvimento", "elevacao", "remada_alta", "puxar", "puxada", "pulldown", "crucifixo_inverso", "facepull", "rosca", "triceps", "abdominal", "abdominal_infra", "abdominal_obliquo", "outro"], "data-pattern") +
+      variationHtml();
+  } else { // confirmed / chosen
+    var others = Object.keys(PATTERNS).filter(function (k) { return k !== chosenPattern; });
+    html = "<p class=\"chosen\">Exercício: <strong>" + PATTERNS[chosenPattern].label + "</strong></p>" +
+      "<p class=\"chips-label\">Trocar o rótulo</p>" +
+      chipsHtml(others, "data-pattern") +
+      variationHtml();
+  }
+  patternBody.innerHTML = html;
+  updateMuscleLegend();
+}
+function updateMuscleLegend() {
+  if (!muscleLegend) return;
+  if (!hasVideo) { muscleLegend.className = "muscle-legend"; muscleLegend.textContent = ""; return; }
+  muscleLegend.className = "muscle-legend show";
+  muscleLegend.innerHTML = "<span class=\"sw\" aria-hidden=\"true\"></span><strong>" +
+    muscleLegendText().split(". Ilustração")[0].split(": ele aparece")[0] + "</strong>" +
+    (muscleLegendText().indexOf(". Ilustração") > -1
+      ? ". Ilustração" + muscleLegendText().split(". Ilustração")[1]
+      : ": ele aparece" + muscleLegendText().split(": ele aparece")[1]);
+}
+
+patternBody.addEventListener("click", function (ev) {
+  var btn = ev.target.closest ? ev.target.closest("button") : null;
+  if (!btn) return;
+  if (btn.hasAttribute("data-confirm")) {
+    chosenPattern = suggestedPattern;
+    patternState = "confirmed";
+  } else if (btn.hasAttribute("data-pattern")) {
+    // Rotulo manual: as reps ja foram contadas em paralelo por todos os
+    // sinais; o resumo passa a usar o sinal do padrao escolhido.
+    chosenPattern = btn.getAttribute("data-pattern");
+    patternState = "confirmed";
+    if (PATTERNS[chosenPattern] && PATTERNS[chosenPattern].tracker) {
+      primaryTracker = PATTERNS[chosenPattern].tracker;
+    }
+  } else if (btn.hasAttribute("data-variation")) {
+    var v = btn.getAttribute("data-variation");
+    variation = variation === v ? null : v;
+  } else {
+    return;
+  }
+  renderPatternCard();
+  renderSummary();
+  redrawOverlay(); // trocar o rotulo muda o destaque na hora, mesmo pausado
+});
+
+function maybeClassify(isFinal) {
+  if (patternState === "suggested" || patternState === "confirmed") return;
+  if (samples.length < 20) {
+    if (isFinal && hasData) { patternState = "unknown"; lockPrimaryFallback(); renderPatternCard(); }
+    return;
+  }
+  var span = samples[samples.length - 1].t - samples[0].t;
+  var anyRep = trackers.knee.reps.length + trackers.hip.reps.length + trackers.elbow.reps.length + trackers.salto.reps.length + trackers.ombro.reps.length + trackers.tornozelo.reps.length + trackers.tronco.reps.length > 0;
+  if (!isFinal && (span < 4 || (!anyRep && span < 8))) return;
+  var ori = summarizeOrientation(samples);
+  var classSamples = samples;
+  if (ori && ori.rotating) {
+    var seg = samples.filter(function (x) { return x.view === ori.predominant; });
+    if (seg.length >= 20) classSamples = seg;
+  }
+  var result = classifyPattern(classSamples);
+  if (result.pattern) {
+    var trackerKey = PATTERNS[result.pattern].tracker;
+    // Wait for at least one full rep of that pattern, unless time is up.
+    if (!isFinal && trackers[trackerKey].reps.length === 0 && span < 8) return;
+    suggestedPattern = result.pattern;
+    suggestedAlternatives = result.alternatives;
+    patternState = "suggested";
+    if (!primaryTracker) primaryTracker = trackerKey;
+    renderPatternCard();
+    renderSummary();
+  } else if (isFinal) {
+    patternState = "unknown";
+    lockPrimaryFallback();
+    renderPatternCard();
+    renderSummary();
+  }
+}
+function lockPrimaryFallback() {
+  if (primaryTracker) return;
+  var best = "knee";
+  ["hip", "elbow", "salto", "ombro", "tornozelo", "tronco"].forEach(function (k) {
+    if (trackers[k].reps.length > trackers[best].reps.length) best = k;
+  });
+  primaryTracker = best;
+}
+
+fileInput.addEventListener("change", function () {
+  var file = fileInput.files && fileInput.files[0];
+  fileInput.value = "";
+  if (!file) return;
+  var looksVideo = (file.type && file.type.indexOf("video/") === 0) ||
+    /\.(mp4|mov|m4v|webm)$/i.test(file.name || "");
+  if (!looksVideo) {
+    setStatus("error", "Esse arquivo não parece um vídeo. Escolha um vídeo da galeria (MP4 ou MOV).");
+    return;
+  }
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = URL.createObjectURL(file);
+  fileNameEl.textContent = file.name;
+  resetAnalysis();
+  hasVideo = true;
+  processErrorShown = false;
+  video.src = objectUrl;
+  video.load();
+  stage.classList.add("show");
+  stageEmpty.style.display = "none";
+  btnPlay.disabled = false; btnRestart.disabled = false; btnChange.disabled = false;
+  setStatus("loading", poseReady ? "Carregando o vídeo…" : "Carregando o modelo de pose e o vídeo…");
+});
+
+video.addEventListener("loadedmetadata", function () {
+  var w = video.videoWidth, h = video.videoHeight;
+  if (w > 0 && h > 0) {
+    stage.style.setProperty("--ar", String(w / h));
+    var scale = Math.min(1, 1280 / Math.max(w, h));
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+  }
+  if (poseReady) setStatus("ready", "Vídeo pronto. Toque em Reproduzir para analisar.");
+  processFrame();
+  // Try to start right away; if the browser blocks it, the button is there.
+  var p = video.play();
+  if (p && p.catch) p.catch(function () {
+    if (poseReady) setStatus("ready", "Vídeo pronto. Toque em Reproduzir para analisar.");
+  });
+});
+
+video.addEventListener("error", function () {
+  if (!hasVideo) return;
+  setStatus("error", "Este navegador não conseguiu abrir esse vídeo (formato não suportado). Tente um MP4 — ou abra esta página no iPhone, que lê os vídeos da galeria.");
+}, true);
+
+video.addEventListener("play", function () {
+  btnPlay.textContent = "Pausar";
+  if (poseReady) setStatus("analyzing", "Analisando…");
+  startLoop();
+});
+video.addEventListener("pause", function () {
+  btnPlay.textContent = "Reproduzir";
+  if (poseReady && !video.ended) setStatus("ready", "Pausado. Toque em Reproduzir para continuar.");
+});
+video.addEventListener("ended", function () {
+  btnPlay.textContent = "Reproduzir de novo";
+  maybeClassify(true);
+  var main = primaryTracker ? trackers[primaryTracker] : null;
+  var incomplete = main && main.phase === "down" && main.current &&
+    main.current.minSignal <= main.cfg.minDepth;
+  setStatus("done", incomplete
+    ? "Análise concluída. A última repetição ficou incompleta no vídeo e não foi contada — veja o resumo."
+    : "Análise concluída — veja o resumo abaixo.");
+  renderSummary();
+});
+video.addEventListener("seeked", function () {
+  smoothed = { knee: null, hip: null, trunk: null, elbow: null, ombro: null, tornozelo: null };
+  processFrame();
+});
+
+/* ---------- Controls ---------- */
+btnPlay.addEventListener("click", function () {
+  if (!hasVideo) return;
+  if (video.ended) { resetAnalysis(); video.currentTime = 0; }
+  if (video.paused) {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {
+      setStatus("error", "O navegador bloqueou a reprodução. Toque de novo em Reproduzir.");
+    });
+  } else {
+    video.pause();
+  }
+});
+btnRestart.addEventListener("click", function () {
+  if (!hasVideo) return;
+  resetAnalysis();
+  renderSummary();
+  video.currentTime = 0;
+  var p = video.play();
+  if (p && p.catch) p.catch(function () { /* status handled by pause state */ });
+});
+btnChange.addEventListener("click", function () { fileInput.click(); });
+
+function startLoop() {
+  if (loopRunning) return;
+  loopRunning = true;
+  var step = function () {
+    if (video.paused || video.ended) { loopRunning = false; return; }
+    processFrame();
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(step);
+    else requestAnimationFrame(step);
+  };
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(step);
+  else requestAnimationFrame(step);
+}
+
+function processFrame() {
+  if (!poseReady || !pose || busy || !hasVideo || video.readyState < 2) return;
+  busy = true;
+  pose.send({ image: video }).then(function () {
+    busy = false;
+  }).catch(function () {
+    busy = false;
+    if (!processErrorShown) {
+      processErrorShown = true;
+      setStatus("error", "A análise falhou neste aparelho/navegador. Tente de novo ou use um vídeo mais curto e em menor resolução.");
+    }
+  });
+}
+
+/* ---------- Results: draw + measure ---------- */
+function sideVisibility(lm, side) {
+  var idx = SIDES[side];
+  return (lm[idx.shoulder].visibility || 0) + (lm[idx.hip].visibility || 0) +
+         (lm[idx.knee].visibility || 0) + (lm[idx.ankle].visibility || 0);
+}
+
+function pickSide(lm) {
+  var left = sideVisibility(lm, "esquerdo");
+  var right = sideVisibility(lm, "direito");
+  var best = left >= right ? "esquerdo" : "direito";
+  if (!currentSide) return best;
+  // Stickiness: only switch if the other side is clearly more visible.
+  var cur = currentSide === "esquerdo" ? left : right;
+  var other = currentSide === "esquerdo" ? right : left;
+  if (other > cur + 0.35) return best;
+  return currentSide;
+}
+
+function smooth(key, value) {
+  if (value === null) return smoothed[key];
+  if (smoothed[key] === null) smoothed[key] = value;
+  else smoothed[key] = smoothed[key] + 0.4 * (value - smoothed[key]);
+  return smoothed[key];
+}
+
+function onResults(results) {
+  var lm = results && results.poseLandmarks;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!lm || !lm.length) {
+    if (hasVideo && !video.paused) detectHint.classList.add("show");
+    return;
+  }
+  detectHint.classList.remove("show");
+  currentSide = pickSide(lm);
+  sideFrames[currentSide]++;
+  lastLm = lm; lastSide = currentSide;
+  drawMuscles(lm, currentSide);
+  drawSkeleton(lm, currentSide);
+
+  var idx = SIDES[currentSide];
+  var shoulder = lm[idx.shoulder], hip = lm[idx.hip], knee = lm[idx.knee], ankle = lm[idx.ankle];
+  var elbow = lm[idx.elbow], wrist = lm[idx.wrist], heel = lm[idx.heel], toe = lm[idx.toe];
+  var wl = results.poseWorldLandmarks;
+  function ang3(a, b, c, fb) {
+    if (wl && wl.length > 32) { var v = angleDeg3(wl[a], wl[b], wl[c]); if (v !== null) return v; }
+    return fb;
+  }
+  var orient = orientationFromLandmarks(lm, canvas.height ? canvas.width / canvas.height : 1);
+  var view = orient ? orient.view : null;
+  var kneeA = smooth("knee", ang3(idx.hip, idx.knee, idx.ankle, angleDeg(hip, knee, ankle)));
+  var hipA = smooth("hip", ang3(idx.shoulder, idx.hip, idx.knee, angleDeg(shoulder, hip, knee)));
+  // Tronco sagital so faz sentido de lado/diagonal; de frente/costas o 2D
+  // mediria inclinacao lateral. Com world landmarks, inclinacao 3D do tronco.
+  var trunkRaw = trunkDeg(hip, shoulder);
+  if (wl && wl.length > 32) {
+    var sm = { x:(wl[11].x+wl[12].x)/2, y:(wl[11].y+wl[12].y)/2, z:(wl[11].z+wl[12].z)/2 };
+    var hm = { x:(wl[23].x+wl[24].x)/2, y:(wl[23].y+wl[24].y)/2, z:(wl[23].z+wl[24].z)/2 };
+    var tv = angleDeg3({x:hm.x, y:hm.y-1, z:hm.z}, hm, sm);
+    if (tv !== null) trunkRaw = tv;
+  }
+  var trunkA = smooth("trunk", trunkRaw);
+  var elbowA = smooth("elbow", ang3(idx.shoulder, idx.elbow, idx.wrist, angleDeg(shoulder, elbow, wrist)));
+  var ombroA = smooth("ombro", ang3(idx.hip, idx.shoulder, idx.elbow, angleDeg(hip, shoulder, elbow)));
+  var tornozeloA = smooth("tornozelo", ang3(idx.knee, idx.ankle, idx.toe, angleDeg(knee, ankle, toe)));
+  // Medidas de frente: valgo (joelho pra dentro da linha quadril-tornozelo,
+  // fracao da largura do quadril) e inclinacao ombros/quadril (simetria).
+  var valgo = null, shoulderTilt = null, hipTilt = null;
+  if (view === "frente" || view === "costas") {
+    var hipW = Math.abs(lm[24].x - lm[23].x);
+    if (hipW > 0.02) {
+      function valg(h, k, a, sgn) {
+        var lineX = h.x + (a.x - h.x) * ((k.y - h.y) / ((a.y - h.y) || 1));
+        return sgn * (k.x - lineX) / hipW;
+      }
+      valgo = Math.max(valg(lm[23], lm[25], lm[27], 1), valg(lm[24], lm[26], lm[28], -1));
+    }
+    shoulderTilt = Math.atan2(lm[12].y - lm[11].y, Math.abs(lm[12].x - lm[11].x) || 1) * 180 / Math.PI;
+    hipTilt = Math.atan2(lm[24].y - lm[23].y, Math.abs(lm[24].x - lm[23].x) || 1) * 180 / Math.PI;
+  }
+  if (kneeA === null || hipA === null || trunkA === null || elbowA === null) return;
+  if (ombroA === null) ombroA = 0;
+  if (tornozeloA === null) tornozeloA = 90;
+
+  // Wrist height relative to the shoulder, in torso lengths (>0 = above).
+  var torsoLen = Math.hypot(shoulder.x - hip.x, shoulder.y - hip.y);
+  var wristRel = torsoLen > 0 ? (shoulder.y - wrist.y) / torsoLen : 0;
+
+  // Knee advance past the toes, as a fraction of foot length.
+  // Only when the foot is reliably visible; otherwise null (omitted).
+  var kneeAdvance = null;
+  var footLen = Math.abs(toe.x - heel.x);
+  if (footLen > 0.01 && (toe.visibility || 0) >= 0.5 &&
+      (heel.visibility || 0) >= 0.5 && (knee.visibility || 0) >= 0.5) {
+    var dir = toe.x >= heel.x ? 1 : -1;
+    kneeAdvance = (knee.x - toe.x) * dir / footLen;
+  }
+  var hipKneeReliable = (hip.visibility || 0) >= 0.5 && (knee.visibility || 0) >= 0.5;
+
+  hasData = true;
+  elKnee.textContent = String(Math.round(kneeA));
+  elHip.textContent = String(Math.round(hipA));
+  elTrunk.textContent = String(Math.round(trunkA));
+  elElbow.textContent = String(Math.round(elbowA));
+  sideLine.innerHTML = "Posição da câmera: <strong>" + (view ? VIEW_LABELS[view] : "—") + "</strong> · lado analisado: <strong>" + currentSide + "</strong> (o mais visível)";
+
+  if (!overall) overall = { minKnee: kneeA, minHip: hipA, maxTrunk: trunkA, minElbow: elbowA };
+  overall.minKnee = Math.min(overall.minKnee, kneeA);
+  overall.minHip = Math.min(overall.minHip, hipA);
+  overall.maxTrunk = Math.max(overall.maxTrunk, trunkA);
+  overall.minElbow = Math.min(overall.minElbow, elbowA);
+
+  if (!video.paused && !video.ended) {
+    var stats = {
+      knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel,
+      ombro: ombroA, tornozelo: tornozeloA,
+      hipBelowKnee: hipKneeReliable ? hip.y - knee.y : null,
+      kneeAdvance: kneeAdvance, view: view, valgo: valgo,
+      shoulderTilt: shoulderTilt, hipTilt: hipTilt
+    };
+    var t = video.currentTime;
+    var repsBefore = currentReps().length;
+    trackers.knee.feed(kneeA, stats, t);
+    trackers.hip.feed(hipA, stats, t);
+    trackers.elbow.feed(elbowA, stats, t);
+    trackers.salto.feed(kneeA, stats, t);
+    trackers.ombro.feed(180 - ombroA, stats, t);
+    trackers.tornozelo.feed(180 - tornozeloA, stats, t);
+    trackers.tronco.feed(trunkA, stats, t);
+    if (samples.length < 4000) {
+      // Posicao da mao/cotovelo em relacao ao ombro, no sentido para onde o
+      // corpo olha (pe/nariz): separa remada (cotovelo atras do ombro) de
+      // empurrar. Sem leitura de direcao, vai null e o puxar fica manual.
+      var facingSign = 0;
+      if (footLen > 0.015 && (toe.visibility || 0) >= 0.5 && (heel.visibility || 0) >= 0.5) {
+        facingSign = toe.x >= heel.x ? 1 : -1;
+      } else if (lm[0] && (lm[0].visibility || 0) >= 0.5 && Math.abs(lm[0].x - shoulder.x) > 0.02) {
+        facingSign = lm[0].x > shoulder.x ? 1 : -1;
+      }
+      samples.push({
+        t: t, knee: kneeA, hip: hipA, trunk: trunkA, elbow: elbowA, wristRel: wristRel,
+        ombro: ombroA, tornozelo: tornozeloA,
+        elbowRel: (facingSign && torsoLen > 0) ? facingSign * (elbow.x - shoulder.x) / torsoLen : null,
+        handRel: (facingSign && torsoLen > 0) ? facingSign * (wrist.x - shoulder.x) / torsoLen : null,
+        view: view, valgo: valgo, shoulderTilt: shoulderTilt, hipTilt: hipTilt
+      });
+    }
+    elReps.textContent = String(currentReps().length);
+    if (currentReps().length !== repsBefore) renderSummary();
+    if (samples.length - lastClassifyCheck >= 30) {
+      lastClassifyCheck = samples.length;
+      maybeClassify(false);
+    }
+  }
+}
+
+// Glow vermelho translucido e sutil sob o esqueleto: acompanha o padrao
+// confirmado (ou o sugerido, antes da confirmacao); sem padrao, nada.
+function drawMuscles(lm, side) {
+  var W = canvas.width, H = canvas.height;
+  if (!W || !H) return;
+  var regions = muscleRegions(effectivePattern(), lm, side, W / H);
+  ctx.lineCap = "round";
+  regions.forEach(function (r) {
+    if (r.kind === "segment") {
+      [[1.9, 0.35], [1, 1], [0.55, 0.9]].forEach(function (layer) {
+        ctx.strokeStyle = "rgba(227,6,19," + (r.alpha * layer[1]).toFixed(3) + ")";
+        ctx.lineWidth = Math.max(2, r.width * H * layer[0]);
+        ctx.beginPath();
+        ctx.moveTo(r.x1 * W, r.y1 * H);
+        ctx.lineTo(r.x2 * W, r.y2 * H);
+        ctx.stroke();
+      });
+    } else {
+      var rxPx = Math.max(3, r.rx * H), ryPx = Math.max(3, r.ry * H);
+      ctx.save();
+      ctx.translate(r.cx * W, r.cy * H);
+      ctx.rotate(r.rot || 0);
+      ctx.scale(1, ryPx / rxPx);
+      var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rxPx);
+      grad.addColorStop(0, "rgba(227,6,19," + r.alpha.toFixed(3) + ")");
+      grad.addColorStop(0.7, "rgba(227,6,19," + (r.alpha * 0.55).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(227,6,19,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rxPx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+}
+function redrawOverlay() {
+  if (!lastLm || !lastSide) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawMuscles(lastLm, lastSide);
+  drawSkeleton(lastLm, lastSide);
+}
+
+function drawSkeleton(lm, side) {
+  var W = canvas.width, H = canvas.height;
+  var idx = SIDES[side];
+  var highlight = {};
+  [idx.shoulder, idx.hip, idx.knee, idx.ankle].forEach(function (i) { highlight[i] = true; });
+  ctx.lineCap = "round";
+  CONNECTIONS.forEach(function (pair) {
+    var a = lm[pair[0]], b = lm[pair[1]];
+    if (!a || !b) return;
+    if ((a.visibility || 0) < 0.25 || (b.visibility || 0) < 0.25) return;
+    var hot = highlight[pair[0]] && highlight[pair[1]];
+    ctx.strokeStyle = hot ? "rgba(255,53,36,0.95)" : "rgba(255,255,255,0.55)";
+    ctx.lineWidth = Math.max(2, W * (hot ? 0.009 : 0.005));
+    ctx.beginPath();
+    ctx.moveTo(a.x * W, a.y * H);
+    ctx.lineTo(b.x * W, b.y * H);
+    ctx.stroke();
+  });
+  lm.forEach(function (p, i) {
+    if ((p.visibility || 0) < 0.25) return;
+    ctx.fillStyle = highlight[i] ? "#ff3524" : "rgba(255,255,255,0.85)";
+    ctx.beginPath();
+    ctx.arc(p.x * W, p.y * H, Math.max(2.5, W * (highlight[i] ? 0.011 : 0.007)), 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function resetAnalysis() {
+  trackers = freshTrackers(); primaryTracker = null;
+  samples = []; lastClassifyCheck = 0;
+  patternState = "waiting"; suggestedPattern = null; suggestedAlternatives = [];
+  chosenPattern = null; variation = null;
+  overall = null; hasData = false; currentSide = null; lastLm = null; lastSide = null;
+  sideFrames = { esquerdo: 0, direito: 0 };
+  smoothed = { knee: null, hip: null, trunk: null, elbow: null, ombro: null, tornozelo: null };
+  elKnee.textContent = "—"; elHip.textContent = "—"; elTrunk.textContent = "—"; elElbow.textContent = "—";
+  elReps.textContent = "0";
+  renderPatternCard();
+  sideLine.innerHTML = "Posição da câmera: <strong>—</strong> · lado analisado: <strong>—</strong>";
+  detectHint.classList.remove("show");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  shareFeedback.textContent = "";
+  pendingShareFile = null;
+  if (typeof mvPrebuildKey !== "undefined") mvPrebuildKey = "";
+  btnPdf.disabled = true; btnWpp.disabled = true;
+  renderSummary();
+}
+
+function fmt(n) { return String(Math.round(n)); }
+function fmtTime(s) { return s.toFixed(1).replace(".", ",") + " s"; }
+function dominantSide() {
+  if (!sideFrames.esquerdo && !sideFrames.direito) return null;
+  return sideFrames.esquerdo >= sideFrames.direito ? "esquerdo" : "direito";
+}
+
+function patternLabelText() {
+  if (chosenPattern) return PATTERNS[chosenPattern].label;
+  if (suggestedPattern) return PATTERNS[suggestedPattern].label + " (sugerido automaticamente, não confirmado)";
+  return "não identificado (análise genérica)";
+}
+
+function rangeText(values, unit) {
+  var lo = Math.min.apply(null, values), hi = Math.max.apply(null, values);
+  return Math.round(lo) === Math.round(hi)
+    ? fmt(lo) + unit
+    : fmt(lo) + unit + " a " + fmt(hi) + unit;
+}
+function avg(values) {
+  return values.reduce(function (a, b) { return a + b; }, 0) / values.length;
+}
+
+// Descriptive, pattern-based reading. No score, no right/wrong:
+// measured facts + labeled reference framing; verdict is the coach's.
+function descriptiveLines() {
+  var reps = currentReps();
+  var pattern = effectivePattern();
+  var lines = [];
+  if (!reps.length) return lines;
+  function col(fn) { return reps.map(fn); }
+  var descent = avg(col(function (r) { return r.descent; }));
+  var ascent = avg(col(function (r) { return r.ascent; }));
+  var oLine = orientationLine();
+  if (oLine) lines.push(oLine);
+  frontLines().forEach(function (l) { lines.push(l); });
+
+  if (pattern === "agachamento") {
+    lines.push("Profundidade: joelho chegou a " + rangeText(col(function (r) { return r.minKnee; }), "°") +
+      " e quadril a " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (referência de leitura: 180° = estendido; quanto menor, maior a flexão).");
+    var hipKnee = reps.map(function (r) { return r.extreme.hipBelowKnee; })
+      .filter(function (v) { return v !== null && v !== undefined; });
+    if (hipKnee.length) {
+      var hk = median(hipKnee);
+      lines.push("No ponto mais baixo, o quadril ficou " +
+        (hk > 0.02 ? "abaixo do nível do joelho" : hk < -0.02 ? "acima do nível do joelho" : "aproximadamente no nível do joelho") +
+        " (referência: quadril no nível do joelho ≈ paralelo).");
+    }
+    lines.push("Tronco no ponto mais baixo: " +
+      rangeText(col(function (r) { return r.extreme.trunk; }), "°") + " de inclinação.");
+    var adv = reps.map(function (r) { return r.extreme.kneeAdvance; })
+      .filter(function (v) { return v !== null && v !== undefined; });
+    if (adv.length) {
+      var a = median(adv);
+      lines.push(a > 0.02
+        ? "Avanço do joelho: passou da ponta do pé por cerca de " + Math.round(a * 100) + "% do comprimento do pé."
+        : "Avanço do joelho: não passou da ponta do pé neste vídeo.");
+    } else {
+      lines.push("Avanço do joelho em relação ao pé: não deu pra medir (pé pouco visível neste vídeo).");
+    }
+    if (reps.length >= 2) {
+      var depths = col(function (r) { return r.minKnee; });
+      lines.push("Consistência: a profundidade (joelho) variou " +
+        fmt(Math.max.apply(null, depths) - Math.min.apply(null, depths)) +
+        "° entre a repetição mais rasa e a mais funda.");
+    }
+  } else if (pattern === "terra") {
+    lines.push("Dobradiça: quadril chegou a " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (referência de leitura: 180° = estendido; quanto menor, maior a flexão de quadril).");
+    lines.push("Joelho durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxKnee - r.minKnee; }))) +
+      "° por repetição (pouca variação = joelho mais fixo, como se espera na dobradiça).");
+    lines.push("Inclinação máxima do tronco: " +
+      rangeText(col(function (r) { return r.maxTrunk; }), "°") + ".");
+    if (reps.length >= 2) {
+      var hips = col(function (r) { return r.minHip; });
+      lines.push("Consistência: o menor ângulo de quadril variou " +
+        fmt(Math.max.apply(null, hips) - Math.min.apply(null, hips)) + "° entre as repetições.");
+    }
+  } else if (pattern === "desenvolvimento") {
+    var w = median(col(function (r) { return r.maxWristRel; }));
+    lines.push("Altura dos pulsos: chegaram " +
+      (w > 0.75 ? "acima do nível da cabeça (estimativa 2D)" : "acima dos ombros") +
+      " no topo do movimento.");
+    lines.push("Cotovelo: variou de " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " (embaixo) a " + rangeText(col(function (r) { return r.maxElbow; }), "°") + " (no topo).");
+    var trunkVar = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVar <= 8
+      ? "Tronco: ficou praticamente parado durante a subida (variação média de " + fmt(trunkVar) + "°)."
+      : "Tronco: inclinou até " + rangeText(col(function (r) { return r.maxTrunk; }), "°") +
+        " durante o movimento (variação média de " + fmt(trunkVar) + "°) — possível compensação, veredito do personal.");
+  } else if (pattern === "flexao") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na descida e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
+      " na subida (referência de leitura: 180° = braço estendido).");
+    var trunkVarF = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarF) + "° por repetição" +
+      (trunkVarF <= 8 ? " (praticamente parado)." : "."));
+    if (reps.length >= 2) {
+      var elbows = col(function (r) { return r.minElbow; });
+      lines.push("Consistência: a profundidade (cotovelo) variou " +
+        fmt(Math.max.apply(null, elbows) - Math.min.apply(null, elbows)) + "° entre as repetições.");
+    }
+  } else if (pattern === "puxar" || pattern === "puxada") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na puxada e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
+      " no retorno (referência de leitura: 180° = braço estendido).");
+    var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarP) + "° por repetição" +
+      (trunkVarP <= 8 ? " (praticamente parado, como se espera puxando)." :
+        " — tronco balançando junto pode tirar trabalho das costas, veredito do personal."));
+    if (reps.length >= 2) {
+      var elbowsP = col(function (r) { return r.minElbow; });
+      lines.push("Consistência: a profundidade da puxada (cotovelo) variou " +
+        fmt(Math.max.apply(null, elbowsP) - Math.min.apply(null, elbowsP)) + "° entre as repetições.");
+    }
+  } else if (pattern === "salto") {
+    var totalT = reps.reduce(function (a, r) { return a + r.duration; }, 0);
+    lines.push("Saltos contados: " + reps.length +
+      (totalT > 0 ? " (ritmo medio de " + Math.round(reps.length / totalT * 60) + " saltos/min nas repeticoes contadas)" : "") + ".");
+    lines.push("Joelho em cada pouso: chegou a " + rangeText(col(function (r) { return r.minKnee; }), "°") +
+      " (referência: 180° = estendido; pouso mais macio flexiona mais).");
+    lines.push("Tronco: inclinacao maxima de " + rangeText(col(function (r) { return r.maxTrunk; }), "°") +
+      " (0° = ereto).");
+  } else if (pattern === "rosca") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na subida e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
+      " na descida (referência: 180° = braço estendido).");
+    var trunkVarR = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarR) + "° por repetição" +
+      (trunkVarR <= 8 ? " (praticamente parado, sem roubar com o corpo)." : " — balanço de tronco pode roubar trabalho do bíceps, veredito do personal."));
+  } else if (pattern === "triceps") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na flexão e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") +
+      " na extensão (referência: 180° = braço estendido; extensão completa trava perto do fim).");
+    var trunkVarT = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarT) + "° por repetição" +
+      (trunkVarT <= 8 ? " (praticamente parado)." : " — balanço de tronco pode roubar trabalho do tríceps, veredito do personal."));
+  } else if (pattern === "elevacao" || pattern === "remada_alta" ||
+             pattern === "crucifixo" || pattern === "crucifixo_inverso") {
+    lines.push("Ombro: o braço subiu até " + rangeText(col(function (r) { return r.maxOmbro; }), "°") +
+      " de elevação em relação ao tronco (referência: 0° = braço ao lado do corpo, 90° = altura do ombro).");
+    lines.push("Cotovelo durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxElbow - r.minElbow; }))) +
+      "° por repetição (pouca variação = cotovelo travado, como se espera nesses isolados).");
+    var trunkVarE = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarE <= 8
+      ? "Tronco: praticamente parado (variação média de " + fmt(trunkVarE) + "°), sem impulso."
+      : "Tronco: balançou em média " + fmt(trunkVarE) + "° por repetição — possível impulso roubando do deltoide, veredito do personal.");
+    if (pattern === "elevacao" || pattern === "crucifixo" || pattern === "crucifixo_inverso") {
+      lines.push("Ressalva: elevação lateral e crucifixo acontecem no plano frontal; de lateral a amplitude é subestimada — filmar de frente lê melhor esse padrão.");
+    }
+  } else if (pattern === "facepull") {
+    lines.push("Cotovelo: chegou a " + rangeText(col(function (r) { return r.minElbow; }), "°") +
+      " na puxada e a " + rangeText(col(function (r) { return r.maxElbow; }), "°") + " no retorno.");
+    lines.push("Ombro: braço chegou a " + rangeText(col(function (r) { return r.maxOmbro; }), "°") +
+      " de elevação (referência: 90° = cotovelo na altura do ombro).");
+  } else if (pattern === "legpress" || pattern === "afundo") {
+    lines.push("Profundidade: joelho chegou a " + rangeText(col(function (r) { return r.minKnee; }), "°") +
+      " e quadril a " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (referência: 180° = estendido; quanto menor, maior a flexão).");
+    if (reps.length >= 2) {
+      var depthsL = col(function (r) { return r.minKnee; });
+      lines.push("Consistência: a profundidade (joelho) variou " +
+        fmt(Math.max.apply(null, depthsL) - Math.min.apply(null, depthsL)) + "° entre as repetições.");
+    }
+    if (pattern === "afundo") {
+      lines.push("Tronco: inclinação máxima de " + rangeText(col(function (r) { return r.maxTrunk; }), "°") +
+        " (0° = ereto; mais inclinação desloca ênfase pro glúteo).");
+    }
+  } else if (pattern === "extensora") {
+    lines.push("Joelho: estendeu até " + rangeText(col(function (r) { return r.maxKnee; }), "°") +
+      " e voltou a " + rangeText(col(function (r) { return r.minKnee; }), "°") +
+      " (referência: 180° = extensão completa).");
+    lines.push("Quadril durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxHip ? r.maxHip - r.minHip : 0; }))) + "° (esperado: parado no banco).");
+  } else if (pattern === "flexora") {
+    lines.push("Joelho: flexionou até " + rangeText(col(function (r) { return r.minKnee; }), "°") +
+      " e estendeu até " + rangeText(col(function (r) { return r.maxKnee; }), "°") +
+      " (referência: 180° = estendido).");
+    lines.push("Quadril: menor ângulo de " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (quadril subindo do banco rouba dos posteriores — veredito do personal).");
+  } else if (pattern === "panturrilha") {
+    lines.push("Tornozelo: flexão plantar chegou a " + rangeText(col(function (r) { return r.maxTornozelo; }), "°") +
+      " e a descida a " + rangeText(col(function (r) { return r.minTornozelo; }), "°") +
+      " (referência: ~90° = pé neutro; maior = mais na ponta do pé, menor = calcanhar abaixo).");
+    lines.push("Joelho durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxKnee - r.minKnee; }))) +
+      "° por repetição (pouca variação = joelho firme; joelho dobrando muda a ênfase gastrocnêmio/sóleo).");
+  } else if (pattern === "pelvica" || pattern === "gluteo") {
+    lines.push("Quadril: estendeu até " + rangeText(col(function (r) { return r.maxHip || 0; }), "°") +
+      " no topo e flexionou a " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " embaixo (referência: 180° = quadril totalmente estendido, linha tronco-coxa reta).");
+    lines.push("Joelho durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxKnee - r.minKnee; }))) + "° por repetição.");
+  } else if (pattern === "lombar") {
+    lines.push("Quadril: variou de " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (flexionado) a " + rangeText(col(function (r) { return r.maxHip || 0; }), "°") + " (estendido).");
+    lines.push("Tronco: inclinação máxima de " + rangeText(col(function (r) { return r.maxTrunk; }), "°") +
+      " e mínima de " + rangeText(col(function (r) { return r.minTrunk; }), "°") + ".");
+  } else if (pattern === "abdominal") {
+    lines.push("Tronco: subiu até " + rangeText(col(function (r) { return r.minTrunk; }), "°") +
+      " de inclinação (referência: ~85-90° = deitado; quanto menor, mais o tronco subiu).");
+    lines.push("Quadril: menor ângulo de " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " (flexão de quadril junto indica ajuda dos flexores — veredito do personal).");
+  } else if (pattern === "abdominal_infra") {
+    lines.push("Quadril: flexionou até " + rangeText(col(function (r) { return r.minHip; }), "°") +
+      " na subida das pernas (referência: 180° = pernas estendidas no chão).");
+    lines.push("Joelho durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxKnee - r.minKnee; }))) + "° por repetição.");
+  } else if (pattern === "pulldown") {
+    lines.push("Ombro: o braço desceu de " + rangeText(col(function (r) { return r.maxOmbro; }), "°") +
+      " de elevação até perto do corpo (referência: 0° = braço ao lado, 90° = altura do ombro, acima = braço no alto).");
+    lines.push("Cotovelo durante o movimento: variou em média " +
+      fmt(avg(col(function (r) { return r.maxElbow - r.minElbow; }))) +
+      "° por repetição (pouca variação = cotovelo travado, extensão de ombro pura; dobrar muito vira puxada).");
+    var trunkVarPd = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push("Tronco: variação média de " + fmt(trunkVarPd) + "° por repetição" +
+      (trunkVarPd <= 8 ? " (praticamente parado)." : " — balanço de tronco pode roubar do dorsal, veredito do personal."));
+  } else if (pattern === "abdominal_obliquo") {
+    lines.push("Tronco: subiu até " + rangeText(col(function (r) { return r.minTrunk; }), "°") +
+      " de inclinação (referência: ~85-90° = deitado; quanto menor, mais o tronco subiu).");
+    lines.push("Ressalva: a rotação do tronco acontece no plano transverso; de lateral ela é subestimada — o vídeo junto é quem mostra a rotação de verdade.");
+  } else {
+    lines.push("Menores ângulos por repetição: joelho " +
+      rangeText(col(function (r) { return r.minKnee; }), "°") + ", quadril " +
+      rangeText(col(function (r) { return r.minHip; }), "°") + ", cotovelo " +
+      rangeText(col(function (r) { return r.minElbow; }), "°") + ".");
+    lines.push("Inclinação máxima do tronco: " +
+      rangeText(col(function (r) { return r.maxTrunk; }), "°") + ".");
+  }
+  lines.push("Tempo médio: descida " + fmtTime(descent) + ", subida " + fmtTime(ascent) + " por repetição.");
+  return lines;
+}
+
+function orientationSummary() { return summarizeOrientation(samples); }
+function orientationLine() {
+  var o = orientationSummary();
+  if (!o) return null;
+  var pct = Math.round(o.predominantShare * 100);
+  if (o.rotating) return "A câmera mudou de posição durante o vídeo (girando): a leitura foi feita no trecho predominante, " +
+    VIEW_LABELS[o.predominant] + " (" + pct + "% do vídeo).";
+  return "Posição da câmera identificada: " + VIEW_LABELS[o.predominant] + " (" + pct + "% do vídeo).";
+}
+function frontLines() {
+  var o = orientationSummary();
+  if (!o || (o.predominant !== "frente" && o.predominant !== "costas")) return [];
+  var lines = [];
+  var valgos = samples.filter(function (x) { return typeof x.valgo === "number"; })
+    .map(function (x) { return x.valgo; });
+  if (valgos.length >= 10) {
+    var v95 = percentile(valgos.slice().sort(function(a,b){return a-b;}), 0.95);
+    lines.push(v95 > 0.18
+      ? "De frente dá pra ver o joelho entrando um pouco pra dentro no movimento — o Rubens avalia se é valgo a corrigir."
+      : "De frente, os joelhos acompanharam a linha dos pés, sem entrar pra dentro de forma marcante.");
+  }
+  var tilts = samples.filter(function (x) { return typeof x.shoulderTilt === "number"; })
+    .map(function (x) { return Math.abs(x.shoulderTilt); });
+  if (tilts.length >= 10) {
+    var tMed = median(tilts);
+    lines.push(tMed > 4
+      ? "Os ombros ficaram um pouco inclinados de um lado durante o exercício — vale o Rubens olhar a simetria."
+      : "Ombros nivelados durante o exercício, boa simetria de frente.");
+  }
+  return lines;
+}
+function caveatLines() {
+  var o = orientationSummary();
+  var lines = [];
+  if (o && o.predominant === "lateral") {
+    lines.push("Vista lateral não avalia valgo de joelho nem simetria esquerda-direita — isso exige vista frontal.");
+  } else if (o && (o.predominant === "frente" || o.predominant === "costas")) {
+    lines.push("Vista de frente/costas lê valgo e simetria; profundidade e inclinação de tronco leem melhor de lateral.");
+  } else if (o) {
+    lines.push("Vista diagonal mistura os planos: os números são aproximados e a leitura fina é do Rubens no vídeo.");
+  }
+  if (variation === "maquina") {
+    lines.push("Máquina guiada restringe a trajetória e muda a demanda de tronco e equilíbrio em relação ao livre: mesma família de padrão, interpretação diferente.");
+  }
+  return lines;
+}
+
+// Resumo leigo pra tela do aluno: sem graus nem tabela. O detalhe tecnico
+// completo (angulos por repeticao) vai no PDF, pra leitura do Rubens.
+function layLines() {
+  var reps = currentReps();
+  var pattern = effectivePattern();
+  var lines = [];
+  if (!reps.length) return lines;
+  function col(fn) { return reps.map(fn); }
+  var descent = avg(col(function (r) { return r.descent; }));
+  var ascent = avg(col(function (r) { return r.ascent; }));
+  if (pattern === "agachamento") {
+    var hipKnee = reps.map(function (r) { return r.extreme.hipBelowKnee; })
+      .filter(function (v) { return v !== null && v !== undefined; });
+    if (hipKnee.length) {
+      var hk = median(hipKnee);
+      lines.push(hk > 0.02 ? "Você desceu abaixo da paralela: o quadril passou do nível do joelho no ponto mais baixo."
+        : hk < -0.02 ? "Sua descida ficou acima da paralela: o quadril não chegou ao nível do joelho."
+        : "Você desceu até a paralela: quadril no nível do joelho no ponto mais baixo.");
+    }
+    if (reps.length >= 2) {
+      var depths = col(function (r) { return r.minKnee; });
+      var varD = Math.max.apply(null, depths) - Math.min.apply(null, depths);
+      lines.push(varD <= 8 ? "A profundidade foi bem parecida em todas as repetições."
+        : "A profundidade variou um pouco entre as repetições, umas mais fundas que outras.");
+    }
+  } else if (pattern === "terra") {
+    lines.push("O movimento foi de dobradiça de quadril: quadril indo pra trás e tronco inclinando junto.");
+    var kneeVar = avg(col(function (r) { return r.maxKnee - r.minKnee; }));
+    lines.push(kneeVar <= 25 ? "O joelho ficou bem quietinho durante o movimento, como se espera nesse padrão."
+      : "O joelho dobrou bastante junto, o que aproxima o movimento de um agachamento.");
+  } else if (pattern === "desenvolvimento") {
+    lines.push("Você empurrou o peso pra cima até passar da altura da cabeça.");
+    var trunkVar = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVar <= 8 ? "O tronco ficou firme durante a subida."
+      : "O tronco inclinou um pouco durante a subida, vale o Rubens olhar.");
+  } else if (pattern === "flexao" || pattern === "supino") {
+    lines.push("Você desceu e empurrou de volta em todas as repetições contadas.");
+    var trunkVarF = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarF <= 8 ? "O tronco ficou bem firme, sem balançar."
+      : "O tronco mexeu um pouco durante o movimento, vale o Rubens olhar.");
+  } else if (pattern === "puxar" || pattern === "puxada") {
+    lines.push("Você puxou e voltou controlando em todas as repetições contadas.");
+    var trunkVarP = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarP <= 8 ? "O tronco ficou firme, sem balançar junto com a puxada."
+      : "O tronco balançou um pouco junto com a puxada, vale o Rubens olhar.");
+  } else if (pattern === "salto") {
+    lines.push("Saltos contados um a um, com o tronco bem ereto durante o exercício.");
+    lines.push("O pouso foi registrado pra leitura do Rubens: é ele que avalia se tá macio e alinhado.");
+  } else if (pattern === "rosca") {
+    lines.push("Você flexionou e estendeu o cotovelo em todas as repetições contadas.");
+    var trunkVarR2 = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarR2 <= 8 ? "O tronco ficou firme, sem roubar com o corpo."
+      : "O tronco balançou um pouco junto, vale o Rubens olhar.");
+  } else if (pattern === "triceps") {
+    lines.push("Você estendeu e flexionou o cotovelo em todas as repetições contadas.");
+    var trunkVarT2 = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarT2 <= 8 ? "O tronco ficou firme, sem balançar junto."
+      : "O tronco balançou um pouco junto, vale o Rubens olhar.");
+  } else if (pattern === "elevacao" || pattern === "remada_alta") {
+    lines.push("Você elevou os braços e desceu controlando em todas as repetições contadas.");
+    var trunkVarE2 = avg(col(function (r) { return r.maxTrunk - r.minTrunk; }));
+    lines.push(trunkVarE2 <= 8 ? "Sem impulso do tronco: subiu na força do ombro."
+      : "O tronco ajudou um pouco no impulso, vale o Rubens olhar.");
+  } else if (pattern === "crucifixo" || pattern === "crucifixo_inverso" || pattern === "facepull") {
+    lines.push("Você abriu e fechou os braços controlando em todas as repetições contadas.");
+    lines.push("Esse movimento lê melhor filmado de frente; o Rubens avalia o vídeo junto.");
+  } else if (pattern === "legpress" || pattern === "afundo") {
+    lines.push("Você desceu e empurrou de volta em todas as repetições contadas.");
+    if (reps.length >= 2) {
+      var depthsL2 = col(function (r) { return r.minKnee; });
+      var varL = Math.max.apply(null, depthsL2) - Math.min.apply(null, depthsL2);
+      lines.push(varL <= 8 ? "A profundidade foi bem parecida em todas as repetições."
+        : "A profundidade variou um pouco entre as repetições.");
+    }
+  } else if (pattern === "extensora") {
+    lines.push("Você estendeu o joelho e voltou controlando em todas as repetições contadas.");
+  } else if (pattern === "flexora") {
+    lines.push("Você flexionou o joelho puxando o peso e voltou controlando em todas as repetições contadas.");
+  } else if (pattern === "panturrilha") {
+    lines.push("Você subiu na ponta dos pés e desceu controlando em todas as repetições contadas.");
+    var kneeVarP = avg(col(function (r) { return r.maxKnee - r.minKnee; }));
+    lines.push(kneeVarP <= 10 ? "O joelho ficou firme durante o movimento."
+      : "O joelho dobrou um pouco junto, vale o Rubens olhar.");
+  } else if (pattern === "pelvica" || pattern === "gluteo") {
+    lines.push("Você subiu o quadril apertando o glúteo e desceu controlando em todas as repetições contadas.");
+  } else if (pattern === "lombar") {
+    lines.push("Você desceu e subiu o tronco controlando em todas as repetições contadas.");
+  } else if (pattern === "pulldown") {
+    lines.push("Você desceu os braços estendidos puxando com as costas e voltou controlando em todas as repetições contadas.");
+    lines.push("O Rubens avalia no vídeo se o cotovelo ficou travado e o tronco firme.");
+  } else if (pattern === "abdominal_obliquo") {
+    lines.push("Você girou o tronco contraindo a lateral do abdômen em todas as repetições contadas.");
+    lines.push("A rotação lê melhor no vídeo; o Rubens avalia os dois juntos.");
+  } else if (pattern === "abdominal" || pattern === "abdominal_infra") {
+    lines.push("Você contraiu o abdômen e voltou controlando em todas as repetições contadas.");
+    lines.push("O Rubens avalia no vídeo se o pescoço e o quadril não roubaram o movimento.");
+  } else {
+    lines.push("Repetições contadas e movimento registrado pra leitura do Rubens.");
+  }
+  frontLines().forEach(function (l) { lines.push(l); });
+  lines.push("Ritmo médio: descida de " + fmtTime(descent) + " e subida de " + fmtTime(ascent) + " por repetição.");
+  return lines;
+}
+
+function renderSummary() {
+  var reps = currentReps();
+  btnPdf.disabled = !reps.length; btnWpp.disabled = !reps.length;
+  if (!hasData && !reps.length) {
+    summaryBody.innerHTML = "<p class=\"empty\">O resumo aparece aqui conforme as repetições são detectadas, em linguagem simples. O detalhe técnico completo vai no PDF da análise.</p>";
+    return;
+  }
+  var html = "";
+  var oLine2 = orientationLine();
+  if (oLine2) html += "<p class=\"exercise-line\">" + oLine2 + "</p>";
+  html += "<p class=\"exercise-line\">Exercício: <strong>" + patternLabelText() + "</strong>" +
+    (variation ? " <span class=\"note\">· variação: " + VARIATIONS[variation].toLowerCase() + "</span>" : "") + "</p>";
+  html += "<p class=\"honesty\" style=\"margin:0 0 12px\">" + muscleLegendText() + "</p>";
+  html += "<div class=\"summary-stats\">";
+  html += "<div class=\"stat\"><div class=\"name\">Repetições</div><div class=\"value\">" + reps.length + "</div></div>";
+  html += "</div>";
+  if (reps.length) {
+    var desc = layLines();
+    if (desc.length) {
+      html += "<p class=\"chips-label\" style=\"margin-top:16px\">Como foi seu movimento</p><ul style=\"margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px\">" +
+        desc.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
+    }
+    html += caveatLines().map(function (l) {
+      return "<p class=\"honesty\">" + l + "</p>";
+    }).join("");
+    html += "<p class=\"honesty\">Os números detalhados (ângulos de cada repetição) vão no PDF da análise, pra leitura técnica do Rubens. Se quiser ver, é só baixar o PDF aqui embaixo.</p>";
+  } else {
+    html += "<p class=\"empty\">Nenhuma repetição completa detectada ainda. Confira a filmagem, de lado ou de frente, com o corpo inteiro no quadro e descida e subida completas.</p>";
+  }
+  summaryBody.innerHTML = html;
+  if (reps.length && typeof mvSchedulePrebuild === "function") mvSchedulePrebuild();
+}
+
+function loadJsPdf(cb){
+  if (window.jspdf) return cb();
+  var sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+  sc.onload = cb;
+  sc.onerror = function(){ alert("Não consegui gerar o PDF agora. Confere a internet e tenta de novo."); };
+  document.head.appendChild(sc);
+}
+function pdfText(t){
+  return String(t || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&bull;/g, "-").replace(/•/g, "-").replace(/\s+/g, " ").trim();
+}
+/* ---------- PDF da analise (gerado no aparelho, mesmo visual da ficha) ---------- */
+function mvStudentName(){
+  return window.__alunoAtualNome || "Aluno Shape Up";
+}
+function mvPdfText(t){
+  return pdfText(t).replace(/≈/g, "~").replace(/·/g, "-");
+}
+function mvFileName(){
+  var slug = mvStudentName().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  var now = new Date(), pad = function(n){ return (n < 10 ? "0" : "") + n; };
+  var d = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  return "avaliacao-movimento-" + slug + "-" + d + ".pdf";
+}
+function buildMovPdf(cb){
+  loadJsPdf(function(){
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var W = 210, H = 297, M = 12, CW = W - 2 * M, y = 0;
+    var SALMON = [245, 138, 125], INK = [20, 20, 20];
+    var name = mvStudentName();
+    var dateStr = new Date().toLocaleDateString("pt-BR");
+    var reps = currentReps();
+    function setF(size, bold){
+      doc.setFont("helvetica", bold ? "bold" : "normal");
+      doc.setFontSize(size); doc.setTextColor(INK[0], INK[1], INK[2]);
+    }
+    function footer(){
+      doc.setFillColor(SALMON[0], SALMON[1], SALMON[2]); doc.rect(0, H - 11, W, 11, "F");
+      setF(8.5, false);
+      doc.text("SHAPE UP  ||  AVALIACAO DE MOVIMENTO  ||  RUBENS GUIMARAES - CREF 046736-G/MG", W / 2, H - 4.2, { align: "center" });
+    }
+    function slimHeader(){
+      setF(12.5, "x"); doc.text(mvPdfText(name).toUpperCase(), M, 14);
+      setF(10.5, true); doc.text(dateStr, W - M, 14, { align: "right" });
+      y = 20;
+    }
+    function newPage(){ doc.addPage(); footer(); slimHeader(); }
+    function need(h){ if (y + h > H - 16) newPage(); }
+    function bar(){ need(10); doc.setFillColor(SALMON[0], SALMON[1], SALMON[2]); doc.rect(M, y, CW, 3.6, "F"); y += 8; }
+    function wrap(text, size, bold, x, width, lh){
+      setF(size, bold);
+      doc.splitTextToSize(text, width).forEach(function(ln){
+        need(lh + 1); setF(size, bold);
+        doc.text(ln, x, y); y += lh;
+      });
+    }
+    function bullet(text, size, bold){
+      var lh = size * 0.52;
+      setF(size, bold);
+      doc.splitTextToSize(text, CW - 6).forEach(function(ln, i){
+        need(lh + 1); setF(size, bold);
+        if (i === 0) doc.text("-", M + 1, y);
+        doc.text(ln, M + 6, y); y += lh;
+      });
+    }
+    /* cabecalho (mesmo padrao da ficha de treino) */
+    footer();
+    try { doc.addImage(PDF_LOGO, "JPEG", M, 9, 24, 24); } catch(e){}
+    doc.setDrawColor(245, 138, 125); doc.setLineWidth(0.7);
+    doc.circle(M + 12, 21, 12.55, "S");
+    setF(19, "x");
+    doc.text(mvPdfText(name).toUpperCase(), M + 28, 21.5);
+    setF(12.5, "x");
+    doc.text(dateStr, W - M, 15, { align: "right" });
+    doc.setFillColor(0, 0, 0); doc.rect(W - M - 44, 18, 44, 9.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(255, 255, 255);
+    doc.text("MOVIMENTO", W - M - 22, 24.4, { align: "center" });
+    y = 38;
+    bar();
+    wrap("AVALIACAO DE MOVIMENTO", 13, "x", M, CW, 6.4); y += 1.5;
+    bullet("Exercicio: " + mvPdfText(patternLabelText()), 10.5, true); y += 1.2;
+    bullet("Variacao: " + (variation ? mvPdfText(VARIATIONS[variation]) : "nao informada"), 10.5, false); y += 1.2;
+    bullet(mvPdfText(muscleLegendText()), 10.5, false); y += 1.2;
+    var side = dominantSide();
+    if (side) { bullet("Lado analisado: " + side + " (o mais visivel na imagem)", 10.5, false); y += 1.2; }
+    bullet("Repeticoes contadas: " + reps.length, 10.5, false); y += 2;
+    /* medidas por repeticao */
+    bar();
+    wrap("MEDIDAS POR REPETICAO", 12.5, "x", M, CW, 6.2); y += 1.5;
+    var cols = [M, M + 20, M + 50, M + 80, M + 108, M + 136, M + 162];
+    var head = ["Rep", "Joelho min.", "Quadril min.", "Tronco max.", "Cotov. min.", "Descida", "Subida"];
+    need(8); setF(9.5, true);
+    head.forEach(function(h, i){ doc.text(h, cols[i], y); });
+    y += 2.5;
+    doc.setDrawColor(245, 138, 125); doc.setLineWidth(0.5);
+    doc.line(M, y, W - M, y); y += 5;
+    reps.forEach(function(r, i){
+      need(7); setF(10.5, false);
+      var row = [String(i + 1), fmt(r.minKnee) + "°", fmt(r.minHip) + "°", fmt(r.maxTrunk) + "°",
+                 fmt(r.minElbow) + "°", fmtTime(r.descent), fmtTime(r.ascent)];
+      row.forEach(function(v, j){ if (j === 0) setF(10.5, true); else setF(10.5, false); doc.text(v, cols[j], y); });
+      y += 6;
+    });
+    if (reps.length) {
+      y += 1;
+      var tot = function(fn, pick){ return pick.apply(null, reps.map(fn)); };
+      bullet("Totais das repeticoes: joelho min. " + fmt(tot(function(r){return r.minKnee;}, Math.min)) +
+        "°, quadril min. " + fmt(tot(function(r){return r.minHip;}, Math.min)) +
+        "°, cotovelo min. " + fmt(tot(function(r){return r.minElbow;}, Math.min)) +
+        "°, tronco max. " + fmt(tot(function(r){return r.maxTrunk;}, Math.max)) + "°.", 10.5, true);
+      y += 2;
+    }
+    /* leitura descritiva (sem nota) */
+    var desc = descriptiveLines();
+    if (desc.length) {
+      bar();
+      wrap("LEITURA DO PADRAO DE MOVIMENTO", 12.5, "x", M, CW, 6.2); y += 1.5;
+      desc.forEach(function(l){ bullet(mvPdfText(l), 10.5, false); y += 1.6; });
+      y += 1;
+    }
+    /* ressalvas */
+    bar();
+    wrap("RESSALVAS", 12.5, "x", M, CW, 6.2); y += 1.5;
+    caveatLines().forEach(function(l){ bullet(mvPdfText(l), 10.5, false); y += 1.6; });
+    bullet("Reconhecimento do padrao e heuristico e pode errar; o rotulo so organiza este resumo.", 10.5, false); y += 1.6;
+    bullet("Medicao 2D de um unico angulo de camera - os numeros dependem da filmagem. Sem nota: resumo descritivo, o veredito tecnico e do personal.", 10.5, false); y += 1.6;
+    bullet("Analise feita no aparelho do aluno; o video nao foi enviado nem salvo em nenhum banco.", 10.5, false); y += 1.6;
+    /* fechamento: leitura do Rubens em destaque (peak-end) */
+    y += 3; bar();
+    wrap("LEITURA DO RUBENS", 13, "x", M, CW, 6.4); y += 1.5;
+    wrap("O app mede. Eu dou o parecer.", 12, true, M, CW, 6); y += 1;
+    wrap("Esta analise e a soma dos dois: o Shape Up Analyzer mediu o seu movimento e eu avalio o video junto com estes numeros para te devolver a leitura profissional e os ajustes do seu treino. Me envia o video com este PDF no WhatsApp que eu te respondo pessoalmente nas revisoes de segunda e sexta.", 10.5, false, M, CW, 5.4); y += 2;
+    wrap("- Rubens Guimaraes, personal trainer (CREF 046736-G/MG)", 10.5, true, M, CW, 5.4);
+    cb(doc);
+  });
+}
+
+btnPdf.addEventListener("click", function(){
+  if (!currentReps().length) return;
+  shareFeedback.textContent = "Gerando o PDF no aparelho…";
+  buildMovPdf(function(doc){
+    doc.save(mvFileName());
+    shareFeedback.textContent = "PDF baixado. Se quiser, envie pro Rubens no botão abaixo.";
+  });
+});
+
+/* Enviar pro Rubens: folha de compartilhamento com o arquivo (iPhone abre
+   WhatsApp e o aluno escolhe a conversa). Sem suporte: baixa o PDF e abre o
+   WhatsApp com mensagem pronta pra anexar manualmente (sem numero guardado).
+   Nada e enviado sem o toque do aluno. */
+var pendingShareFile = null;
+function mvShareText(){
+  return "Fala, Rubens! Fiz a avaliação de movimento na área do aluno (" +
+    patternLabelText() + (variation ? ", " + VARIATIONS[variation].toLowerCase() : "") +
+    ") e segue o PDF da análise. Já te mando o vídeo em seguida pra você avaliar os dois juntos. Pode me passar sua leitura?";
+}
+function mvFallbackWhats(file){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  var msg = mvShareText() + "\n\n(O PDF da análise foi baixado no meu celular — vou anexar aqui.)";
+  var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+  var opened = window.open(url, "_blank");
+  shareFeedback.innerHTML = "PDF baixado no aparelho. " +
+    (opened ? "Abrindo o WhatsApp: escolha a conversa do Rubens e anexe o PDF baixado."
+            : "Toque aqui pra abrir o WhatsApp, escolha a conversa do Rubens e anexe o PDF baixado: " +
+              "<a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">abrir WhatsApp</a>");
+}
+/* Um toque so: o PDF e pre-gerado em segundo plano assim que o resumo
+   estabiliza (ver mvSchedulePrebuild), entao o toque do aluno abre direto a
+   folha de compartilhamento dentro do gesto (exigencia do iPhone). */
+var mvPrebuildTimer = null, mvPrebuildKey = "";
+function mvSchedulePrebuild(){
+  if (!currentReps().length) return;
+  clearTimeout(mvPrebuildTimer);
+  mvPrebuildTimer = setTimeout(function(){
+    var key = currentReps().length + "|" + patternLabelText() + "|" + (variation || "");
+    if (key === mvPrebuildKey && pendingShareFile) return;
+    buildMovPdf(function(doc){
+      pendingShareFile = new File([doc.output("blob")], mvFileName(), { type: "application/pdf" });
+      mvPrebuildKey = key;
+    });
+  }, 900);
+}
+btnWpp.addEventListener("click", function(){
+  if (!currentReps().length) return;
+  var ready = pendingShareFile;
+  var proceed = function(file){
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Avaliação de movimento — Shape Up", text: mvShareText() })
+        .then(function(){ shareFeedback.textContent = "Compartilhamento aberto — escolha o WhatsApp e a conversa do Rubens."; })
+        .catch(function(err){
+          if (err && err.name === "AbortError") {
+            shareFeedback.textContent = "Envio cancelado — nada foi enviado.";
+          } else {
+            mvFallbackWhats(file);
+          }
+        });
+    } else {
+      mvFallbackWhats(file);
+    }
+  };
+  if (ready) { proceed(ready); return; }
+  shareFeedback.textContent = "Preparando o PDF…";
+  buildMovPdf(function(doc){
+    var file = new File([doc.output("blob")], mvFileName(), { type: "application/pdf" });
+    pendingShareFile = file;
+    proceed(file);
+  });
+});
+
+/* ---------- Ligacoes da aba (carga preguicosa + pausa ao sair) ---------- */
+renderPatternCard();
+var mvNav = document.querySelector("#nav-abas button[data-aba=\"movimento\"]");
+if (mvNav) mvNav.addEventListener("click", initPose);
+var mvUpload = $("mv-upload-label");
+if (mvUpload) mvUpload.addEventListener("click", initPose);
+["btn-sair", "btn-sair-lista", "btn-voltar"].forEach(function(id){
+  var b = $(id);
+  if (b) b.addEventListener("click", function(){ try { video.pause(); } catch(e){} });
+});
+window.__shapeUpMovimento = {
+  angleDeg: angleDeg, trunkDeg: trunkDeg,
+  classifyPattern: classifyPattern, createCycleTracker: createCycleTracker,
+  orientationFromLandmarks: orientationFromLandmarks,
+  summarizeOrientation: summarizeOrientation, angleDeg3: angleDeg3,
+  muscleRegions: muscleRegions, muscleLegendText: muscleLegendText, PATTERNS: PATTERNS
+};
+})();
+</script>
+</body>
 </script>
 </body>
 </html>
