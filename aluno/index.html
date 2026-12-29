@@ -1186,7 +1186,13 @@ function createCycleTracker(cfg) {
   };
 }
 
+/* Faxina de seguranca 2026-12-29: o JavaScript do MediaPipe (pose.js e os
+   loaders) e hospedado no proprio site (vendor/mediapipe/), pra nenhum
+   script de terceiro rodar na pagina logada. So os binarios do modelo
+   (.wasm/.data/.tflite/.binarypb, que nao tem acesso a sessao) continuam
+   vindo do CDN, na mesma versao fixada de antes. */
 var MEDIAPIPE_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/";
+var MEDIAPIPE_LOCAL = "vendor/mediapipe/";
 // MediaPipe Pose landmark indices
 var SIDES = {
   esquerdo: { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 },
@@ -1327,10 +1333,10 @@ function initPose(){
   setStatus("loading", "Carregando o modelo de pose… (só o modelo é baixado; seu vídeo fica no aparelho)");
   var ensureLib = (typeof window.Pose === "function")
     ? Promise.resolve()
-    : loadScript(MEDIAPIPE_BASE + "pose.js");
+    : loadScript(MEDIAPIPE_LOCAL + "pose.js");
   ensureLib.then(function(){
     pose = new window.Pose({
-      locateFile: function(file){ return MEDIAPIPE_BASE + file; }
+      locateFile: function(file){ return (/\.js$/.test(file) ? MEDIAPIPE_LOCAL : MEDIAPIPE_BASE) + file; }
     });
     pose.setOptions({
       modelComplexity: 1,
@@ -2274,7 +2280,9 @@ function renderSummary() {
 function loadJsPdf(cb){
   if (window.jspdf) return cb();
   var sc = document.createElement("script");
-  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+  /* jsPDF 4.2.1 hospedado no proprio site (vendor/), faxina 2026-12-29.
+     Antes: 2.5.1 via cdnjs, sem trava de integridade. */
+  sc.src = "vendor/jspdf.umd.min.js";
   sc.onload = cb;
   sc.onerror = function(){ alert("Não consegui gerar o PDF agora. Confere a internet e tenta de novo."); };
   document.head.appendChild(sc);
