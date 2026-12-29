@@ -43,6 +43,8 @@
   .ex .n{font-weight:600;line-height:1.35}
   .ex .m{color:#ff6b6b;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
   .ex .d{color:var(--mut);font-size:14px;margin-top:2px;line-height:1.4}
+  .ex .more{display:inline-block;font-size:12px;font-weight:700;color:#ff6b6b;margin-top:8px;text-decoration:none}
+  .ex .more:active{opacity:.7}
   .legenda{font-size:13px;color:var(--mut);line-height:1.6}
   .legenda b{color:var(--txt)}
   .aluno-item{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);margin:0 0 10px;padding:16px}
@@ -541,6 +543,29 @@ async function abrirAluno(aluno, ehCoach) {
   mostrar("tela-aluno");
 }
 
+function partesExercicio(nome) {
+  const raw = [];
+  String(nome || "").split(/\s*\|\|\s*/).forEach(seg =>
+    seg.split(/\s\+\s/).forEach(q => raw.push(q.trim())));
+  const out = [];
+  raw.filter(Boolean).forEach(q => {
+    const nq = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (out.length && /^(com barra|supinado|supinada|neutro|neutra|pronada|pronado|interna|externa|unilateral|bilateral|isometrico|isometrica|fechada|aberta)\b/.test(nq)) {
+      out[out.length - 1] += " + " + q;
+    } else out.push(q);
+  });
+  return out.length ? out : [String(nome || "")];
+}
+function linksVideo(nome) {
+  const partes = partesExercicio(nome);
+  const multi = partes.length > 1;
+  return partes.map((parte, i) => {
+    const q = encodeURIComponent(parte + " execução");
+    const label = multi ? "Ver execução " + (i + 1) + " no YouTube ↗" : "Ver execução no YouTube ↗";
+    return '<a class="more" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">' + label + "</a>";
+  }).join("<br>");
+}
+
 function renderTreino(t) {
   if (!t) {
     $("aba-treino").innerHTML = '<div class="card"><p class="meta">Nenhum treino publicado ainda. Fala com o Rubens.</p></div>';
@@ -559,6 +584,7 @@ function renderTreino(t) {
         '<div class="n">' + esc(ex.n) + "</div>" +
         (ex.m ? '<div class="m">' + esc(ex.m) + "</div>" : "") +
         (ex.d ? '<div class="d">' + esc(ex.d) + "</div>" : "") +
+        (ex.n ? "<div>" + linksVideo(ex.n) + "</div>" : "") +
       "</div></div>";
     }).join("") + "</div>"
   ).join("");
