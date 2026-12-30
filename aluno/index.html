@@ -66,6 +66,16 @@
   .topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .topo button{width:auto;margin:0;padding:10px 16px;min-height:44px;font-size:14px}
   .carregando{text-align:center;color:var(--mut);padding:40px 0}
+  textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#0a0a0a;color:var(--txt);font-size:15px;font-family:inherit}
+  textarea:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+  textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+  .painel h3{margin:0 0 6px;font-size:17px}
+  .painel .status{font-size:14px;margin:12px 0 0;min-height:18px;line-height:1.5;color:var(--mut)}
+  .painel .status.ok{color:var(--green)}
+  .painel .status.erro{color:#ff8a7a}
+  .codigo-convite{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.08em;text-align:center;padding:16px;border:1px dashed var(--red);border-radius:12px;margin-top:12px;word-break:break-all}
+  .treino-item{width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);margin:0 0 10px;padding:14px 16px}
+  .treino-item.ativo{border-color:var(--red)}
   /* Analyzer (transplantado da página antiga) */
 .mv .mv-intro{font-size:14.5px;color:#ddd;line-height:1.55}
 .mv .mv-privacy{display:flex;gap:10px;align-items:flex-start;background:rgba(47,191,113,.08);border:1px solid rgba(47,191,113,.35);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.5}
@@ -209,13 +219,55 @@
   <section id="tela-lista" class="hidden">
     <div class="card topo">
       <div>
-        <span class="badge">Coach</span>
+        <span class="badge" id="lista-badge">Coach</span>
         <h2 class="nome" id="coach-nome">Alunos</h2>
         <p class="meta" id="coach-meta"></p>
       </div>
       <button class="ghost" id="btn-sair-lista">Sair</button>
     </div>
     <div id="lista-alunos"></div>
+
+    <!-- PAINEL DO ASSISTENTE / COACH: escrever sem SQL -->
+    <div id="painel" class="hidden">
+      <div class="card painel">
+        <h3>Novo aluno</h3>
+        <p class="meta">Cadastra o aluno e gera o código de convite. O aluno cria a própria conta com o código.</p>
+        <label for="novo-nome">Nome do aluno</label>
+        <input id="novo-nome" type="text" autocomplete="off" placeholder="Nome completo">
+        <label for="novo-plano">Plano</label>
+        <input id="novo-plano" type="text" autocomplete="off" placeholder="Ex.: Consultoria online">
+        <label for="novo-mes">Mês vigente</label>
+        <input id="novo-mes" type="text" autocomplete="off" placeholder="Ex.: Janeiro 2027">
+        <button type="button" id="btn-criar-aluno">Criar aluno e gerar código</button>
+        <div id="novo-codigo" class="codigo-convite hidden" aria-live="polite"></div>
+        <p class="status" id="status-novo" role="status"></p>
+      </div>
+
+      <div class="card painel" id="painel-aluno" >
+        <h3 id="painel-aluno-nome">Treinos do aluno</h3>
+        <p class="meta" id="painel-aluno-meta">Toca num aluno da lista pra ver e editar os treinos dele aqui.</p>
+        <div id="painel-treinos" style="margin-top:14px"></div>
+        <button type="button" class="ghost hidden" id="btn-gerar-codigo">Gerar novo código de convite</button>
+        <div id="painel-codigo" class="codigo-convite hidden" aria-live="polite"></div>
+        <button type="button" class="ghost hidden" id="btn-treino-novo">+ Treino novo</button>
+        <form id="form-treino" class="hidden">
+          <label for="tr-mes">Mês</label>
+          <input id="tr-mes" type="text" autocomplete="off" placeholder="Ex.: Janeiro 2027">
+          <label for="tr-cardio">Cardio</label>
+          <textarea id="tr-cardio" rows="2"></textarea>
+          <label for="tr-rotina">Rotina</label>
+          <textarea id="tr-rotina" rows="2"></textarea>
+          <label for="tr-nota">Nota</label>
+          <textarea id="tr-nota" rows="2"></textarea>
+          <label for="tr-legenda">Legenda</label>
+          <textarea id="tr-legenda" rows="3"></textarea>
+          <label for="tr-dias">Dias e exercícios (JSON: lista de dias, cada dia com t e ex)</label>
+          <textarea id="tr-dias" class="mono" rows="14" spellcheck="false" placeholder='[{"t":"Treino A","ex":[{"n":"Supino reto","m":"Peito","d":"4x10"}]}]'></textarea>
+          <button type="submit" id="btn-salvar-treino">Salvar treino</button>
+        </form>
+        <p class="status" id="status-treino" role="status"></p>
+      </div>
+    </div>
   </section>
 
   <!-- ALUNO -->
@@ -497,31 +549,192 @@ async function carregarArea() {
   try {
     const perfis = await apiJson("/rest/v1/perfis?id=eq." + sessao.user.id + "&select=nome,papel");
     perfil = perfis[0] || null;
-    alunos = await apiJson("/rest/v1/alunos?select=id,nome,plano,mes_vigente,ativo&order=nome.asc");
+    alunos = await apiJson("/rest/v1/alunos?select=id,nome,plano,mes_vigente,ativo,perfil_id,convite_usado_em&order=nome.asc");
   } catch (e) {
     limparSessao();
     mostrar("tela-auth");
     erroAuth("Sua sessão expirou. Entra de novo.");
     return;
   }
-  if (perfil && perfil.papel === "coach") { renderLista(); return; }
+  if (perfil && (perfil.papel === "coach" || perfil.papel === "assistente")) { renderLista(); return; }
   if (!alunos.length) { mostrar("tela-vinculo"); return; }
   await abrirAluno(alunos[0], false);
 }
 
+function statusAluno(a) {
+  return (a.perfil_id || a.convite_usado_em) ? "entrou" : "aguardando";
+}
 function renderLista() {
+  const ehAssistente = perfil && perfil.papel === "assistente";
+  $("lista-badge").textContent = ehAssistente ? "Assistente do professor" : "Coach";
   $("coach-nome").textContent = (perfil && perfil.nome) || "Alunos";
-  $("coach-meta").textContent = alunos.length + " aluno(s) na base. Toca pra abrir.";
+  $("coach-meta").textContent = alunos.length + " aluno(s) na base. Toca pra abrir e editar os treinos.";
+  $("painel").classList.remove("hidden");
   $("lista-alunos").innerHTML = alunos.map((a, i) =>
     '<button type="button" class="aluno-item" data-i="' + i + '">' +
       "<strong>" + esc(a.nome) + "</strong>" +
-      '<p class="meta">' + esc([a.mes_vigente, a.plano].filter(Boolean).join(" · ")) + "</p>" +
+      '<p class="meta">' + esc([statusAluno(a), a.mes_vigente, a.plano].filter(Boolean).join(" · ")) + "</p>" +
     "</button>"
   ).join("") || '<div class="card"><p class="meta">Nenhum aluno na base ainda.</p></div>';
   $("lista-alunos").querySelectorAll(".aluno-item").forEach(b =>
-    b.addEventListener("click", () => abrirAluno(alunos[Number(b.dataset.i)], true)));
+    b.addEventListener("click", () => abrirPainelAluno(alunos[Number(b.dataset.i)])));
   mostrar("tela-lista");
 }
+
+/* ---------- painel do assistente: escrever sem SQL ---------- */
+let painelAluno = null;   // aluno selecionado
+let painelTreinos = [];   // treinos dele
+let treinoEditando = null; // treino aberto no formulário (null = novo)
+
+function statusPainel(id, msg, tipo) {
+  const el = $(id);
+  el.textContent = msg || "";
+  el.className = "status" + (tipo ? " " + tipo : "");
+}
+async function recarregarAlunos() {
+  alunos = await apiJson("/rest/v1/alunos?select=id,nome,plano,mes_vigente,ativo,perfil_id,convite_usado_em&order=nome.asc");
+  renderLista();
+}
+async function gerarCodigo(aluno) {
+  const codigo = await apiJson("/rest/v1/rpc/gerar_convite_aluno", {
+    method: "POST", body: { p_aluno_id: aluno.id }
+  });
+  return typeof codigo === "string" ? codigo : (codigo && codigo.codigo) || "";
+}
+$("btn-criar-aluno").addEventListener("click", async () => {
+  const nome = $("novo-nome").value.trim();
+  if (!nome) { statusPainel("status-novo", "Coloca o nome do aluno.", "erro"); return; }
+  const btn = $("btn-criar-aluno");
+  btn.disabled = true; statusPainel("status-novo", "Criando…");
+  $("novo-codigo").classList.add("hidden");
+  try {
+    const criados = await apiJson("/rest/v1/alunos", {
+      method: "POST",
+      headers: { "Prefer": "return=representation" },
+      body: {
+        nome: nome,
+        plano: $("novo-plano").value.trim() || null,
+        mes_vigente: $("novo-mes").value.trim() || null
+      }
+    });
+    const aluno = criados[0];
+    const codigo = await gerarCodigo(aluno);
+    $("novo-codigo").textContent = codigo;
+    $("novo-codigo").classList.remove("hidden");
+    statusPainel("status-novo", "Aluno criado: " + aluno.nome + ". Código de convite acima, válido por 60 dias. Repassa pro Rubens mandar pro aluno.", "ok");
+    $("novo-nome").value = ""; $("novo-plano").value = ""; $("novo-mes").value = "";
+    await recarregarAlunos();
+    await abrirPainelAluno(alunos.find(a => a.id === aluno.id) || aluno);
+  } catch (e) {
+    statusPainel("status-novo", "Não deu pra criar. Confere o nome e tenta de novo.", "erro");
+  } finally { btn.disabled = false; }
+});
+
+async function abrirPainelAluno(aluno) {
+  painelAluno = aluno;
+  treinoEditando = null;
+  $("form-treino").classList.add("hidden");
+  $("painel-codigo").classList.add("hidden");
+  $("painel-aluno-nome").textContent = aluno.nome;
+  $("painel-aluno-meta").textContent = [statusAluno(aluno), aluno.mes_vigente, aluno.plano].filter(Boolean).join(" · ");
+  $("btn-gerar-codigo").classList.toggle("hidden", statusAluno(aluno) !== "aguardando");
+  $("btn-treino-novo").classList.remove("hidden");
+  statusPainel("status-treino", "Carregando treinos…");
+  try {
+    painelTreinos = await apiJson("/rest/v1/treinos?aluno_id=eq." + aluno.id +
+      "&select=id,mes,cardio,rotina,nota,legenda,dias,atualizado_em&order=atualizado_em.desc");
+  } catch (e) {
+    statusPainel("status-treino", "Não deu pra carregar os treinos.", "erro");
+    return;
+  }
+  renderPainelTreinos();
+  statusPainel("status-treino", painelTreinos.length
+    ? painelTreinos.length + " treino(s). Toca num treino pra editar, ou cria um novo."
+    : "Nenhum treino ainda. Cria o primeiro no botão Treino novo.");
+  $("painel-aluno").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderPainelTreinos() {
+  $("painel-treinos").innerHTML = painelTreinos.map((t, i) =>
+    '<button type="button" class="treino-item' + (treinoEditando && treinoEditando.id === t.id ? " ativo" : "") + '" data-i="' + i + '">' +
+      "<strong>" + esc(t.mes || "Sem mês") + "</strong>" +
+      '<p class="meta">' + esc(((t.dias || []).length) + " dia(s)" + (t.atualizado_em ? " · atualizado em " + new Date(t.atualizado_em).toLocaleDateString("pt-BR") : "")) + "</p>" +
+    "</button>"
+  ).join("");
+  $("painel-treinos").querySelectorAll(".treino-item").forEach(b =>
+    b.addEventListener("click", () => editarTreino(painelTreinos[Number(b.dataset.i)])));
+}
+function preencherFormTreino(t) {
+  $("tr-mes").value = (t && t.mes) || "";
+  $("tr-cardio").value = (t && t.cardio) || "";
+  $("tr-rotina").value = (t && t.rotina) || "";
+  $("tr-nota").value = (t && t.nota) || "";
+  $("tr-legenda").value = (t && t.legenda) || "";
+  $("tr-dias").value = JSON.stringify((t && t.dias) || [], null, 2);
+  $("btn-salvar-treino").textContent = t ? "Salvar alterações do treino" : "Salvar treino novo";
+  $("form-treino").classList.remove("hidden");
+}
+function editarTreino(t) {
+  treinoEditando = t;
+  renderPainelTreinos();
+  preencherFormTreino(t);
+  statusPainel("status-treino", "Editando o treino de " + (t.mes || "sem mês") + " de " + painelAluno.nome + ".");
+}
+$("btn-treino-novo").addEventListener("click", () => {
+  treinoEditando = null;
+  renderPainelTreinos();
+  preencherFormTreino(null);
+  $("tr-mes").value = painelAluno.mes_vigente || "";
+  statusPainel("status-treino", "Treino novo pra " + painelAluno.nome + ". Preenche e salva.");
+});
+$("btn-gerar-codigo").addEventListener("click", async () => {
+  if (!painelAluno) return;
+  const btn = $("btn-gerar-codigo");
+  btn.disabled = true;
+  try {
+    const codigo = await gerarCodigo(painelAluno);
+    $("painel-codigo").textContent = codigo;
+    $("painel-codigo").classList.remove("hidden");
+    statusPainel("status-treino", "Código novo gerado pra " + painelAluno.nome + ", válido por 60 dias. O anterior deixa de valer.", "ok");
+  } catch (e) {
+    statusPainel("status-treino", "Não deu pra gerar o código. Esse aluno já entrou?", "erro");
+  } finally { btn.disabled = false; }
+});
+$("form-treino").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!painelAluno) return;
+  let dias;
+  try { dias = JSON.parse($("tr-dias").value || "[]"); }
+  catch (e) { statusPainel("status-treino", "O JSON dos dias está inválido. Confere vírgulas e aspas.", "erro"); return; }
+  if (!Array.isArray(dias)) { statusPainel("status-treino", "Os dias precisam ser uma lista JSON, começando com [ e terminando com ].", "erro"); return; }
+  const corpo = {
+    aluno_id: painelAluno.id,
+    mes: $("tr-mes").value.trim() || null,
+    cardio: $("tr-cardio").value.trim() || null,
+    rotina: $("tr-rotina").value.trim() || null,
+    nota: $("tr-nota").value.trim() || null,
+    legenda: $("tr-legenda").value.trim() || null,
+    dias: dias,
+    atualizado_em: new Date().toISOString()
+  };
+  const btn = $("btn-salvar-treino");
+  btn.disabled = true; statusPainel("status-treino", "Salvando…");
+  try {
+    if (treinoEditando) {
+      await apiJson("/rest/v1/treinos?id=eq." + treinoEditando.id, {
+        method: "PATCH", headers: { "Prefer": "return=representation" }, body: corpo
+      });
+    } else {
+      await apiJson("/rest/v1/treinos", {
+        method: "POST", headers: { "Prefer": "return=representation" }, body: corpo
+      });
+    }
+    const nome = painelAluno.nome, mes = corpo.mes || "sem mês";
+    await abrirPainelAluno(painelAluno);
+    statusPainel("status-treino", "Treino salvo: " + nome + ", " + mes + ", " + dias.length + " dia(s).", "ok");
+  } catch (e) {
+    statusPainel("status-treino", "Não deu pra salvar o treino. Tenta de novo.", "erro");
+  } finally { btn.disabled = false; }
+});
 
 async function abrirAluno(aluno, ehCoach) {
   mostrar("carregando");
