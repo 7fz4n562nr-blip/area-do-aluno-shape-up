@@ -266,6 +266,19 @@
           <button type="submit" id="btn-salvar-treino">Salvar treino</button>
         </form>
         <p class="status" id="status-treino" role="status"></p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 18px">
+        <h3>Avaliação</h3>
+        <p class="meta">Dados da avaliação mais recente deste aluno, do jeito que aparecem na Evolução dele. Salvar atualiza a linha existente; se ele ainda não tem avaliação, cria a primeira.</p>
+        <form id="form-avaliacao" class="hidden">
+          <label for="av-data">Data da avaliação</label>
+          <input id="av-data" type="date">
+          <label for="av-parecer">Parecer</label>
+          <textarea id="av-parecer" rows="3"></textarea>
+          <label for="av-dados">Dados da avaliação (JSON: evo, postural, evoFoot)</label>
+          <textarea id="av-dados" class="mono" rows="14" spellcheck="false" placeholder='{"evo":[{"d":"DD/MM/AAAA","peso":"...","gord":"...","magra":"...","badge":"ini"}],"postural":"...","evoFoot":"..."}'></textarea>
+          <button type="submit" id="btn-salvar-avaliacao">Salvar avaliação</button>
+        </form>
+        <p class="status" id="status-avaliacao" role="status"></p>
       </div>
     </div>
   </section>
@@ -585,6 +598,7 @@ function renderLista() {
 let painelAluno = null;   // aluno selecionado
 let painelTreinos = [];   // treinos dele
 let treinoEditando = null; // treino aberto no formulário (null = novo)
+let painelAvaliacao = null; // avaliação mais recente do aluno (null = ainda não tem)
 
 function statusPainel(id, msg, tipo) {
   const el = $(id);
@@ -640,13 +654,22 @@ async function abrirPainelAluno(aluno) {
   $("btn-gerar-codigo").classList.toggle("hidden", statusAluno(aluno) !== "aguardando");
   $("btn-treino-novo").classList.remove("hidden");
   statusPainel("status-treino", "Carregando treinos…");
+  statusPainel("status-avaliacao", "Carregando avaliação…");
   try {
-    painelTreinos = await apiJson("/rest/v1/treinos?aluno_id=eq." + aluno.id +
-      "&select=id,mes,cardio,rotina,nota,legenda,dias,atualizado_em&order=atualizado_em.desc");
+    const carregados = await Promise.all([
+      apiJson("/rest/v1/treinos?aluno_id=eq." + aluno.id +
+        "&select=id,mes,cardio,rotina,nota,legenda,dias,atualizado_em&order=atualizado_em.desc"),
+      apiJson("/rest/v1/avaliacoes?aluno_id=eq." + aluno.id +
+        "&select=id,data,dados,parecer&order=data.desc,criado_em.desc")
+    ]);
+    painelTreinos = carregados[0];
+    painelAvaliacao = carregados[1][0] || null;
   } catch (e) {
     statusPainel("status-treino", "Não deu pra carregar os treinos.", "erro");
+    statusPainel("status-avaliacao", "Não deu pra carregar a avaliação.", "erro");
     return;
   }
+  preencherFormAvaliacao();
   renderPainelTreinos();
   statusPainel("status-treino", painelTreinos.length
     ? painelTreinos.length + " treino(s). Toca num treino pra editar, ou cria um novo."
@@ -733,6 +756,52 @@ $("form-treino").addEventListener("submit", async ev => {
     statusPainel("status-treino", "Treino salvo: " + nome + ", " + mes + ", " + dias.length + " dia(s).", "ok");
   } catch (e) {
     statusPainel("status-treino", "Não deu pra salvar o treino. Tenta de novo.", "erro");
+  } finally { btn.disabled = false; }
+});
+
+function preencherFormAvaliacao() {
+  const av = painelAvaliacao;
+  $("av-data").value = (av && av.data) || new Date().toISOString().slice(0, 10);
+  $("av-parecer").value = (av && av.parecer) || "";
+  $("av-dados").value = JSON.stringify((av && av.dados) || {}, null, 2);
+  $("btn-salvar-avaliacao").textContent = av ? "Salvar alterações da avaliação" : "Salvar primeira avaliação";
+  $("form-avaliacao").classList.remove("hidden");
+  statusPainel("status-avaliacao", av
+    ? "Avaliação atual de " + painelAluno.nome + ", de " + (av.data ? new Date(av.data + "T12:00:00").toLocaleDateString("pt-BR") : "data não informada") + ". Edita e salva."
+    : painelAluno.nome + " ainda não tem avaliação. Preenche e salva a primeira.");
+}
+$("form-avaliacao").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!painelAluno) return;
+  let dados;
+  try { dados = JSON.parse($("av-dados").value || "{}"); }
+  catch (e) { statusPainel("status-avaliacao", "O JSON dos dados está inválido. Confere vírgulas e aspas.", "erro"); return; }
+  if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
+    statusPainel("status-avaliacao", "Os dados precisam ser um objeto JSON, começando com { e terminando com }.", "erro"); return;
+  }
+  const corpo = {
+    aluno_id: painelAluno.id,
+    data: $("av-data").value || new Date().toISOString().slice(0, 10),
+    dados: dados,
+    parecer: $("av-parecer").value.trim() || null
+  };
+  const btn = $("btn-salvar-avaliacao");
+  btn.disabled = true; statusPainel("status-avaliacao", "Salvando…");
+  try {
+    if (painelAvaliacao) {
+      await apiJson("/rest/v1/avaliacoes?id=eq." + painelAvaliacao.id, {
+        method: "PATCH", headers: { "Prefer": "return=representation" }, body: corpo
+      });
+    } else {
+      await apiJson("/rest/v1/avaliacoes", {
+        method: "POST", headers: { "Prefer": "return=representation" }, body: corpo
+      });
+    }
+    const nome = painelAluno.nome;
+    await abrirPainelAluno(painelAluno);
+    statusPainel("status-avaliacao", "Avaliação salva: " + nome + ". Já aparece na Evolução dele.", "ok");
+  } catch (e) {
+    statusPainel("status-avaliacao", "Não deu pra salvar a avaliação. Tenta de novo.", "erro");
   } finally { btn.disabled = false; }
 });
 
