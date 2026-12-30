@@ -170,6 +170,11 @@
     .card{padding:26px 28px}
     #tela-auth,#tela-vinculo{max-width:560px;margin-left:auto;margin-right:auto}
   }
+.ver-aluno-faixa{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#2a0d0d;border:1px solid #e30613;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.ver-aluno-faixa button{width:auto;margin:0;padding:8px 14px;font-size:14px}
+.aluno-linha{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.aluno-linha .aluno-item{flex:1;margin:0}
+.btn-ver-aluno{width:auto;margin:0;padding:0 16px;font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -247,6 +252,7 @@
         <h3 id="painel-aluno-nome">Treinos do aluno</h3>
         <p class="meta" id="painel-aluno-meta">Toca num aluno da lista pra ver e editar os treinos dele aqui.</p>
         <div id="painel-treinos" style="margin-top:14px"></div>
+        <button type="button" id="btn-ver-como-aluno">👁 Ver como aluno</button>
         <button type="button" class="ghost hidden" id="btn-gerar-codigo">Gerar novo código de convite</button>
         <div id="painel-codigo" class="codigo-convite hidden" aria-live="polite"></div>
         <button type="button" class="ghost hidden" id="btn-treino-novo">+ Treino novo</button>
@@ -285,6 +291,7 @@
 
   <!-- ALUNO -->
   <section id="tela-aluno" class="hidden">
+    <div id="faixa-ver-aluno" class="ver-aluno-faixa hidden"><span>Você está vendo como aluno</span><button type="button" class="ghost" id="btn-sair-ver-aluno">← Voltar</button></div>
     <div class="card">
       <div class="topo">
         <span class="badge" id="aluno-badge">Aluno</span>
@@ -584,13 +591,15 @@ function renderLista() {
   $("coach-meta").textContent = alunos.length + " aluno(s) na base. Toca pra abrir e editar os treinos.";
   $("painel").classList.remove("hidden");
   $("lista-alunos").innerHTML = alunos.map((a, i) =>
-    '<button type="button" class="aluno-item" data-i="' + i + '">' +
+    '<div class="aluno-linha"><button type="button" class="aluno-item" data-i="' + i + '">' +
       "<strong>" + esc(a.nome) + "</strong>" +
       '<p class="meta">' + esc([statusAluno(a), a.mes_vigente, a.plano].filter(Boolean).join(" · ")) + "</p>" +
-    "</button>"
+    '</button><button type="button" class="ghost btn-ver-aluno" data-ver="' + i + '" aria-label="Ver como aluno: ' + esc(a.nome) + '">👁 Ver</button></div>'
   ).join("") || '<div class="card"><p class="meta">Nenhum aluno na base ainda.</p></div>';
   $("lista-alunos").querySelectorAll(".aluno-item").forEach(b =>
     b.addEventListener("click", () => abrirPainelAluno(alunos[Number(b.dataset.i)])));
+  $("lista-alunos").querySelectorAll("[data-ver]").forEach(b =>
+    b.addEventListener("click", () => abrirAluno(alunos[Number(b.dataset.ver)], true)));
   mostrar("tela-lista");
 }
 
@@ -823,8 +832,9 @@ async function abrirAluno(aluno, ehCoach) {
   }
   const treino = treinos.find(t => t.mes && t.mes === aluno.mes_vigente) || treinos[0] || null;
 
-  $("aluno-badge").textContent = ehCoach ? "Visão do coach" : "Aluno";
-  $("btn-voltar").classList.toggle("hidden", !ehCoach);
+  $("aluno-badge").textContent = "Aluno";
+  $("faixa-ver-aluno").classList.toggle("hidden", !ehCoach);
+  $("btn-voltar").classList.add("hidden");
   $("aluno-nome").textContent = aluno.nome;
   window.__alunoAtualNome = aluno.nome;
   $("aluno-meta").textContent = [treino && treino.mes, aluno.plano].filter(Boolean).join(" · ");
@@ -950,6 +960,9 @@ function abrirLightbox(src, nome) {
   $("lightbox").classList.remove("hidden");
 }
 $("lightbox").addEventListener("click", () => $("lightbox").classList.add("hidden"));
+
+$("btn-ver-como-aluno").addEventListener("click", () => { if (painelAluno) abrirAluno(painelAluno, true); });
+$("btn-sair-ver-aluno").addEventListener("click", () => { const v = $("mv-video"); if (v) { try { v.pause(); } catch (e) {} } renderLista(); });
 
 /* ---------- início ---------- */
 (async function inicio() {
