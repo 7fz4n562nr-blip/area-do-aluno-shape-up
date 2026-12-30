@@ -175,6 +175,29 @@
 .aluno-linha{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
 .aluno-linha .aluno-item{flex:1;margin:0}
 .btn-ver-aluno{width:auto;margin:0;padding:0 16px;font-size:14px;white-space:nowrap}
+
+  /* Visão do aluno: navegação por dias + seções minimizáveis */
+  .dia-nav{position:sticky;top:0;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 -2px 12px;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);scrollbar-width:none}
+  .dia-nav::-webkit-scrollbar{display:none}
+  .dia-chip{width:auto;flex:none;margin:0;padding:9px 16px;min-height:42px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--mut);font-size:14px;font-weight:700}
+  .dia-chip.ativo{background:var(--red);border-color:var(--red);color:#fff}
+  details.dia-card,details.info-card{padding:0;overflow:hidden;scroll-margin-top:64px}
+  details.dia-card summary,details.info-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:60px;padding:14px 18px}
+  details.dia-card summary::-webkit-details-marker,details.info-card summary::-webkit-details-marker{display:none}
+  details.dia-card summary:active,details.info-card summary:active{background:var(--card2)}
+  .dia-letra{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+  details.dia-card[open] .dia-letra{background:var(--red);border-color:var(--red);color:#fff}
+  .dia-titulo{flex:1;min-width:0}
+  .dia-titulo .t{font-weight:700;font-size:16px;line-height:1.3}
+  .dia-titulo .s{color:var(--mut);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{flex:none;color:#ff6b6b;font-size:18px;transition:transform .18s ease}
+  details[open]>summary .chev{transform:rotate(180deg)}
+  .dia-corpo{padding:2px 18px 16px}
+  .info-corpo{padding:0 18px 16px}
+  .info-corpo .meta:first-child{margin-top:0}
+  .seletor{margin-bottom:12px}
+  .seletor label{margin:0 0 6px}
+  @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
 </head>
 <body>
@@ -869,16 +892,53 @@ function linksVideo(nome) {
   }).join("<br>");
 }
 
+function rotuloDia(dia, i) {
+  const t = String((dia && dia.t) || "");
+  const m = t.match(/treino\s+([a-z0-9]+)/i) || t.match(/^([a-z])\b/i);
+  return m ? m[1].toUpperCase() : String(i + 1);
+}
+function resumoDia(dia) {
+  const ex = (dia && dia.ex) || [];
+  const grupos = [...new Set(ex.map(e => e.m).filter(Boolean))];
+  return ex.length + (ex.length === 1 ? " exercício" : " exercícios") +
+    (grupos.length ? " · " + grupos.join(" · ") : "");
+}
+function secaoInfo(titulo, corpoHtml, aberta) {
+  return '<details class="card info-card"' + (aberta ? " open" : "") + ">" +
+    '<summary><span class="dia-titulo"><span class="t">' + esc(titulo) + '</span></span>' +
+    '<span class="chev" aria-hidden="true">▾</span></summary>' +
+    '<div class="info-corpo">' + corpoHtml + "</div></details>";
+}
+
 function renderTreino(t) {
   if (!t) {
     $("aba-treino").innerHTML = '<div class="card"><p class="meta">Nenhum treino publicado ainda. Fala com o Rubens.</p></div>';
     return;
   }
+  const dias = t.dias || [];
+  let aberto = 0;
+  try {
+    const salvo = parseInt(localStorage.getItem("shapeup_dia_" + (window.__alunoAtualNome || "")), 10);
+    if (Number.isInteger(salvo) && salvo >= 0 && salvo < dias.length) aberto = salvo;
+  } catch (e) {}
   let html = "";
-  const infos = [t.cardio, t.rotina, t.nota].filter(Boolean);
-  if (infos.length) html += '<div class="card">' + infos.map(i => '<p class="meta">' + esc(i) + "</p>").join("") + "</div>";
-  html += (t.dias || []).map(dia =>
-    '<div class="card dia"><h3>' + esc(dia.t || "Treino") + "</h3>" +
+  if (dias.length > 1) {
+    html += '<nav class="dia-nav" aria-label="Dias do treino">' + dias.map((dia, i) =>
+      '<button type="button" class="dia-chip' + (i === aberto ? " ativo" : "") + '" data-dia="' + i + '">' +
+      esc(rotuloDia(dia, i)) + "</button>").join("") + "</nav>";
+  }
+  const infos = [["Cardio", t.cardio], ["Rotina da semana", t.rotina], ["Orientações", t.nota]]
+    .filter(([, v]) => v);
+  infos.forEach(([titulo, v]) => { html += secaoInfo(titulo, '<p class="meta">' + esc(v) + "</p>", false); });
+  html += dias.map((dia, i) =>
+    '<details class="card dia dia-card" id="dia-' + i + '" data-dia="' + i + '"' + (i === aberto ? " open" : "") + ">" +
+    "<summary>" +
+      '<span class="dia-letra" aria-hidden="true">' + esc(rotuloDia(dia, i)) + "</span>" +
+      '<span class="dia-titulo"><span class="t">' + esc(dia.t || "Treino") + '</span>' +
+      '<span class="s" style="display:block">' + esc(resumoDia(dia)) + "</span></span>" +
+      '<span class="chev" aria-hidden="true">▾</span>' +
+    "</summary>" +
+    '<div class="dia-corpo">' +
     (dia.ex || []).map(ex => {
       const img = ex.img
         ? '<img src="' + IMG_BASE + encodeURIComponent(ex.img) + '" alt="' + esc(ex.n) + '" loading="lazy" data-nome="' + esc(ex.n) + '" onerror="this.remove()">'
@@ -889,12 +949,30 @@ function renderTreino(t) {
         (ex.d ? '<div class="d">' + esc(ex.d) + "</div>" : "") +
         (ex.n ? "<div>" + linksVideo(ex.n) + "</div>" : "") +
       "</div></div>";
-    }).join("") + "</div>"
+    }).join("") + "</div></details>"
   ).join("");
-  if (t.legenda) html += '<div class="card"><p class="legenda">' + escLegenda(t.legenda) + "</p></div>";
+  if (t.legenda) html += secaoInfo("Métodos e legenda", '<p class="legenda">' + escLegenda(t.legenda) + "</p>", false);
   $("aba-treino").innerHTML = html;
   $("aba-treino").querySelectorAll(".ex img").forEach(img =>
     img.addEventListener("click", () => abrirLightbox(img.src, img.dataset.nome)));
+  const marcarChip = i => $("aba-treino").querySelectorAll(".dia-chip").forEach(c =>
+    c.classList.toggle("ativo", Number(c.dataset.dia) === i));
+  $("aba-treino").querySelectorAll(".dia-chip").forEach(chip =>
+    chip.addEventListener("click", () => {
+      const i = Number(chip.dataset.dia);
+      const alvo = $("dia-" + i);
+      if (!alvo) return;
+      alvo.open = true;
+      marcarChip(i);
+      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  $("aba-treino").querySelectorAll("details.dia-card").forEach(det =>
+    det.addEventListener("toggle", () => {
+      if (!det.open) return;
+      const i = Number(det.dataset.dia);
+      marcarChip(i);
+      try { localStorage.setItem("shapeup_dia_" + (window.__alunoAtualNome || ""), String(i)); } catch (e) {}
+    }));
 }
 
 function renderEvolucao(avaliacoes) {
@@ -904,9 +982,16 @@ function renderEvolucao(avaliacoes) {
     return;
   }
   const d = av.dados;
+  const evos = d.evo || [];
   let html = "";
-  (d.evo || []).forEach(e => {
-    html += '<div class="card"><strong>' + esc(e.d || "Avaliação") + "</strong>" +
+  if (evos.length > 1) {
+    html += '<div class="seletor"><label for="evo-select">Avaliação</label>' +
+      '<select id="evo-select">' + evos.map((e, i) =>
+        '<option value="' + i + '">' + esc(e.d || "Avaliação " + (i + 1)) + (i === 0 ? " · mais recente" : "") + "</option>"
+      ).join("") + "</select></div>";
+  }
+  evos.forEach((e, i) => {
+    html += '<div class="card evo-item' + (i > 0 ? " hidden" : "") + '" data-evo="' + i + '"><strong>' + esc(e.d || "Avaliação") + "</strong>" +
       '<div class="evo-grid">' +
         '<div><div class="v">' + esc(e.peso || "—") + '</div><div class="k">Peso</div>' +
           (e.dp ? '<div class="delta">' + esc(e.dp) + "</div>" : "") + "</div>" +
@@ -916,10 +1001,14 @@ function renderEvolucao(avaliacoes) {
           (e.dm ? '<div class="delta">' + esc(e.dm) + "</div>" : "") + "</div>" +
       "</div></div>";
   });
-  if (d.postural) html += '<div class="card"><strong>Postural</strong><p class="meta">' + esc(d.postural) + "</p></div>";
-  if (av.parecer) html += '<div class="card"><strong>Parecer do Rubens</strong><p class="meta">' + esc(av.parecer) + "</p></div>";
-  if (d.evoFoot) html += '<div class="card"><p class="meta">' + esc(d.evoFoot) + "</p></div>";
+  if (av.parecer) html += secaoInfo("Parecer do Rubens", '<p class="meta">' + esc(av.parecer) + "</p>", true);
+  if (d.postural) html += secaoInfo("Postural", '<p class="meta">' + esc(d.postural) + "</p>", false);
+  if (d.evoFoot) html += secaoInfo("Como foi medido", '<p class="meta">' + esc(d.evoFoot) + "</p>", false);
   $("aba-evolucao").innerHTML = html || '<div class="card"><p class="meta">Nenhuma avaliação registrada ainda.</p></div>';
+  const sel = $("evo-select");
+  if (sel) sel.addEventListener("change", () =>
+    $("aba-evolucao").querySelectorAll(".evo-item").forEach(el =>
+      el.classList.toggle("hidden", el.dataset.evo !== sel.value)));
 }
 
 function renderHistorico(historico) {
@@ -927,18 +1016,34 @@ function renderHistorico(historico) {
     $("aba-historico").innerHTML = '<div class="card"><p class="meta">Sem histórico ainda.</p></div>';
     return;
   }
-  $("aba-historico").innerHTML = '<div class="card">' + historico.map(h => {
+  let html = "";
+  if (historico.length > 1) {
+    html += '<div class="seletor"><label for="hist-select">Selecionar treino…</label>' +
+      '<select id="hist-select">' + historico.map((h, i) =>
+        '<option value="' + i + '">' + esc(h.mes || "Treino anterior") + (i === 0 ? " · mais recente" : "") + "</option>"
+      ).join("") + "</select></div>";
+  }
+  html += historico.map((h, i) => {
     const r = h.resumo || {};
     const partes = [r.d, r.o].filter(Boolean);
     (r.dias || []).forEach(dia => {
       partes.push((dia.t || "") + ": " + (dia.ex || []).map(e => e.n).filter(Boolean).join(", "));
     });
-    return '<details class="hist"><summary>' + esc(h.mes || "Treino anterior") + "</summary>" +
+    return '<div class="hist-item' + (i > 0 ? " hidden" : "") + '" data-hist="' + i + '">' +
+      '<details class="card info-card" open>' +
+      '<summary><span class="dia-titulo"><span class="t">' + esc(h.mes || "Treino anterior") + '</span></span>' +
+      '<span class="chev" aria-hidden="true">▾</span></summary>' +
+      '<div class="info-corpo">' +
       (partes.length
         ? partes.map(p => '<p class="meta">' + esc(p) + "</p>").join("")
         : '<p class="meta">Sem resumo deste mês.</p>') +
-      "</details>";
-  }).join("") + "</div>";
+      "</div></details></div>";
+  }).join("");
+  $("aba-historico").innerHTML = html;
+  const sel = $("hist-select");
+  if (sel) sel.addEventListener("change", () =>
+    $("aba-historico").querySelectorAll(".hist-item").forEach(el =>
+      el.classList.toggle("hidden", el.dataset.hist !== sel.value)));
 }
 
 /* ---------- abas e lightbox ---------- */
